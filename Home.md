@@ -14,7 +14,9 @@
 
 ## Overview
 
-**Bforartists Coworker** is a self-contained Blender add-on that bundles an LLM agent, MCP server, and in-Blender chat UI — no external tools, no manual server setup, no Python environment wrangling. Install the add-on, pick a model, start chatting.
+**Bforartists Coworker** is a self-contained add-on for **Blender / Bforartists** that bundles an LLM agent, MCP server, and in-Blender chat UI — no external tools, no manual server setup, no Python environment wrangling. Install the add-on, pick a model, start chatting.
+
+> 🏡 **Built for [Bforartists](https://github.com/Bforartists/Bforartists)** — a fork of Blender with an artist-friendly UI. Also compatible with official Blender 5.1.0+.
 
 > 📸 **SCREENSHOT NEEDED:** Full Blender window with Coworker chat panel open in the 3D View sidebar
 >

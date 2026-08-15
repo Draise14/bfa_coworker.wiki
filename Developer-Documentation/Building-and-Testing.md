@@ -11,7 +11,7 @@ How to build, test, and contribute
 
 ### Prerequisites
 - Python 3.10+
-- Blender 5.1+
+- Blender / Bforartists 5.1+
 - Git
 
 ### Build Command

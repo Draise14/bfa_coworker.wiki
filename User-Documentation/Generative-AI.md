@@ -9,7 +9,7 @@ Image, Video, and Audio Generation (Experimental)
 
 ## 🎨 Overview
 
-The Coworker add-on includes an experimental generative AI system for creating images, videos, and audio directly from Blender. This is a **Work in Progress** feature.
+The Coworker add-on includes an experimental generative AI system for creating images, videos, and audio directly from Blender / Bforartists. This is a **Work in Progress** feature.
 
 ---
 

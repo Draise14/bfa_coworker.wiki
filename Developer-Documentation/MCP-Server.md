@@ -130,11 +130,11 @@ The `tools_helpers/` directory provides shared utilities:
 
 ## Communication with Blender
 
-The MCP server communicates with the Blender addon through a **TCP socket bridge**:
+The MCP server communicates with the Blender / Bforartists addon through a **TCP socket bridge**:
 
 1. MCP server receives a tool call from the LLM
 2. MCP server sends Python code to the bridge server via TCP
 3. Bridge server executes the code in Blender's context
 4. Results are returned through the same channel
 
-For tools that need Blender's UI (screenshots, navigation), the bridge server runs in interactive mode with timer-based polling.
+For tools that need Blender / Bforartists' UI (screenshots, navigation), the bridge server runs in interactive mode with timer-based polling.

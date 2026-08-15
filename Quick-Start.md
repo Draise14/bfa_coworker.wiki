@@ -10,7 +10,7 @@ Get up and running in 3 steps
 ## 📥 Step 1: Install the Add-on
 
 1. Download the latest release (`bfa_coworker-1.1.37.zip`) from the [releases page](https://github.com/bforartists/bfa_coworker/releases).
-2. Open Blender → **Edit** → **Preferences** → **Add-ons**.
+2. Open Blender / Bforartists → **Edit** → **Preferences** → **Add-ons**.
 3. Click the **▼** dropdown and choose **Install from Disk...**.
 4. Select the downloaded `.zip` file.
 5. Enable the add-on by checking the checkbox next to **"Coworker"**.
@@ -73,6 +73,8 @@ Best for maximum model quality without local hardware requirements.
 2. Press **N** to open the sidebar.
 3. Click the **Coworker** tab.
 4. Type your message in the input field and press **Send** (or Ctrl+Enter).
+
+> 💡 This add-on is developed primarily for **Bforartists** ([github.com/Bforartists/Bforartists](https://github.com/Bforartists/Bforartists)), a fork of Blender with an artist-friendly UI. It also works with official Blender.
 
 > 📸 **SCREENSHOT NEEDED:** 3D Viewport with Coworker chat panel open, showing a conversation in progress
 >

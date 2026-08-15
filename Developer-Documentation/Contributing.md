@@ -76,7 +76,7 @@ def my_function(param: str) -> bool:
 
 ## Upstream Sync
 
-This project is a fork of [Blender MCP](https://www.blender.org/lab/mcp-server).
+This project is a fork of [Blender MCP](https://www.blender.org/lab/mcp-server), maintained primarily for **Bforartists** ([github.com/Bforartists/Bforartists](https://github.com/Bforartists/Bforartists)).
 To sync with upstream changes:
 
 ```bash

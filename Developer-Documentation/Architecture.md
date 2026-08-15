@@ -9,7 +9,7 @@ How the Coworker system works
 
 ## System Overview
 
-The Coworker add-on is a **3-component system** that enables AI-powered interaction with Blender:
+The Coworker add-on is a **3-component system** that enables AI-powered interaction with **Blender / Bforartists**:
 
 ```mermaid
 graph TB
@@ -46,7 +46,7 @@ graph TB
 
 ### 1. Blender Add-on (`addon/bfa_coworker/`)
 
-Runs inside Blender's Python environment. Provides:
+Runs inside Blender / Bforartists' Python environment. Provides:
 
 - **Chat Panel** (`ui_chat.py`) — In-Blender UI for conversation
 - **Agent Controller** (`agent_controller.py`) — Orchestrates LLM conversations, manages MCP server, handles tool calls

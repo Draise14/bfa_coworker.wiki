@@ -150,3 +150,4 @@ Enable **Log** in Advanced settings to print every tool request/response to the 
 2. Use the **Diagnose** button in the Diagnostics panel.
 3. Search or ask on the [GitHub Issues](https://github.com/bforartists/bfa_coworker/issues) page.
 4. Include the log file content when reporting issues.
+5. Mention whether you're using **Bforartists** or official **Blender** and which version.

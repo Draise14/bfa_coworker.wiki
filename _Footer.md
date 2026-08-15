@@ -5,8 +5,9 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![GitHub](https://img.shields.io/badge/GitHub-bfa__coworker-blue)](https://github.com/bforartists/bfa_coworker)
 
-**Bforartists Coworker** — An MCP-powered agent for Blender.
+**Bforartists Coworker** — An MCP-powered agent for Blender / Bforartists.
 
 - [Main Repository](https://github.com/bforartists/bfa_coworker)
+- [Bforartists](https://github.com/Bforartists/Bforartists) — The artist-friendly Blender fork
 - [Report an Issue](https://github.com/bforartists/bfa_coworker/issues)
 - [Blender MCP Upstream](https://www.blender.org/lab/mcp-server)

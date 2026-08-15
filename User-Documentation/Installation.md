@@ -9,7 +9,7 @@ Coworker v1.1.37 — Blender 5.1.0+
 
 ## 📋 Requirements
 
-- 🟢 **Blender** 5.1.0+ (Bforartists or official Blender build)
+- 🟢 **Blender / Bforartists** 5.1.0+ (Bforartists or official Blender build)
 - 💻 **Operating System**: Windows (primary), macOS/Linux (experimental)
 - 🌐 **Network**: Online access required for model downloads and remote API usage
 - 💾 **Disk Space**: Varies by model — 4 GB to 40+ GB for local LLM models
@@ -37,9 +37,9 @@ The built `.zip` will be in the `dist/` directory.
 
 ---
 
-## 🔌 Install in Blender
+## 🔌 Install in Blender / Bforartists
 
-1. Open Blender.
+1. Open Blender or Bforartists.
 2. Go to **Edit** → **Preferences** → **Add-ons**.
 3. Click the **▼** button at the top of the Add-ons list.
 4. Select **Install from Disk...**.
@@ -65,6 +65,8 @@ After enabling the add-on:
 3. Choose your [[Quick-Start|operating mode]] (Local LLM or Remote API).
 4. Open the **3D Viewport**, press **N** to open the sidebar, and click the **Coworker** tab.
 5. Start chatting!
+
+> 💡 This add-on is developed primarily for **Bforartists** ([github.com/Bforartists/Bforartists](https://github.com/Bforartists/Bforartists)), a fork of Blender with an artist-friendly UI. It also works with official Blender 5.1.0+.
 
 > 📸 **SCREENSHOT NEEDED:** 3D Viewport sidebar showing the Coworker chat panel for the first time
 >
