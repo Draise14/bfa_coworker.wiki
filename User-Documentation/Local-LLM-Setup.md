@@ -7,7 +7,7 @@ Run AI models locally on your machine
 
 ---
 
-## Overview
+## 🧠 Overview
 
 The Coworker add-on can download and run LLM models locally using **llama.cpp** (`llama-server`). This gives you:
 
@@ -18,9 +18,9 @@ The Coworker add-on can download and run LLM models locally using **llama.cpp** 
 
 ---
 
-## Requirements
+## 📋 Requirements
 
-- **GPU**: NVIDIA (CUDA), AMD (ROCm), or Apple Silicon (Metal)
+- 🎮 **GPU**: NVIDIA (CUDA), AMD (ROCm), or Apple Silicon (Metal)
 - **VRAM**: 4 GB minimum (lightweight models), 12 GB+ recommended (mid-range), 24 GB+ (flagship)
 - **RAM**: 16 GB system RAM minimum
 - **Disk Space**: 4–40 GB depending on model size
@@ -28,7 +28,7 @@ The Coworker add-on can download and run LLM models locally using **llama.cpp** 
 
 ---
 
-## Step 1: Install llama-server
+## ⬇️ Step 1: Install llama-server
 
 The add-on can download `llama-server` automatically:
 
@@ -50,9 +50,9 @@ Alternatively, install manually:
 
 ---
 
-## Step 2: Choose a Model
+## 📊 Step 2: Choose a Model
 
-### Option A: Use a Preset (Recommended)
+### ⭐ Option A: Use a Preset (Recommended)
 
 The add-on includes **16 curated model presets** organized by hardware capability:
 
@@ -79,7 +79,7 @@ To select a preset:
     "1. Flagship category, 2. Mid-Range category, 3. Lightweight category, 4. Selected preset, 5. Download button"
 )}
 
-### Option B: Use an Existing Model
+### 📂 Option B: Use an Existing Model
 
 If you already have a GGUF file:
 
@@ -88,7 +88,7 @@ If you already have a GGUF file:
 3. Or click **Open Folder** and place your `.gguf` file in the models directory.
 4. The add-on uses the model directly without downloading.
 
-### Option C: Custom Model
+### 🔧 Option C: Custom Model
 
 For advanced users:
 1. Set **Model Repo ID** to a HuggingFace repo (e.g., `unsloth/Mistral-Small-3.1-24B-Instruct-2503-GGUF`).
@@ -97,7 +97,7 @@ For advanced users:
 
 ---
 
-## Step 3: Download & Start
+## ⬇️ Step 3: Download & Start
 
 1. After selecting a preset or configuring a custom model, click **Download Model**.
 2. The download progress bar shows:
@@ -117,25 +117,25 @@ For advanced users:
 
 ---
 
-## Managing the Local LLM
+## 🎮 Managing the Local LLM
 
-### Start / Stop
+### ▶️ Start / Stop
 - **Start Local LLM** — Starts llama-server with the configured model
 - **Stop Local LLM** — Stops llama-server gracefully (with fallback kill)
 
-### Status Indicators
+### 📊 Status Indicators
 - **Active model** — Shows which model is currently loaded
 - **Running** — Green indicator when llama-server is healthy
 - **Error** — Red indicator with error message
 
-### Port Configuration
+### 🔌 Port Configuration
 - Default LLM port: **8081**
 - Can be changed via Port Offset or individual override in Advanced tab
 - Effective ports shown as read-only labels
 
 ---
 
-## Advanced Settings
+## ⚙️ Advanced Settings
 
 | Setting | Description | Default |
 |---------|-------------|---------|

@@ -7,7 +7,7 @@ Get up and running in 3 steps
 
 ---
 
-## Step 1: Install the Add-on
+## 📥 Step 1: Install the Add-on
 
 1. Download the latest release (`bfa_coworker-1.1.37.zip`) from the [releases page](https://github.com/bforartists/bfa_coworker/releases).
 2. Open Blender → **Edit** → **Preferences** → **Add-ons**.
@@ -24,11 +24,11 @@ Get up and running in 3 steps
 
 ---
 
-## Step 2: Choose Your Operating Mode
+## ⚙️ Step 2: Choose Your Operating Mode
 
 You have two options:
 
-### Option A: Local LLM (Self-Contained)
+### 🖥️ Option A: Local LLM (Self-Contained)
 
 Best for privacy and offline use. Requires a compatible GPU with sufficient VRAM.
 
@@ -47,7 +47,7 @@ Best for privacy and offline use. Requires a compatible GPU with sufficient VRAM
 > - **Callouts:** 1. Operating Mode selector, 2. Model preset buttons, 3. Download button, 4. Progress bar area
 
 
-### Option B: Remote API
+### ☁️ Option B: Remote API
 
 Best for maximum model quality without local hardware requirements.
 
@@ -67,7 +67,7 @@ Best for maximum model quality without local hardware requirements.
 
 ---
 
-## Step 3: Start Chatting
+## 💬 Step 3: Start Chatting
 
 1. Open the **3D Viewport**.
 2. Press **N** to open the sidebar.
@@ -83,7 +83,7 @@ Best for maximum model quality without local hardware requirements.
 
 ---
 
-## Next Steps
+## 📚 Next Steps
 
 - Explore the [[User-Documentation/Configuration|Configuration]] page for detailed settings
 - Learn about the [[User-Documentation/Chat-Interface|Chat Interface]] features

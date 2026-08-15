@@ -9,7 +9,7 @@ The Coworker add-on preferences are organized into **4 tabs**, plus a top-level 
 
 ---
 
-## Operating Mode Selector
+## 🎛️ Operating Mode Selector
 
 At the top of the preferences panel, you'll find the **Operating Mode** selector. This controls how the agent connects to an LLM:
 
@@ -28,15 +28,15 @@ At the top of the preferences panel, you'll find the **Operating Mode** selector
 
 ---
 
-## Tab 1: Local LLM
+## 🖥️ Tab 1: Local LLM
 
 Configure and download local models for the self-contained agent.
 
-### llama-server Status
+### ✅ llama-server Status
 - Shows whether the `llama-server` binary is installed
 - **Download llama-server** button if not found
 
-### Model Presets
+### 📊 Model Presets
 Curated model presets organized by hardware capability:
 
 | Category | VRAM | Example Models |
@@ -45,18 +45,18 @@ Curated model presets organized by hardware capability:
 | **Mid-Range** | 12-20 GB | Mistral Small 3.1 24B, Gemma 3 27B, Phi-4 14B |
 | **Lightweight** | ≤ 8 GB | Qwen3 8B, Gemma 3 12B Vision, Phi-4 14B Q3 |
 
-### Download & Start
+### ⬇️ Download & Start
 - Select a preset → click **Download Model**
 - Progress bar shows percentage, speed, ETA
 - After download, llama-server starts automatically
 - **Cancel** button available during download
 
-### Existing Models
+### 📂 Existing Models
 - **Scan** button to find `.gguf` files in your models directory
 - **Open Folder** to browse the models directory
 - Direct path selection for custom model files
 
-### Advanced Settings
+### ⚙️ Advanced Settings
 - Model Repo ID (HuggingFace)
 - Model Filename
 - Context Window Size (4096–262144 tokens)
@@ -72,15 +72,15 @@ Curated model presets organized by hardware capability:
 
 ---
 
-## Tab 2: Remote API
+## ☁️ Tab 2: Remote API
 
 Configure access to remote LLM providers.
 
-### Provider Selection
+### 🏢 Provider Selection
 - **OpenRouter** (default) — 10 curated models
 - **Custom** — Manual URL entry for any OpenAI-compatible API
 
-### Connection Settings
+### 🔗 Connection Settings
 - API URL (auto-filled by provider selection)
 - API Key (masked input)
 - Model Name (e.g., `openai/gpt-4o`)
@@ -88,7 +88,7 @@ Configure access to remote LLM providers.
 - **Browse Models** — Open openrouter.ai/models in your browser
 - **Test Connection** — Verify the API is reachable
 
-### Saved Provider Profiles
+### 💾 Saved Provider Profiles
 - Save multiple provider configurations
 - Load and delete saved profiles
 - Useful for switching between different API services
@@ -102,11 +102,11 @@ Configure access to remote LLM providers.
 
 ---
 
-## Tab 3: Generative
+## 🎨 Tab 3: Generative
 
 Experimental image/video/audio generation backends.
 
-### Backend Selection
+### 🔙 Backend Selection
 | Backend | Description |
 |---------|-------------|
 | **Local (Built-in)** | Run generative models locally via diffusers/torch |
@@ -114,7 +114,7 @@ Experimental image/video/audio generation backends.
 | **ComfyUI** | Connect to a local ComfyUI server |
 | **Remote API** | Use a remote OpenAI-compatible generation API |
 
-### Poly Haven Test
+### 🌐 Poly Haven Test
 - **Download Test HDRI** — Test CC0 HDRI download
 - **Download Test Texture** — Test CC0 texture download
 
@@ -127,32 +127,32 @@ Experimental image/video/audio generation backends.
 
 ---
 
-## Tab 4: Advanced
+## ⚙️ Tab 4: Advanced
 
 Port settings, external harness configuration, skills, and diagnostics.
 
-### Bridge Server
+### 🌉 Bridge Server
 - Host and port configuration
 - Server status indicator (Running/Stopped)
 
-### MCP Server (External Harness)
+### 🔌 MCP Server (External Harness)
 - **STDIO mode** — Claude Desktop config snippet with copy button
 - **Network mode** — Host/port settings with start/stop controls
 
-### Agent Control
+### 🤖 Agent Control
 - Auto-Start Agent toggle
 - Check Status button (pings bridge, MCP, and LLM)
 
-### Port Settings
+### 🔌 Port Settings
 - Port Offset (global offset for all ports)
 - Individual overrides for Bridge, MCP, and LLM ports
 - Effective ports display (read-only)
 
-### Skills
+### 📚 Skills
 - Shows loaded skill files for the current Blender version
 - Custom Skills text area for project-specific instructions
 
-### Text Editor Memory Bank
+### 📝 Text Editor Memory Bank
 - Toggle to save executed code to new text datablocks
 
 > 📸 **SCREENSHOT NEEDED:** Advanced tab showing port settings, MCP server config, and diagnostics
@@ -164,7 +164,7 @@ Port settings, external harness configuration, skills, and diagnostics.
 
 ---
 
-## Diagnostics Panel
+## 🩺 Diagnostics Panel
 
 When `BFACW_DEBUG=True`, a diagnostics panel appears below all tabs with:
 
@@ -187,6 +187,6 @@ When `BFACW_DEBUG=True`, a diagnostics panel appears below all tabs with:
 
 ---
 
-## Preference Properties Reference
+## 📖 Preference Properties Reference
 
 See the full [[API-Glossary/Preferences-Reference|Preferences Reference]] for a complete list of all configurable properties.

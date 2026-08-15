@@ -7,7 +7,7 @@ Connect to cloud LLM providers
 
 ---
 
-## Overview
+## ☁️ Overview
 
 The Coworker add-on supports any OpenAI-compatible API, including:
 
@@ -19,26 +19,26 @@ The Coworker add-on supports any OpenAI-compatible API, including:
 
 ---
 
-## Quick Setup
+## 🚀 Quick Setup
 
 ### Step 1: Select Operating Mode
 
 1. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker**.
 2. Set **Operating Mode** to **"Remote API"**.
 
-### Step 2: Choose a Provider
+### 🏢 Step 2: Choose a Provider
 
 1. In the **Remote API** tab, select a provider from the dropdown.
 2. **OpenRouter** is pre-configured with 10 curated models.
 3. Select **Custom** to enter any OpenAI-compatible endpoint manually.
 
-### Step 3: Enter Credentials
+### 🔑 Step 3: Enter Credentials
 
 1. **API URL** — Auto-filled by provider selection (e.g., `https://openrouter.ai/api`).
 2. **API Key** — Enter your key (masked for security).
 3. **Model Name** — Enter the model ID (e.g., `openai/gpt-4o`).
 
-### Step 4: Test Connection
+### ✅ Step 4: Test Connection
 
 Click **Test Connection** to verify everything works. A success message confirms connectivity.
 
@@ -51,21 +51,21 @@ Click **Test Connection** to verify everything works. A success message confirms
 
 ---
 
-## Provider Presets
+## 🏢 Provider Presets
 
-### OpenRouter (Default)
+### 🌐 OpenRouter (Default)
 - 10 curated models including Claude 4.6 Sonnet, GPT-4.1, GPT-4o, DeepSeek Chat V3, Gemini 2.5 Flash/Pro, Llama 4 Maverick, Qwen3.6 35B, Mistral Small 3.1, GPT-5 Mini
 - Live model listing via `/v1/models` endpoint
 - API key from [openrouter.ai/keys](https://openrouter.ai/keys)
 
-### Custom Provider
+### 🔧 Custom Provider
 - Any OpenAI-compatible API endpoint
 - Manual URL and key entry
 - Flexible for self-hosted or private API services
 
 ---
 
-## Saved Provider Profiles
+## 💾 Saved Provider Profiles
 
 You can save multiple provider configurations and switch between them:
 
@@ -89,7 +89,7 @@ This is useful for:
 
 ---
 
-## Model Browser
+## 🔍 Model Browser
 
 Click **Browse Models** to open [openrouter.ai/models](https://openrouter.ai/models) in your web browser. This lets you:
 
@@ -100,7 +100,7 @@ Click **Browse Models** to open [openrouter.ai/models](https://openrouter.ai/mod
 
 ---
 
-## API Key Security
+## 🔒 API Key Security
 
 - API keys are stored in Blender's preferences (not in the .blend file)
 - Keys are masked in the UI
@@ -109,14 +109,14 @@ Click **Browse Models** to open [openrouter.ai/models](https://openrouter.ai/mod
 
 ---
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
-| **Connection failed** | Check URL and API key |
-| **Model not found** | Verify the model ID is correct |
-| **Rate limited** | Wait and retry, or upgrade your API plan |
-| **Slow responses** | Try a faster model or check your internet connection |
-| **Authentication error** | Regenerate your API key |
+| ❌ **Connection failed** | Check URL and API key |
+| 🔍 **Model not found** | Verify the model ID is correct |
+| ⏱️ **Rate limited** | Wait and retry, or upgrade your API plan |
+| 🐢 **Slow responses** | Try a faster model or check your internet connection |
+| 🔑 **Authentication error** | Regenerate your API key |
 
 See [[User-Documentation/Troubleshooting|Troubleshooting]] for more help.

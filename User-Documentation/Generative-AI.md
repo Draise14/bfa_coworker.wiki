@@ -7,13 +7,13 @@ Image, Video, and Audio Generation (Experimental)
 
 ---
 
-## Overview
+## 🎨 Overview
 
 The Coworker add-on includes an experimental generative AI system for creating images, videos, and audio directly from Blender. This is a **Work in Progress** feature.
 
 ---
 
-## Backends
+## 🔙 Backends
 
 | Backend | Description | Status |
 |---------|-------------|--------|
@@ -31,7 +31,7 @@ The Coworker add-on includes an experimental generative AI system for creating i
 
 ---
 
-## Plugin System
+## 🧩 Plugin System
 
 The generative system uses a plugin architecture:
 
@@ -46,7 +46,7 @@ Plugins are auto-discovered from the `gen_plugins/` directory. Each plugin exten
 
 ---
 
-## Poly Haven Integration
+## 🌐 Poly Haven Integration
 
 The add-on includes tools for downloading CC0 assets from [Poly Haven](https://polyhaven.com/):
 
@@ -67,22 +67,22 @@ Test buttons are available in the Generative tab:
 
 ---
 
-## Configuration
+## ⚙️ Configuration
 
-### Local Backend
+### 🖥️ Local Backend
 - **Models Directory** — Where generative models are cached
 - **Output Directory** — Where generated media is saved
 - **Auto-Download Models** — Download models on first use
 
-### ComfyUI Backend
+### 🔗 ComfyUI Backend
 - **ComfyUI URL** — URL of your ComfyUI server (default: `http://127.0.0.1:8188`)
 
-### Remote Backend
+### ☁️ Remote Backend
 - **Remote Gen API URL** — OpenAI-compatible generation endpoint
 - **Remote Gen API Key** — API key for the remote service
 
 ---
 
-## Creating Custom Plugins
+## 🧩 Creating Custom Plugins
 
 See the [[Developer-Documentation/Plugin-System|Plugin System]] developer documentation for details on creating custom generative plugins.

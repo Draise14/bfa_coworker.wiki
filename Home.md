@@ -29,14 +29,14 @@
 
 | Feature | Description |
 |---------|-------------|
-| **Self-Contained** | Everything bundled — no external tools or Python setup needed |
-| **Local LLM** | Download and run models locally via llama.cpp (16 curated presets) |
-| **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| **MCP Tools** | 24+ dedicated tools for scene inspection, navigation, rendering, and more |
-| **Chat UI** | In-Blender chat panel with streaming responses, reasoning display, @mentions |
-| **Generative AI** | Experimental image/video/audio generation via plugins |
-| **Poly Haven** | Download CC0 assets (HDRIs, textures) directly from the agent |
-| **Test Suites** | Built-in multi-step artist workflow benchmarks |
+| 📦 **Self-Contained** | Everything bundled — no external tools or Python setup needed |
+| 🧠 **Local LLM** | Download and run models locally via llama.cpp (16 curated presets) |
+| ☁️ **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
+| 🔧 **MCP Tools** | 24+ dedicated tools for scene inspection, navigation, rendering, and more |
+| 💬 **Chat UI** | In-Blender chat panel with streaming responses, reasoning display, @mentions |
+| 🎨 **Generative AI** | Experimental image/video/audio generation via plugins |
+| 🌐 **Poly Haven** | Download CC0 assets (HDRIs, textures) directly from the agent |
+| 🧪 **Test Suites** | Built-in multi-step artist workflow benchmarks |
 
 ---
 
@@ -68,18 +68,18 @@ graph TB
 
 | Section | Pages |
 |---------|-------|
-| [Quick Start](Quick-Start.md) | Install → Configure → Chat in 3 steps |
-| [User Documentation](User-Documentation/Installation.md) | Installation, Configuration, Chat Interface, Local LLM, Remote API, Generative AI, Troubleshooting |
-| [Developer Documentation](Developer-Documentation/Architecture.md) | Architecture, Addon Structure, MCP Server, MCP Tools, Plugin System, Skills, Building, Contributing |
-| [API & Glossary](API-Glossary/Operators-Reference.md) | Operators Reference, Preferences Reference, MCP Tools Reference, Glossary |
+| 🚀 [Quick Start](Quick-Start.md) | Install → Configure → Chat in 3 steps |
+| 👤 [User Documentation](User-Documentation/Installation.md) | Installation, Configuration, Chat Interface, Local LLM, Remote API, Generative AI, Troubleshooting |
+| 🛠️ [Developer Documentation](Developer-Documentation/Architecture.md) | Architecture, Addon Structure, MCP Server, MCP Tools, Plugin System, Skills, Building, Contributing |
+| 📋 [API & Glossary](API-Glossary/Operators-Reference.md) | Operators Reference, Preferences Reference, MCP Tools Reference, Glossary |
 
 ---
 
 ## Quick Stats
 
-- **39** Operator classes registered
-- **27** MCP tools available
-- **16** Curated model presets (Flagship, Mid-Range, Lightweight)
-- **10** Remote provider presets (OpenRouter)
-- **6** Built-in test suites
-- **4** Generative plugin types (Image, Video, Audio, Text)
+- 🎯 **39** Operator classes registered
+- 🔧 **27** MCP tools available
+- 🧠 **16** Curated model presets (Flagship, Mid-Range, Lightweight)
+- ☁️ **10** Remote provider presets (OpenRouter)
+- 🧪 **6** Built-in test suites
+- 🎨 **4** Generative plugin types (Image, Video, Audio, Text)

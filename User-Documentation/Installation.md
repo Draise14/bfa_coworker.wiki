@@ -7,25 +7,25 @@ Coworker v1.1.37 — Blender 5.1.0+
 
 ---
 
-## Requirements
+## 📋 Requirements
 
-- **Blender** 5.1.0+ (Bforartists or official Blender build)
-- **Operating System**: Windows (primary), macOS/Linux (experimental)
-- **Network**: Online access required for model downloads and remote API usage
-- **Disk Space**: Varies by model — 4 GB to 40+ GB for local LLM models
-- **RAM/VRAM**: Varies by model — see model presets for details
+- 🟢 **Blender** 5.1.0+ (Bforartists or official Blender build)
+- 💻 **Operating System**: Windows (primary), macOS/Linux (experimental)
+- 🌐 **Network**: Online access required for model downloads and remote API usage
+- 💾 **Disk Space**: Varies by model — 4 GB to 40+ GB for local LLM models
+- 🧠 **RAM/VRAM**: Varies by model — see model presets for details
 
 ---
 
-## Download
+## 📦 Download
 
-### Option 1: GitHub Releases (Recommended)
+### ⬇️ Option 1: GitHub Releases (Recommended)
 
 1. Go to the [releases page](https://github.com/bforartists/bfa_coworker/releases).
 2. Download the latest `bfa_coworker-1.1.37.zip`.
 3. Do **not** extract the zip — Blender installs it directly.
 
-### Option 2: Build from Source
+### 🔨 Option 2: Build from Source
 
 ```bash
 git clone https://github.com/bforartists/bfa_coworker.git
@@ -37,7 +37,7 @@ The built `.zip` will be in the `dist/` directory.
 
 ---
 
-## Install in Blender
+## 🔌 Install in Blender
 
 1. Open Blender.
 2. Go to **Edit** → **Preferences** → **Add-ons**.
@@ -56,7 +56,7 @@ The built `.zip` will be in the `dist/` directory.
 
 ---
 
-## First Launch
+## 🚀 First Launch
 
 After enabling the add-on:
 
@@ -75,7 +75,7 @@ After enabling the add-on:
 
 ---
 
-## Updating
+## 🔄 Updating
 
 1. Download the new `.zip` from the releases page.
 2. In Blender Preferences → Add-ons, expand the Coworker entry.
@@ -85,7 +85,7 @@ After enabling the add-on:
 
 ---
 
-## Uninstalling
+## 🗑️ Uninstalling
 
 1. Go to **Edit** → **Preferences** → **Add-ons**.
 2. Find **Coworker** in the list.

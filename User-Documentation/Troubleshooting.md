@@ -17,12 +17,12 @@ The add-on uses three ports by default:
 | MCP Server | 9191 | HTTP server for tool calls |
 | LLM Server | 8081 | llama-server API endpoint |
 
-### Symptoms
+### ⚠️ Symptoms
 - Agent fails to start
 - "Port already in use" errors
 - Intermittent connection failures
 
-### Solutions
+### ✅ Solutions
 
 1. **Check Ports** — Use the **Check Ports** button in the Diagnostics panel.
 2. **Port Offset** — Increase the Port Offset in Advanced tab by 1, 2, 3...
@@ -38,70 +38,70 @@ The add-on uses three ports by default:
 
 ---
 
-## Model Download Issues
+## ⬇️ Model Download Issues
 
-### 401 Unauthorized
+### 🔒 401 Unauthorized
 - The model requires authentication.
 - Set a **HuggingFace Token** in Advanced settings.
 - Get a token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
 
-### 403 Forbidden
+### 🚫 403 Forbidden
 - You don't have access to this model.
 - Visit the model page on HuggingFace and grant access.
 - Some models require accepting terms of use.
 
-### 404 Not Found
+### 🔍 404 Not Found
 - Check the **Model Repo ID** and **Model Filename**.
 - Verify the repo exists at huggingface.co.
 - Check the filename matches exactly (case-sensitive).
 
-### Download Stalls or Times Out
+### ⏱️ Download Stalls or Times Out
 - Check your internet connection.
 - Try a smaller model.
 - The add-on falls back to `llama-server --hf-repo/--hf-file` if direct download fails.
 
-### Insufficient Disk Space
+### 💾 Insufficient Disk Space
 - The add-on checks disk space before downloading.
 - Free up space or change the models directory.
 
 ---
 
-## LLM Server Issues
+## 🖥️ LLM Server Issues
 
-### llama-server Won't Start
+### 🚫 llama-server Won't Start
 - Re-download the llama-server binary.
 - Check the binary path in Advanced settings.
 - Try running `llama-server` manually from the command line.
 
-### Out of Memory
+### 💥 Out of Memory
 - Reduce **Context Window Size** (try 8192).
 - Use a smaller model preset.
 - Close other GPU-intensive applications.
 
-### Slow Responses
+### 🐢 Slow Responses
 - Use a smaller model.
 - Reduce context window size.
 - Check if another process is using the GPU.
 
-### Jinja Template Errors
+### ⚠️ Jinja Template Errors
 - Reduce context window size.
 - The error means the context is full — the model can't process more tokens.
 
 ---
 
-## Connection Issues
+## 🔗 Connection Issues
 
-### Agent Shows "Not Running"
+### ⛔ Agent Shows "Not Running"
 - Start the agent from the Chat panel or Preferences.
 - Check that the bridge server is running.
 - Verify ports are not in use.
 
-### "Online Access Must Be Enabled"
+### 🌐 "Online Access Must Be Enabled"
 - Blender requires online access permission.
 - Enable it in Blender's System Preferences.
 - Or use `--online-mode` from the command line.
 
-### Remote API Connection Fails
+### ❌ Remote API Connection Fails
 - Check the API URL and key.
 - Verify your internet connection.
 - Check the API provider's status page.
@@ -109,24 +109,24 @@ The add-on uses three ports by default:
 
 ---
 
-## Chat Issues
+## 💬 Chat Issues
 
-### Messages Not Sending
+### 📤 Messages Not Sending
 - Check that the agent is running.
 - Check for the "Already processing" warning (double-click guard).
 - Clear the conversation with **New Thread**.
 
-### Responses Are Cut Off
+### ✂️ Responses Are Cut Off
 - Increase **Max Output Tokens**.
 - The add-on auto-continues on truncation (max 2 attempts).
 
-### Wrong Model Responding
+### 🤔 Wrong Model Responding
 - Check the configured model in Preferences.
 - Verify the operating mode (Local vs Remote).
 
 ---
 
-## Log Files
+## 📝 Log Files
 
 The add-on writes logs to:
 
@@ -144,7 +144,7 @@ Enable **Log** in Advanced settings to print every tool request/response to the 
 
 ---
 
-## Getting Help
+## 🆘 Getting Help
 
 1. Check the log file for error details.
 2. Use the **Diagnose** button in the Diagnostics panel.

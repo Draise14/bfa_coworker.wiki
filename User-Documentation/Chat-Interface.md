@@ -7,7 +7,7 @@ In-Blender AI Chat Panel
 
 ---
 
-## Overview
+## 💬 Overview
 
 The Coworker chat panel provides an in-Blender interface for interacting with the AI agent. It's available in the **3D Viewport sidebar** and the **Text Editor sidebar**.
 
@@ -22,13 +22,13 @@ The Coworker chat panel provides an in-Blender interface for interacting with th
 
 ## Panel Layout
 
-### Header Section
+### 📋 Header Section
 - **Agent Status** — Shows current state (Idle, Thinking..., Running, Stopped)
 - **Liveness Dots** — Green/yellow/red indicators for Bridge, MCP, and LLM
 - **Mode Indicator** — Shows current chat mode (Agent or Ask)
 - **Tool Count** — Number of tools available to the agent
 
-### Conversation History
+### 💭 Conversation History
 - Messages grouped into turns (user + agent response)
 - Newest messages appear at the top
 - Each turn shows:
@@ -36,7 +36,7 @@ The Coworker chat panel provides an in-Blender interface for interacting with th
   - **Agent response** with reasoning (collapsible) and tool results
   - **Tool results** shown in sub-boxes with summary and expandable details
 
-### Input Area
+### ⌨️ Input Area
 - Multi-line text input field
 - **@mention** button for searching and inserting object names
 - **Send** button (or Ctrl+Enter)
@@ -52,19 +52,19 @@ The Coworker chat panel provides an in-Blender interface for interacting with th
 
 ---
 
-## Chat Modes
+## 🔄 Chat Modes
 
-### Agent Mode
+### 🤖 Agent Mode
 The LLM can execute tools — create objects, modify scenes, render, etc. Full agent capabilities.
 
-### Ask Mode
+### ❓ Ask Mode
 Read-only Q&A mode. The LLM can search documentation and inspect the scene but cannot make changes.
 
 Toggle between modes using the dropdown in the chat panel header.
 
 ---
 
-## @Mentions
+## @️ Mentions
 
 Type `@` in the chat input or click the **@** button to open the object search popup. This lets you:
 
@@ -74,7 +74,7 @@ Type `@` in the chat input or click the **@** button to open the object search p
 
 ---
 
-## Project Rules
+## 📜 Project Rules
 
 You can add custom instructions that are injected into every conversation:
 
@@ -91,7 +91,7 @@ Rules are useful for:
 
 ---
 
-## Conversation History
+## 💾 Conversation History
 
 - Chat history is automatically saved per `.blend` file
 - Stored as JSON in `scripts/bfa_coworker_chat_history/`
@@ -101,7 +101,7 @@ Rules are useful for:
 
 ---
 
-## Text Editor Panel
+## 📝 Text Editor Panel
 
 The Coworker panel is also available in the **Text Editor** sidebar, providing the same chat interface for users who prefer working with text editors.
 
