@@ -2,27 +2,27 @@
 
 # Sidebar
 
-- 🏠 [[Home]]
-- 🚀 [[Quick-Start]]
+- 🏠 [Home](https://github.com/Draise14/bfa_coworker/wiki/Home)
+- 🚀 [Quick Start](https://github.com/Draise14/bfa_coworker/wiki/Quick-Start)
 - 👤 **User Documentation**
-  - 📥 [[User-Documentation/Installation]]
-  - ⚙️ [[User-Documentation/Configuration]]
-  - 💬 [[User-Documentation/Chat-Interface]]
-  - 🖥️ [[User-Documentation/Local-LLM-Setup]]
-  - ☁️ [[User-Documentation/Remote-API-Setup]]
-  - 🎨 [[User-Documentation/Generative-AI]]
-  - 🔧 [[User-Documentation/Troubleshooting]]
+  - 📥 [Installation](https://github.com/Draise14/bfa_coworker/wiki/User-Documentation/Installation)
+  - ⚙️ [Configuration](https://github.com/Draise14/bfa_coworker/wiki/User-Documentation/Configuration)
+  - 💬 [Chat Interface](https://github.com/Draise14/bfa_coworker/wiki/User-Documentation/Chat-Interface)
+  - 🖥️ [Local LLM Setup](https://github.com/Draise14/bfa_coworker/wiki/User-Documentation/Local-LLM-Setup)
+  - ☁️ [Remote API Setup](https://github.com/Draise14/bfa_coworker/wiki/User-Documentation/Remote-API-Setup)
+  - 🎨 [Generative AI](https://github.com/Draise14/bfa_coworker/wiki/User-Documentation/Generative-AI)
+  - 🔧 [Troubleshooting](https://github.com/Draise14/bfa_coworker/wiki/User-Documentation/Troubleshooting)
 - 🛠️ **Developer Documentation**
-  - 🏗️ [[Developer-Documentation/Architecture]]
-  - 📁 [[Developer-Documentation/Addon-Structure]]
-  - 🔌 [[Developer-Documentation/MCP-Server]]
-  - 🔧 [[Developer-Documentation/MCP-Tools]]
-  - 🧩 [[Developer-Documentation/Plugin-System]]
-  - 📚 [[Developer-Documentation/Skills-System]]
-  - 🧪 [[Developer-Documentation/Building-and-Testing]]
-  - 🤝 [[Developer-Documentation/Contributing]]
+  - 🏗️ [Architecture](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/Architecture)
+  - 📁 [Addon Structure](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/Addon-Structure)
+  - 🔌 [MCP Server](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/MCP-Server)
+  - 🔧 [MCP Tools](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/MCP-Tools)
+  - 🧩 [Plugin System](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/Plugin-System)
+  - 📚 [Skills System](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/Skills-System)
+  - 🧪 [Building & Testing](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/Building-and-Testing)
+  - 🤝 [Contributing](https://github.com/Draise14/bfa_coworker/wiki/Developer-Documentation/Contributing)
 - 📋 **API & Glossary**
-  - 🎯 [[API-Glossary/Operators-Reference]]
-  - 📊 [[API-Glossary/Preferences-Reference]]
-  - 🔧 [[API-Glossary/MCP-Tools-Reference]]
-  - 📖 [[API-Glossary/Glossary]]
+  - 🎯 [Operators Reference](https://github.com/Draise14/bfa_coworker/wiki/API-Glossary/Operators-Reference)
+  - 📊 [Preferences Reference](https://github.com/Draise14/bfa_coworker/wiki/API-Glossary/Preferences-Reference)
+  - 🔧 [MCP Tools Reference](https://github.com/Draise14/bfa_coworker/wiki/API-Glossary/MCP-Tools-Reference)
+  - 📖 [Glossary](https://github.com/Draise14/bfa_coworker/wiki/API-Glossary/Glossary)
