@@ -80,9 +80,9 @@ graph TB
 | Section | Pages |
 |---------|-------|
 | 🚀 **[Quick Start](Quick-Start)** | Install → Configure → Chat in 3 steps |
-| 👤 **[User Documentation](User-Documentation-Installation)** | Installation, Configuration, Chat Interface, Local LLM, Remote API, Generative AI, Troubleshooting |
-| 🛠️ **[Developer Documentation](Developer-Documentation-Architecture)** | Architecture, Addon Structure, MCP Server, MCP Tools, Plugin System, Skills, Building, Contributing |
-| 📋 **[API & Glossary](API-Glossary-Operators-Reference)** | Operators Reference, Preferences Reference, MCP Tools Reference, Glossary |
+| 👤 **[User Documentation](Installation)** | Installation, Configuration, Chat Interface, Local LLM, Remote API, Generative AI, Troubleshooting |
+| 🛠️ **[Developer Documentation](Architecture)** | Architecture, Addon Structure, MCP Server, MCP Tools, Plugin System, Skills, Building, Contributing |
+| 📋 **[API & Glossary](Operators-Reference)** | Operators Reference, Preferences Reference, MCP Tools Reference, Glossary |
 
 ---
 
