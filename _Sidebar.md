@@ -2,27 +2,27 @@
 
 # Sidebar
 
-- 🏠 [Home](/Home)
-- 🚀 [Quick Start](/Quick-Start)
+- 🏠 [[Home]]
+- 🚀 [[Quick-Start]]
 - 👤 **User Documentation**
-  - 📥 [Installation](/User-Documentation/Installation)
-  - ⚙️ [Configuration](/User-Documentation/Configuration)
-  - 💬 [Chat Interface](/User-Documentation/Chat-Interface)
-  - 🖥️ [Local LLM Setup](/User-Documentation/Local-LLM-Setup)
-  - ☁️ [Remote API Setup](/User-Documentation/Remote-API-Setup)
-  - 🎨 [Generative AI](/User-Documentation/Generative-AI)
-  - 🔧 [Troubleshooting](/User-Documentation/Troubleshooting)
+  - 📥 [[User-Documentation/Installation]]
+  - ⚙️ [[User-Documentation/Configuration]]
+  - 💬 [[User-Documentation/Chat-Interface]]
+  - 🖥️ [[User-Documentation/Local-LLM-Setup]]
+  - ☁️ [[User-Documentation/Remote-API-Setup]]
+  - 🎨 [[User-Documentation/Generative-AI]]
+  - 🔧 [[User-Documentation/Troubleshooting]]
 - 🛠️ **Developer Documentation**
-  - 🏗️ [Architecture](/Developer-Documentation/Architecture)
-  - 📁 [Addon Structure](/Developer-Documentation/Addon-Structure)
-  - 🔌 [MCP Server](/Developer-Documentation/MCP-Server)
-  - 🔧 [MCP Tools](/Developer-Documentation/MCP-Tools)
-  - 🧩 [Plugin System](/Developer-Documentation/Plugin-System)
-  - 📚 [Skills System](/Developer-Documentation/Skills-System)
-  - 🧪 [Building & Testing](/Developer-Documentation/Building-and-Testing)
-  - 🤝 [Contributing](/Developer-Documentation/Contributing)
+  - 🏗️ [[Developer-Documentation/Architecture]]
+  - 📁 [[Developer-Documentation/Addon-Structure]]
+  - 🔌 [[Developer-Documentation/MCP-Server]]
+  - 🔧 [[Developer-Documentation/MCP-Tools]]
+  - 🧩 [[Developer-Documentation/Plugin-System]]
+  - 📚 [[Developer-Documentation/Skills-System]]
+  - 🧪 [[Developer-Documentation/Building-and-Testing]]
+  - 🤝 [[Developer-Documentation/Contributing]]
 - 📋 **API & Glossary**
-  - 🎯 [Operators Reference](/API-Glossary/Operators-Reference)
-  - 📊 [Preferences Reference](/API-Glossary/Preferences-Reference)
-  - 🔧 [MCP Tools Reference](/API-Glossary/MCP-Tools-Reference)
-  - 📖 [Glossary](/API-Glossary/Glossary)
+  - 🎯 [[API-Glossary/Operators-Reference]]
+  - 📊 [[API-Glossary/Preferences-Reference]]
+  - 🔧 [[API-Glossary/MCP-Tools-Reference]]
+  - 📖 [[API-Glossary/Glossary]]
