@@ -13,6 +13,7 @@ How to build, test, and contribute
 - Python 3.10+
 - Blender / Bforartists 5.1+
 - Git
+- `pip install build` (for dependency bundling)
 
 ### Build Command
 
@@ -20,24 +21,53 @@ How to build, test, and contribute
 # Build the addon .zip
 python build_addon.py
 
-# Build and install
+# Build and install into Blender
 python build_addon.py --install
 
-# Build, install, and enable
+# Build, install, and enable in Blender
 python build_addon.py --install --enable
 
-# Specify Blender executable
+# Specify Blender executable path
 python build_addon.py --blender /path/to/blender.exe
 
-# Specify output directory
+# Specify output directory for the .zip
 python build_addon.py --output-dir ./my-releases
 ```
 
-The build script:
-1. Bundles MCP dependencies into `vendor/deps/`
-2. Copies `blmcp` source into `vendor/blmcp/`
-3. Creates the `.zip` extension package
-4. Optionally installs and enables in Blender
+### What the Build Script Does
+
+The `build_addon.py` script performs these steps:
+
+1. **Vendor MCP Dependencies** — Installs the MCP server's Python dependencies into `vendor/deps/` using pip
+2. **Bundle blmcp** — Copies the `mcp/blmcp/` source tree into `vendor/blmcp/`
+3. **Package Extension** — Creates a `.zip` file compatible with Blender's extension system
+4. **Install (optional)** — If `--install` is passed, copies the `.zip` to Blender's extension directory
+5. **Enable (optional)** — If `--enable` is passed, writes the extension manifest to Blender's config
+
+The output `.zip` is placed in the `dist/` directory by default.
+
+### Build Options
+
+| Flag | Description |
+|------|-------------|
+| `--install` | Install the built `.zip` into Blender's extension directory |
+| `--enable` | Enable the add-on in Blender's preferences (implies `--install`) |
+| `--blender PATH` | Path to the Blender executable (used for install/enable) |
+| `--output-dir DIR` | Custom output directory (default: `dist/`) |
+| `--no-vendor` | Skip vendoring dependencies (for development) |
+
+### Build Output Structure
+
+```
+dist/
+└── bfa_coworker-X.Y.Z.zip
+    └── bfa_coworker/
+        ├── __init__.py
+        ├── ... (all addon files)
+        └── vendor/
+            ├── deps/       # Bundled Python packages
+            └── blmcp/      # MCP server source
+```
 
 ---
 
@@ -95,7 +125,7 @@ Located in `tests/integration/`:
 - `test_blender_mcp_with_llm.py` — End-to-end tests with a real LLM
 
 ### Built-in Test Suites
-The add-on includes 6 multi-step test suites accessible from the Diagnostics panel:
+The add-on includes 8 multi-step test suites accessible from the Diagnostics panel:
 
 | Suite | Steps | Description |
 |-------|-------|-------------|
@@ -105,6 +135,8 @@ The add-on includes 6 multi-step test suites accessible from the Diagnostics pan
 | Assets + Materials | 5 | HDRI, textures, glass material, three-point lighting |
 | Baseline | 6 | General capability baseline test |
 | Error Handling | 3 | Tests error recovery and graceful failure |
+| Vision: Camera | 4 | Vision models: camera placement + reframing verified via viewport screenshots |
+| Vision: Place | 5 | Vision models: stacking and relative placement verified visually via screenshots |
 
 ---
 
@@ -112,8 +144,11 @@ The add-on includes 6 multi-step test suites accessible from the Diagnostics pan
 
 ### Unit Tests
 ```bash
+# Run a single test file
 python tests/test_tool_listing.py
-python tests/test_rst_parse.py
+
+# Run all unit tests
+python -m unittest discover tests -v
 ```
 
 ### Integration Tests
@@ -157,3 +192,16 @@ make check_all  # Runs ruff, mypy, vulture, license, ascii, namespace
 - `__all__` defined in every module
 - Type annotations on all functions
 - Pylint disable comments for Blender-specific imports
+
+---
+
+## Troubleshooting Builds
+
+| Problem | Solution |
+|---------|----------|
+| **`ModuleNotFoundError: build`** | Run `pip install build` |
+| **Vendor deps fail to install** | Check internet connection; try `--no-vendor` for a quick dev build |
+| **Blender not found** | Use `--blender /path/to/blender.exe` to specify the location |
+| **Permission denied on install** | Run the build script with appropriate permissions, or install the `.zip` manually |
+| **Extension not appearing in Blender** | Check Blender's extension directory; verify the manifest version matches Blender's requirements |
+| **Wiki generation fails** | Ensure you're running from the repo root; check that `_misc/generate_wiki.py` exists |

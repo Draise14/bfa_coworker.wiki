@@ -2,14 +2,14 @@
 
 # Operators Reference
 
-All 39 operator classes
+All 40 operator classes
 
 
 ---
 
 ## Summary
 
-The add-on registers **39 operator classes** that provide the user interface for controlling the Coworker system.
+The add-on registers **40 operator classes** that provide the user interface for controlling the Coworker system.
 
 | Class Name | ID Name | Label | Description | Module |
 | --- | --- | --- | --- | --- |
@@ -33,9 +33,15 @@ The add-on registers **39 operator classes** that provide the user interface for
 | `_BFACW_OT_cancel_download` | `bfacw.cancel_download` | Cancel Download | Cancel the in-progress model download | `operators_llm.py` |
 | `_BFACW_OT_start_llm` | `bfacw.start_llm` | Start Local LLM | Start the local llama-server with the configured model | `operators_llm.py` |
 | `_BFACW_OT_stop_llm` | `bfacw.stop_llm` | Stop Local LLM | Stop the local llama-server | `operators_llm.py` |
-| `_BFACW_OT_download_llama_server` | `bfacw.download_llama_server` | Download llama-server | Download and install the llama-server binary from GitHub releases | `operators_llm.py` |
+| `_BFACW_OT_download_llama_server` | `bfacw.download_llama_server` | Download llama-server | Download and install the llama-server binary from GitHub releases.
+Select the GPU backend above (Auto / CUDA / Vulkan / CPU) before downloading.
+The addon bundles its own copy — no manual PATH setup needed.
+To use a custom llama.cpp build instead, add its folder to your PATH:
+  Windows: System Properties → Environment Variables → Path
+  macOS/Linux: export PATH="/path/to/llama.cpp/build/bin:$PATH" | `operators_llm.py` |
 | `_BFACW_OT_scan_existing_models` | `bfacw.scan_existing_models` | Scan for Models | Scan the models directory and HuggingFace cache for GGUF model files | `operators_llm.py` |
 | `_BFACW_OT_select_preset` | `bfacw.select_preset` | Select Preset | Select this recommended model preset | `operators_llm.py` |
+| `_BFACW_OT_set_ctx_preset` | `bfacw.set_ctx_preset` | Set Context Size | Set the context window size for the local LLM | `operators_llm.py` |
 | `_BFACW_OT_select_existing_model` | `bfacw.select_existing_model` | Use This Model | Use the selected model file directly | `operators_llm.py` |
 | `_BFACW_OT_open_models_dir` | `bfacw.open_models_dir` | Open Models Directory | Open the models download folder in your file browser | `operators_llm.py` |
 | `_BFACW_OT_server_start` | `bfacw.server_start` | Start Bridge Server | Start the MCP socket bridge server that the MCP server can connect to | `operators_server.py` |

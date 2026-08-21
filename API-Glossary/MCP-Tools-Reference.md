@@ -86,6 +86,17 @@ The MCP server provides **27 tools** for interacting with Blender.
 |------|---------|
 | `execute_blender_code` | Execute arbitrary Python code in Blender |
 
+### Materials & Lighting
+| Tool | Purpose |
+|------|---------|
+| `setup_pbr_material` | Create a physically-based material with optional Polyhaven textures |
+| `three_point_lighting_rig` | Create a three-point lighting rig (key, fill, rim) targeting an object |
+
+### Animation
+| Tool | Purpose |
+|------|---------|
+| `batch_keyframe_insert` | Insert keyframes on multiple objects across multiple frames |
+
 ### Poly Haven
 | Tool | Purpose |
 |------|---------|

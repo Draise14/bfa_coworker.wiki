@@ -42,12 +42,12 @@ The Coworker add-on supports any OpenAI-compatible API, including:
 
 Click **Test Connection** to verify everything works. A success message confirms connectivity.
 
-{_screenshot(
-    "Remote API tab with provider selected, API key entered, and successful test connection",
-    "Edit → Preferences → Add-ons → Coworker → Remote API tab",
-    "Remote API tab, OpenRouter selected, API key filled, 'Connection successful' message shown",
-    "1. Provider dropdown, 2. API URL, 3. API Key field, 4. Model name, 5. Test Connection result"
-)}
+> 📸 **SCREENSHOT NEEDED:** Remote API tab with provider selected, API key entered, and successful test connection
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Remote API tab
+> - **State:** Remote API tab, OpenRouter selected, API key filled, 'Connection successful' message shown
+> - **Callouts:** 1. Provider dropdown, 2. API URL, 3. API Key field, 4. Model name, 5. Test Connection result
+
 
 ---
 
@@ -80,12 +80,12 @@ This is useful for:
 - Testing different models
 - Team environments with shared configurations
 
-{_screenshot(
-    "Saved provider profiles section showing multiple saved configurations",
-    "Edit → Preferences → Add-ons → Coworker → Remote API tab → Saved Provider Profiles",
-    "Multiple saved profiles listed with Load and Delete buttons",
-    "1. Saved profile entries, 2. Load button, 3. Delete button, 4. Save Current as Profile button"
-)}
+> 📸 **SCREENSHOT NEEDED:** Saved provider profiles section showing multiple saved configurations
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Remote API tab → Saved Provider Profiles
+> - **State:** Multiple saved profiles listed with Load and Delete buttons
+> - **Callouts:** 1. Saved profile entries, 2. Load button, 3. Delete button, 4. Save Current as Profile button
+
 
 ---
 

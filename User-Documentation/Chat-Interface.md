@@ -11,12 +11,12 @@ In-Blender AI Chat Panel
 
 The Coworker chat panel provides an in-Blender interface for interacting with the AI agent. It's available in the **3D Viewport sidebar** and the **Text Editor sidebar**.
 
-{_screenshot(
-    "Full chat panel in the 3D View sidebar showing a conversation",
-    "3D Viewport → Sidebar (N key) → Coworker tab",
-    "Blender with a 3D scene, chat panel showing multi-turn conversation with tool results",
-    "1. Conversation history, 2. Agent response with reasoning, 3. Tool result boxes, 4. Input area"
-)}
+> 📸 **SCREENSHOT NEEDED:** Full chat panel in the 3D View sidebar showing a conversation
+>
+> - **Where:** 3D Viewport → Sidebar (N key) → Coworker tab
+> - **State:** Blender with a 3D scene, chat panel showing multi-turn conversation with tool results
+> - **Callouts:** 1. Conversation history, 2. Agent response with reasoning, 3. Tool result boxes, 4. Input area
+
 
 ---
 
@@ -43,12 +43,12 @@ The Coworker chat panel provides an in-Blender interface for interacting with th
 - **Stop** button to interrupt generation
 - **New Thread** button to clear conversation
 
-{_screenshot(
-    "Chat panel input area showing the @mention popup with object search",
-    "3D Viewport → Sidebar → Coworker tab → Input area",
-    "Chat panel input area, @mention popup open showing a list of scene objects",
-    "1. @mention button, 2. Object search popup, 3. Input field, 4. Send/Stop buttons"
-)}
+> 📸 **SCREENSHOT NEEDED:** Chat panel input area showing the @mention popup with object search
+>
+> - **Where:** 3D Viewport → Sidebar → Coworker tab → Input area
+> - **State:** Chat panel input area, @mention popup open showing a list of scene objects
+> - **Callouts:** 1. @mention button, 2. Object search popup, 3. Input field, 4. Send/Stop buttons
+
 
 ---
 
@@ -105,9 +105,9 @@ Rules are useful for:
 
 The Coworker panel is also available in the **Text Editor** sidebar, providing the same chat interface for users who prefer working with text editors.
 
-{_screenshot(
-    "Text Editor sidebar showing the Coworker chat panel",
-    "Text Editor → Sidebar → Coworker tab",
-    "Text Editor open with a Python script, Coworker chat panel visible in sidebar",
-    "1. Text Editor area, 2. Coworker chat panel in sidebar"
-)}
+> 📸 **SCREENSHOT NEEDED:** Text Editor sidebar showing the Coworker chat panel
+>
+> - **Where:** Text Editor → Sidebar → Coworker tab
+> - **State:** Text Editor open with a Python script, Coworker chat panel visible in sidebar
+> - **Callouts:** 1. Text Editor area, 2. Coworker chat panel in sidebar
+

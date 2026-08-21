@@ -29,12 +29,12 @@ The add-on uses three ports by default:
 3. **Individual Overrides** — Set specific ports in Advanced tab.
 4. **Kill Stale Processes** — The add-on attempts to kill orphaned processes automatically.
 
-{_screenshot(
-    "Diagnostics panel showing port check results with all ports available",
-    "Edit → Preferences → Add-ons → Coworker → Diagnostics section",
-    "Diagnostics panel, Check Ports results showing Bridge/MCP/LLM all green (Available)",
-    "1. Check Ports button, 2. Port status indicators, 3. Green checkmarks"
-)}
+> 📸 **SCREENSHOT NEEDED:** Diagnostics panel showing port check results with all ports available
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Diagnostics section
+> - **State:** Diagnostics panel, Check Ports results showing Bridge/MCP/LLM all green (Available)
+> - **Callouts:** 1. Check Ports button, 2. Port status indicators, 3. Green checkmarks
+
 
 ---
 

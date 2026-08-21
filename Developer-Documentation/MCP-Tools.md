@@ -15,7 +15,7 @@ The MCP server provides **{len(tools)} tools** that the AI agent can use to inte
 
 ## Scene Exploration
 
-Use these tools first to understand the current scene state.
+Use these tools first to understand the current scene state. They provide structured summaries of objects, collections, data-blocks, file paths, and linked libraries.
 
 ### `get_blendfile_summary_datablocks`
 
@@ -54,7 +54,7 @@ Read the last *count* tool operations from the history log.
 
 ## Documentation
 
-Search and retrieve Blender's Python API and User Manual documentation.
+Search and retrieve Blender's Python API and User Manual documentation. The MCP server bundles the complete Blender docs as RST resources.
 
 ### `get_python_api_docs`
 
@@ -77,7 +77,7 @@ Search Poly Haven for free assets (HDRIs, textures, or models).
 
 ## Navigation
 
-Jump to different areas, tabs, and objects in Blender.
+Jump to different areas, tabs, and objects in Blender. These tools help the agent move around the UI without relying on raw `bpy` code.
 
 ### `get_blendfile_summary_datablocks`
 
@@ -104,7 +104,7 @@ Move the 3D viewport to the object whose data block matches *name*.
 
 ## Visual Feedback
 
-Capture screenshots and render viewports.
+Capture screenshots and render viewports. These tools provide visual context to the LLM, enabling vision-capable models to "see" the scene.
 
 ### `get_screenshot_of_area_as_image`
 
@@ -131,7 +131,7 @@ Render the current scene to *output_path* using current render settings.
 
 ## Code Execution
 
-Execute arbitrary Python code in Blender.
+Execute arbitrary Python code in Blender. This is the most flexible tool — use it when no dedicated tool exists for the operation you need.
 
 ### `execute_blender_code`
 
@@ -140,9 +140,35 @@ Execute Python code in the connected Blender instance.
 
 ---
 
+## Materials & Lighting
+
+Create physically-based materials and lighting setups. These tools automate common artist workflows.
+
+### `setup_pbr_material`
+
+Create a physically-based material with optional Polyhaven textures.
+
+### `three_point_lighting_rig`
+
+Create a three-point lighting rig (key, fill, rim) targeting an object.
+
+
+---
+
+## Animation
+
+Insert keyframes and animate objects across multiple frames.
+
+### `batch_keyframe_insert`
+
+Insert keyframes on multiple objects across multiple frames.
+
+
+---
+
 ## Poly Haven
 
-Download CC0 assets from Poly Haven.
+Download CC0 assets from Poly Haven. These tools let the agent search for, download, and import free HDRIs, textures, and models.
 
 ### `download_polyhaven_asset`
 
@@ -167,16 +193,26 @@ Prefer dedicated MCP tools over `execute_blender_code` whenever possible:
 - Dedicated tools are pre-tested and version-safe
 - They provide structured, predictable output
 - They handle edge cases and error states
+- They work correctly across different Blender versions
 
 ### When to Fall Back to Raw Code
 
 Only use `execute_blender_code` for:
 - Modifier stack operations not covered by dedicated tools
-- Complex multi-step operations
+- Complex multi-step operations that span multiple tools
 - Custom operators not available through any tool
+- Operations that need conditional logic or loops
 
 ### Operation History
 
-Use `get_operation_history()` to check recent tool calls before attempting destructive changes. This helps avoid repeating failed operations.
+Use `get_operation_history()` to check recent tool calls before attempting destructive changes. This helps avoid repeating failed operations and gives context about what has already been done.
+
+### Best Practices
+
+1. **Start with scene exploration** — Use `get_objects_summary()` or `get_blendfile_summary_datablocks()` first to understand the scene
+2. **Use the right tool** — Check if a dedicated tool exists before falling back to `execute_blender_code`
+3. **Check history** — Call `get_operation_history()` before making destructive changes
+4. **Prefer structured output** — Dedicated tools return structured JSON, making it easier for the LLM to parse results
+5. **Combine tools** — Use scene exploration + navigation + visual feedback together for maximum context
 
 See the full [[API-Glossary/MCP-Tools-Reference|MCP Tools Reference]] for complete signatures and parameters.

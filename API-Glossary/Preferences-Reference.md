@@ -2,14 +2,14 @@
 
 # Preferences Reference
 
-All 46 configurable properties
+All 48 configurable properties
 
 
 ---
 
 ## Summary
 
-The add-on exposes **46 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
+The add-on exposes **48 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
 
 
 ---
@@ -19,7 +19,7 @@ The add-on exposes **46 configurable properties** through the `_BFACW_Preference
 | Property | Type | Label | Description |
 | --- | --- | --- | --- |
 | `llm_mode` | `EnumProperty` | LLM Mode |  |
-| `llama_path` | `StringProperty` | llama-server Path |  |
+| `llama_path` | `StringProperty` | llama-server Path | Path to a custom llama-server.exe. Leave empty to use the bundled version. |
 | `model_repo_id` | `StringProperty` | Model Repo ID |  |
 | `model_filename` | `StringProperty` | Model Filename |  |
 | `downloaded_models_dir` | `StringProperty` | Models Directory |  |

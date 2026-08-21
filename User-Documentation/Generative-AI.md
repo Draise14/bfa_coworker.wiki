@@ -22,12 +22,12 @@ The Coworker add-on includes an experimental generative AI system for creating i
 | **ComfyUI** | Connect to a local ComfyUI server | Experimental |
 | **Remote API** | Use a remote OpenAI-compatible generation API | Experimental |
 
-{_screenshot(
-    "Generative tab showing backend selector and configuration options",
-    "Edit → Preferences → Add-ons → Coworker → Generative tab",
-    "Generative tab selected, Local backend chosen, model and output directories visible",
-    "1. Backend dropdown, 2. Model directory, 3. Output directory, 4. Auto-download toggle"
-)}
+> 📸 **SCREENSHOT NEEDED:** Generative tab showing backend selector and configuration options
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Generative tab
+> - **State:** Generative tab selected, Local backend chosen, model and output directories visible
+> - **Callouts:** 1. Backend dropdown, 2. Model directory, 3. Output directory, 4. Auto-download toggle
+
 
 ---
 
@@ -58,12 +58,12 @@ Test buttons are available in the Generative tab:
 - **Download Test HDRI** — Downloads a sunset HDRI
 - **Download Test Texture** — Downloads a brick wall texture
 
-{_screenshot(
-    "Poly Haven test buttons in the Generative tab",
-    "Edit → Preferences → Add-ons → Coworker → Generative tab → Poly Haven section",
-    "Poly Haven section with Download Test HDRI and Download Test Texture buttons",
-    "1. Download Test HDRI button, 2. Download Test Texture button"
-)}
+> 📸 **SCREENSHOT NEEDED:** Poly Haven test buttons in the Generative tab
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Generative tab → Poly Haven section
+> - **State:** Poly Haven section with Download Test HDRI and Download Test Texture buttons
+> - **Callouts:** 1. Download Test HDRI button, 2. Download Test Texture button
+
 
 ---
 

@@ -36,12 +36,12 @@ The add-on can download `llama-server` automatically:
 2. If `llama-server` is not installed, a **Download llama-server** button appears.
 3. Click it — the binary downloads from GitHub releases and extracts to `~/.cache/bfa_coworker_llama/`.
 
-{_screenshot(
-    "Local LLM tab showing llama-server not installed with Download button",
-    "Edit → Preferences → Add-ons → Coworker → Local LLM tab",
-    "Local LLM tab, 'llama-server: Not installed' message with Download button visible",
-    "1. llama-server status, 2. Download llama-server button"
-)}
+> 📸 **SCREENSHOT NEEDED:** Local LLM tab showing llama-server not installed with Download button
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Local LLM tab
+> - **State:** Local LLM tab, 'llama-server: Not installed' message with Download button visible
+> - **Callouts:** 1. llama-server status, 2. Download llama-server button
+
 
 Alternatively, install manually:
 - Download from [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases)
@@ -72,12 +72,12 @@ To select a preset:
 2. The repo ID, filename, context size, and max tokens auto-fill.
 3. Click **Download Model**.
 
-{_screenshot(
-    "Local LLM tab showing model presets organized by category with selection",
-    "Edit → Preferences → Add-ons → Coworker → Local LLM tab → Model Presets",
-    "Three categories of model presets visible, one preset selected (highlighted), Download button active",
-    "1. Flagship category, 2. Mid-Range category, 3. Lightweight category, 4. Selected preset, 5. Download button"
-)}
+> 📸 **SCREENSHOT NEEDED:** Local LLM tab showing model presets organized by category with selection
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Local LLM tab → Model Presets
+> - **State:** Three categories of model presets visible, one preset selected (highlighted), Download button active
+> - **Callouts:** 1. Flagship category, 2. Mid-Range category, 3. Lightweight category, 4. Selected preset, 5. Download button
+
 
 ### 📂 Option B: Use an Existing Model
 
@@ -108,12 +108,12 @@ For advanced users:
 3. After download completes, `llama-server` starts automatically.
 4. The status changes to **"Model downloaded and llama-server is running"**.
 
-{_screenshot(
-    "Download in progress showing the progress bar with percentage, speed, and ETA",
-    "Edit → Preferences → Add-ons → Coworker → Local LLM tab",
-    "Download progress bar active, showing percentage, speed, and ETA, Cancel button visible",
-    "1. Progress bar, 2. Percentage text, 3. Speed/ETA info, 4. Cancel button"
-)}
+> 📸 **SCREENSHOT NEEDED:** Download in progress showing the progress bar with percentage, speed, and ETA
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Local LLM tab
+> - **State:** Download progress bar active, showing percentage, speed, and ETA, Cancel button visible
+> - **Callouts:** 1. Progress bar, 2. Percentage text, 3. Speed/ETA info, 4. Cancel button
+
 
 ---
 
