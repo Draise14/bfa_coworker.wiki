@@ -2,20 +2,23 @@
 
 # MCP Tools Reference
 
-All 27 MCP tools
+All 34 MCP tools
 
 
 ---
 
 ## Summary
 
-The MCP server provides **27 tools** for interacting with Blender.
+The MCP server provides **34 tools** for interacting with Blender.
 
 | Tool Name | Description | Module |
 | --- | --- | --- |
+| `assign_material_to_objects` | Assign an existing material to one or more objects by name. | `assign_material_to_objects.py` |
 | `batch_keyframe_insert` | Insert keyframes on multiple objects across multiple frames. | `batch_keyframe_insert.py` |
 | `download_polyhaven_asset` | Download a Poly Haven asset and import it into the current Blender scene. | `download_polyhaven_asset.py` |
 | `execute_blender_code` | Execute Python code in the connected Blender instance. | `execute_blender_code.py` |
+| `get_asset_libraries` | List all configured asset libraries in Blender. | `get_asset_libraries.py` |
+| `get_asset_tags` | Get detailed tags and metadata for an asset, including node group editor type. | `get_asset_tags.py` |
 | `get_blendfile_summary_datablocks` | Return a summary of the blend file: data-block counts, active workspace, and render engine. | `get_blendfile_summary_datablocks.py` |
 | `get_blendfile_summary_missing_files` | Report external file references that are missing from disk (images, libraries, fonts, sounds, movie clips, caches, sequences). | `get_blendfile_summary_missing_files.py` |
 | `get_blendfile_summary_of_linked_libraries` | Return a tree of directly and indirectly linked library files. | `get_blendfile_summary_of_linked_libraries.py` |
@@ -33,11 +36,15 @@ The MCP server provides **27 tools** for interacting with Blender.
 | `jump_to_tab_by_space_type` | Switch to a workspace whose main area matches *space_type*. | `jump_to_tab_by_space_type.py` |
 | `jump_to_view3d_object_by_name` | Move the 3D viewport to focus on an object by *name*. | `jump_to_view3d_object_by_name.py` |
 | `jump_to_view3d_object_data_by_name` | Move the 3D viewport to the object whose data block matches *name*. | `jump_to_view3d_object_data_by_name.py` |
+| `list_asset_catalogs` | List the catalog/directory structure of asset libraries. | `list_asset_catalogs.py` |
+| `load_asset_in_context` | Load an asset from the asset browser into the current context. | `load_asset_in_context.py` |
 | `render_thumbnail_to_path` | Render a small, low-quality thumbnail to *output_path* (temporarily overrides settings). | `render_thumbnail_to_path.py` |
 | `render_viewport_to_path` | Render the current scene to *output_path* using current render settings. | `render_viewport_to_path.py` |
 | `search_api_docs` |  | `search_api_docs.py` |
+| `search_assets` | Search across asset libraries by name/tag/type. | `search_assets.py` |
 | `search_manual_docs` |  | `search_manual_docs.py` |
 | `search_polyhaven_assets` | Search Poly Haven for free assets (HDRIs, textures, or models). | `search_polyhaven_assets.py` |
+| `set_collection_color_tag` | Set the color tag of a collection in the current scene. | `set_collection_color_tag.py` |
 | `setup_pbr_material` | Create a physically-based material with optional Polyhaven textures. | `setup_pbr_material.py` |
 | `three_point_lighting_rig` | Create a three-point lighting rig (key, fill, rim) targeting an object. | `three_point_lighting_rig.py` |
 

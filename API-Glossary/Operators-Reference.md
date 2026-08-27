@@ -2,14 +2,14 @@
 
 # Operators Reference
 
-All 40 operator classes
+All 51 operator classes
 
 
 ---
 
 ## Summary
 
-The add-on registers **40 operator classes** that provide the user interface for controlling the Coworker system.
+The add-on registers **51 operator classes** that provide the user interface for controlling the Coworker system.
 
 | Class Name | ID Name | Label | Description | Module |
 | --- | --- | --- | --- | --- |
@@ -21,6 +21,9 @@ The add-on registers **40 operator classes** that provide the user interface for
 | `_BFACW_OT_test_step` | `bfacw.test_step` | Run Step | Run the next step in this test suite | `operators_agent.py` |
 | `_BFACW_OT_test_step_reset` | `bfacw.test_step_reset` | Reset | Reset this test suite back to step 1 | `operators_agent.py` |
 | `BFACW_OT_copy_mcp_config` | `bfacw.copy_mcp_config` | Copy MCP Config | Copy the MCP client configuration to the clipboard | `operators_agent.py` |
+| `BFACW_OT_open_harness_prefs` | `bfacw.open_harness_prefs` | Configure Harness | Open preferences to configure external MCP client harness | `operators_agent.py` |
+| `BFACW_OT_open_config_folder` | `bfacw.open_config_folder` | Open Config Folder | Open the folder containing the MCP client config file | `operators_agent.py` |
+| `BFACW_OT_open_url` | `bfacw.open_url` | Open URL | Open documentation link in your web browser | `operators_agent.py` |
 | `BFACW_OT_mcp_server_start` | `bfacw.mcp_server_start` | Start MCP Server | Start the MCP HTTP server for external clients | `operators_agent.py` |
 | `BFACW_OT_mcp_server_stop` | `bfacw.mcp_server_stop` | Stop MCP Server | Stop the MCP HTTP server | `operators_agent.py` |
 | `BFACW_OT_save_provider` | `bfacw.save_provider` | Save Provider | Save the current remote API configuration as a named profile | `operators_agent.py` |
@@ -29,6 +32,8 @@ The add-on registers **40 operator classes** that provide the user interface for
 | `BFACW_OT_test_polyhaven_hdri` | `bfacw.test_polyhaven_hdri` | Download Test HDRI | Download a sunset HDRI from Poly Haven and set it as world environment | `operators_agent.py` |
 | `BFACW_OT_test_polyhaven_texture` | `bfacw.test_polyhaven_texture` | Download Test Texture | Download a brick texture from Poly Haven and apply it as a material | `operators_agent.py` |
 | `BFACW_OT_reload_skills` | `bfacw.reload_skills` | Reload Skills | Reload built-in skills and clear the system prompt cache | `operators_agent.py` |
+| `BFACW_OT_open_log` | `bfacw.open_log` | Open Log | Open the Blender system console or log file for debugging | `operators_agent.py` |
+| `BFACW_OT_compare_benchmarks` | `bfacw.compare_benchmarks` | Compare Benchmarks | Show timing delta from the previous benchmark run | `operators_agent.py` |
 | `_BFACW_OT_download_model` | `bfacw.download_model` | Download Model | Download the configured GGUF model from HuggingFace and start llama-server | `operators_llm.py` |
 | `_BFACW_OT_cancel_download` | `bfacw.cancel_download` | Cancel Download | Cancel the in-progress model download | `operators_llm.py` |
 | `_BFACW_OT_start_llm` | `bfacw.start_llm` | Start Local LLM | Start the local llama-server with the configured model | `operators_llm.py` |
@@ -48,16 +53,22 @@ To use a custom llama.cpp build instead, add its folder to your PATH:
 | `_BFACW_OT_server_stop` | `bfacw.server_stop` | Stop Server | Stop the MCP Bridge Server | `operators_server.py` |
 | `_BFACW_Preferences` | `` |  |  | `preferences.py` |
 | `BFACW_OT_pref_tab_select` | `bfacw.pref_tab_select` | Select Preferences Tab | Switch to this preferences tab | `preferences.py` |
-| `BFACW_OT_chat_send` | `bfacw.chat_send` | Send | Send your message to the MCP agent | `ui_chat.py` |
+| `BFACW_OT_chat_send` | `bfacw.chat_send` | Send | Send your message to the Coworker agent | `ui_chat.py` |
 | `BFACW_OT_chat_clear` | `bfacw.chat_clear` | New Thread | Clear conversation history and start a fresh thread (system prompt stays) | `ui_chat.py` |
+| `BFACW_OT_queue_clear` | `bfacw.queue_clear` | Clear Queue | Remove all queued messages from the message queue | `ui_chat.py` |
+| `BFACW_OT_queue_show` | `bfacw.queue_show` | Show Queue | Display all queued messages in a popup menu | `ui_chat.py` |
+| `BFACW_OT_export_session_log` | `bfacw.export_session_log` | Export Session Log | Export full session history, system prompt, and version info to a text block | `ui_chat.py` |
+| `BFACW_OT_copy_session_log` | `bfacw.copy_session_log` | Copy Session Log | Copy full session history to clipboard | `ui_chat.py` |
 | `BFACW_OT_chat_stop` | `bfacw.chat_stop` | Stop | Stop the current generation | `ui_chat.py` |
+| `BFACW_OT_chat_queue_send` | `bfacw.chat_queue_send` | Queue Message | Add the current message to the queue for processing after the current turn | `ui_chat.py` |
 | `BFACW_OT_copy_message` | `bfacw.copy_message` | Copy Message | Copy this message's content to the clipboard | `ui_chat.py` |
-| `BFACW_OT_mention_search` | `bfacw.mention_search` | @ Mention Object | Search scene objects and insert an @mention into the chat input | `ui_chat.py` |
-| `BFACW_OT_mention_insert` | `bfacw.mention_insert` | Insert @mention | Insert the selected object name as an @mention in the chat input | `ui_chat.py` |
+| `BFACW_OT_mention_search` | `bfacw.mention_search` | @ Mention | Search objects, materials, collections, and more to insert @mention | `ui_chat.py` |
+| `BFACW_OT_mention_insert` | `bfacw.mention_insert` | Insert @mention | Insert the selected item name as an @mention in the chat input | `ui_chat.py` |
 | `BFACW_OT_edit_rules` | `bfacw.edit_rules` | Edit Rules | Open the project rules file for editing | `ui_chat.py` |
-| `BFACW_OT_reload_rules` | `bfacw.reload_rules` | Reload Rules | Reload project rules into the agent's system prompt | `ui_chat.py` |
-| `BFACW_OT_agent_start` | `bfacw.agent_start` | Start Agent | Start the MCP bridge, MCP server, and LLM backend | `ui_chat.py` |
-| `BFACW_OT_agent_stop` | `bfacw.agent_stop` | Stop Agent | Stop the MCP server and LLM backend | `ui_chat.py` |
+| `BFACW_OT_reload_rules` | `bfacw.reload_rules` | Reload Rules | Reload project rules into the Coworker's system prompt | `ui_chat.py` |
+| `BFACW_OT_agent_start` | `bfacw.agent_start` | Start Coworker | Start the Coworker agent: MCP bridge, MCP server, and LLM backend | `ui_chat.py` |
+| `BFACW_OT_agent_stop` | `bfacw.agent_stop` | Stop Coworker | Stop the Coworker agent and all subprocesses | `ui_chat.py` |
+| `BFACW_OT_agent_restart` | `bfacw.agent_restart` | Restart Coworker | Stop all components and restart the Coworker agent | `ui_chat.py` |
 
 ---
 

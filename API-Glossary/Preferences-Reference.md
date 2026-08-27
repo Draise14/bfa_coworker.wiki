@@ -2,14 +2,14 @@
 
 # Preferences Reference
 
-All 48 configurable properties
+All 54 configurable properties
 
 
 ---
 
 ## Summary
 
-The add-on exposes **48 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
+The add-on exposes **54 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
 
 
 ---
@@ -71,14 +71,14 @@ The add-on exposes **48 configurable properties** through the `_BFACW_Preference
 | `timer_interval_active` | `FloatProperty` | Timer Interval | Seconds between queue polling ticks in interactive mode |
 | `timer_interval_idle` | `FloatProperty` | Timer Interval Idle | Seconds between queue polling ticks while idle (no pending work) |
 | `timer_interval_idle_delay` | `FloatProperty` | Idle Delay | Seconds of inactivity before switching to the idle polling interval |
-| `operating_mode` | `EnumProperty` | Operating Mode | Select how the agent connects to an LLM |
-| `agent_autostart` | `BoolProperty` | Auto-Start Agent |  |
+| `operating_mode` | `EnumProperty` | Operating Mode | Select how the Coworker agent connects to an LLM |
+| `agent_autostart` | `BoolProperty` | Auto-Start Coworker |  |
 | `port_offset` | `IntProperty` | Port Offset | Offset added to all default ports (bridge: 9876, MCP: 9191, LLM: 8081). |
 | `bridge_port` | `IntProperty` | Bridge Port | Override the bridge server port. 0 = use default (9876) + offset |
 | `mcp_port` | `IntProperty` | MCP Port | Override the MCP HTTP server port. 0 = use default (9191) + offset |
 | `llm_port` | `IntProperty` | LLM Port | Override the LLM server port. 0 = use default (8081) + offset |
 | `pref_tab` | `EnumProperty` | Tab |  |
-| `agent_mode` | `EnumProperty` | Agent Mode | How the agent operates |
+| `agent_mode` | `EnumProperty` | Coworker Mode | How the Coworker agent operates |
 | `mcp_server_mode` | `EnumProperty` | MCP Server Mode | How the MCP server is launched in External Harness mode |
 | `mcp_server_host` | `StringProperty` | MCP Server Host | Host for the MCP HTTP server in Network mode |
 | `mcp_server_port_override` | `IntProperty` | MCP Server Port | Port for the MCP HTTP server in Network mode (0 = use default 9191 + offset) |

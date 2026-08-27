@@ -15,7 +15,7 @@ The MCP (Model Context Protocol) server is a separate Python process that expose
 MCP Server (blmcp/)
     │
     ├── FastMCP Framework
-    ├── 27 Tools (auto-discovered)
+    ├── 34 Tools (auto-discovered)
     ├── Bundled Blender API Docs (RST)
     ├── Bundled Blender Manual (RST)
     └── System Prompts (prompts.yml)

@@ -34,7 +34,7 @@
 | 📦 **Self-Contained** | Everything bundled — no external tools or Python setup needed |
 | 🧠 **Local LLM** | Download and run models locally via llama.cpp (9 curated presets) |
 | ☁️ **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| 🔧 **MCP Tools** | 27 dedicated tools for scene inspection, navigation, rendering, and more |
+| 🔧 **MCP Tools** | 34 dedicated tools for scene inspection, navigation, rendering, and more |
 | 💬 **Chat UI** | In-Blender chat panel with streaming responses, reasoning display, @mentions |
 | 🎨 **Generative AI** | Experimental image/video/audio generation via plugins |
 | 🌐 **Poly Haven** | Download CC0 assets (HDRIs, textures) directly from the agent |
@@ -56,7 +56,7 @@ graph TB
 
     subgraph "MCP Server Process"
         G[MCP Server<br/>blmcp/ FastMCP]
-        G --> H[27 Tools<br/>Scene, Render, Docs...]
+        G --> H[34 Tools<br/>Scene, Render, Docs...]
     end
 
     subgraph "External Clients"
@@ -90,7 +90,7 @@ graph TB
 
 | Metric | Count |
 |--------|-------|
-| 🔧 MCP tools available | **27** |
+| 🔧 MCP tools available | **34** |
 | 🧠 Curated model presets | **9** (Light, Mid, Flagship) |
 | ☁️ Remote API providers | **2** (OpenRouter, Custom) |
 | 🧪 Built-in test suites | **8** |

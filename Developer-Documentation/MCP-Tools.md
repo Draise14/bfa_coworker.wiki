@@ -9,13 +9,17 @@ Available tools for the AI agent
 
 ## Overview
 
-The MCP server provides **27 tools** that the AI agent can use to interact with Blender. These are organized into categories based on their purpose.
+The MCP server provides **34 tools** that the AI agent can use to interact with Blender. These are organized into categories based on their purpose.
 
 ---
 
 ## Scene Exploration
 
 Use these tools first to understand the current scene state. They provide structured summaries of objects, collections, data-blocks, file paths, and linked libraries.
+
+### `assign_material_to_objects`
+
+Assign an existing material to one or more objects by name.
 
 ### `get_blendfile_summary_datablocks`
 
@@ -63,6 +67,10 @@ Return the Blender Python API docs for *identifier*, or list modules matching a 
 ### `search_api_docs`
 
 
+
+### `search_assets`
+
+Search across asset libraries by name/tag/type.
 
 ### `search_manual_docs`
 
@@ -143,6 +151,10 @@ Execute Python code in the connected Blender instance.
 ## Materials & Lighting
 
 Create physically-based materials and lighting setups. These tools automate common artist workflows.
+
+### `assign_material_to_objects`
+
+Assign an existing material to one or more objects by name.
 
 ### `setup_pbr_material`
 

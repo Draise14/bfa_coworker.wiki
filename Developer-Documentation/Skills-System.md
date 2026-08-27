@@ -26,6 +26,10 @@ The skills system provides **version-aware instructions** that are injected into
 
 | File | Title | Description |
 | --- | --- | --- |
+| `asset_browser.md` | Asset Browser Tools | # Asset Browser Tools
+
+These tools provide access to Blender's asset browser system for browsing,
+se... |
 | `best_practices.md` | Best Practices for Blender Automation | # Best Practices for Blender Automation
 
 These patterns save tokens by avoiding the most common `exe... |

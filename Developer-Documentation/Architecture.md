@@ -23,7 +23,7 @@ graph TB
 
     subgraph "MCP Server Process"
         G[MCP Server<br/>blmcp/ FastMCP]
-        G --> H[27 Tools<br/>Scene, Render, Docs...]
+        G --> H[34 Tools<br/>Scene, Render, Docs...]
     end
 
     subgraph "External Clients"
@@ -58,7 +58,7 @@ Runs inside Blender / Bforartists' Python environment. Provides:
 
 A separate Python process using the **FastMCP** framework. Provides:
 
-- **27 Tools** — Scene inspection, navigation, rendering, documentation search
+- **34 Tools** — Scene inspection, navigation, rendering, documentation search
 - **Tool Auto-Discovery** — Tools are automatically loaded from the `tools/` directory
 - **Dual Transport** — Supports both STDIO and HTTP transports
 - **Bundled Documentation** — Full Blender Python API and User Manual as RST resources
