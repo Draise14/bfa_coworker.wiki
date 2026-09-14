@@ -32,9 +32,10 @@
 | Feature | Description |
 |---------|-------------|
 | 📦 **Self-Contained** | Everything bundled — no external tools or Python setup needed |
-| 🧠 **Local LLM** | Download and run models locally via llama.cpp (9 curated presets) |
+| 🧠 **Local LLM** | Download and run models locally via llama.cpp (10 curated presets) |
 | ☁️ **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| 🔧 **MCP Tools** | 34 dedicated tools for scene inspection, navigation, rendering, and more |
+| 🔌 **External Harness** | Drive Blender from Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, or any MCP client |
+| 🔧 **MCP Tools** | 41 dedicated tools for scene inspection, navigation, rendering, and more |
 | 💬 **Chat UI** | In-Blender chat panel with streaming responses, reasoning display, @mentions |
 | 🎨 **Generative AI** | Experimental image/video/audio generation via plugins |
 | 🌐 **Poly Haven** | Download CC0 assets (HDRIs, textures) directly from the agent |
@@ -56,22 +57,26 @@ graph TB
 
     subgraph "MCP Server Process"
         G[MCP Server<br/>blmcp/ FastMCP]
-        G --> H[34 Tools<br/>Scene, Render, Docs...]
+        G --> H[41 Tools<br/>Scene, Render, Docs...]
     end
 
-    subgraph "External Clients"
-        I[Claude Desktop]
-        J[VS Code]
-        K[Custom Client]
+    subgraph "External Harness Clients"
+        I[Claude Desktop / Code]
+        J[Cursor / Windsurf / Cline]
+        K[Codex / OpenCode / Generic]
     end
 
     C <-->|TCP :9876| G
     B -->|HTTP :9191| G
     F -->|HTTPS| L[Cloud API]
-    G -->|HTTP/SSE| I
-    G -->|HTTP/SSE| J
-    G -->|HTTP/SSE| K
+    I -->|stdio| G
+    J -->|stdio| G
+    K -->|stdio| G
 ```
+
+> 🔌 In **External Harness** mode the MCP server is launched by your own MCP
+> client (`python -m blmcp --transport stdio`) instead of by the add-on — see
+> the [External Harness](External-Harness) page.
 
 ---
 
@@ -80,7 +85,7 @@ graph TB
 | Section | Pages |
 |---------|-------|
 | 🚀 **[Quick Start](Quick-Start)** | Install → Configure → Chat in 3 steps |
-| 👤 **[User Documentation](Installation)** | Installation, Configuration, Chat Interface, Local LLM, Remote API, Generative AI, Troubleshooting |
+| 👤 **[User Documentation](Installation)** | Installation, Configuration, Chat Interface, Local LLM, Remote API, External Harness, Generative AI, Troubleshooting |
 | 🛠️ **[Developer Documentation](Architecture)** | Architecture, Addon Structure, MCP Server, MCP Tools, Plugin System, Skills, Building, Contributing |
 | 📋 **[API & Glossary](Operators-Reference)** | Operators Reference, Preferences Reference, MCP Tools Reference, Glossary |
 
@@ -90,8 +95,9 @@ graph TB
 
 | Metric | Count |
 |--------|-------|
-| 🔧 MCP tools available | **34** |
-| 🧠 Curated model presets | **9** (Light, Mid, Flagship) |
+| 🔧 MCP tools available | **41** |
+| 🧠 Curated model presets | **10** (Light, Mid, Flagship + Custom) |
 | ☁️ Remote API providers | **2** (OpenRouter, Custom) |
-| 🧪 Built-in test suites | **8** |
+| 🔌 Supported external harnesses | **8** (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Generic) |
+| 🧪 Built-in test suites | **15** |
 | 🎨 Generative plugin types | **4** (Image, Video, Audio, Text) |

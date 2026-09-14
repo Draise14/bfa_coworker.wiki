@@ -2,14 +2,14 @@
 
 # MCP Tools Reference
 
-All 34 MCP tools
+All 41 MCP tools
 
 
 ---
 
 ## Summary
 
-The MCP server provides **34 tools** for interacting with Blender.
+The MCP server provides **41 tools** for interacting with Blender.
 
 | Tool Name | Description | Module |
 | --- | --- | --- |
@@ -17,6 +17,9 @@ The MCP server provides **34 tools** for interacting with Blender.
 | `batch_keyframe_insert` | Insert keyframes on multiple objects across multiple frames. | `batch_keyframe_insert.py` |
 | `download_polyhaven_asset` | Download a Poly Haven asset and import it into the current Blender scene. | `download_polyhaven_asset.py` |
 | `execute_blender_code` | Execute Python code in the connected Blender instance. | `execute_blender_code.py` |
+| `execute_blender_plan` | Execute a structured plan of Blender operations. | `execute_blender_code.py` |
+| `list_blender_templates` | List all available Blender code templates with their default parameters. | `execute_blender_code.py` |
+| `get_active_node_tree` | Serialize a node tree for the LLM. | `get_active_node_tree.py` |
 | `get_asset_libraries` | List all configured asset libraries in Blender. | `get_asset_libraries.py` |
 | `get_asset_tags` | Get detailed tags and metadata for an asset, including node group editor type. | `get_asset_tags.py` |
 | `get_blendfile_summary_datablocks` | Return a summary of the blend file: data-block counts, active workspace, and render engine. | `get_blendfile_summary_datablocks.py` |
@@ -24,6 +27,7 @@ The MCP server provides **34 tools** for interacting with Blender.
 | `get_blendfile_summary_of_linked_libraries` | Return a tree of directly and indirectly linked library files. | `get_blendfile_summary_of_linked_libraries.py` |
 | `get_blendfile_summary_path_info` | Simple/fast access to the blend file's path, save status, age, and backups. | `get_blendfile_summary_path_info.py` |
 | `get_blendfile_summary_usage_guess` | Guess the primary use-cases of the current blend file (scored 0-100 with certainty). | `get_blendfile_summary_usage_guess.py` |
+| `get_node_group_interface` | Return the interface of a node group loaded in the current blend file. | `get_node_group_interface.py` |
 | `get_object_detail_summary` | Return a structured summary of the object identified by *name*. | `get_object_detail_summary.py` |
 | `get_objects_summary` | Return the scene's collection hierarchy and their objects. | `get_objects_summary.py` |
 | `get_operation_history` | Read the last *count* tool operations from the history log. | `get_operation_history.py` |
@@ -32,12 +36,14 @@ The MCP server provides **34 tools** for interacting with Blender.
 | `get_screenshot_of_area_as_image` | Take a screenshot of a single Blender area and return it as a PNG image. | `get_screenshot_of_area_as_image.py` |
 | `get_screenshot_of_window_as_image` | Take a screenshot of the entire Blender window and return it as a PNG image. | `get_screenshot_of_window_as_image.py` |
 | `get_screenshot_of_window_as_json` | Return a JSON description of the Blender window layout, areas, active object, and selection. | `get_screenshot_of_window_as_json.py` |
+| `jump_to_asset_browser` | Switch to (or create) the Asset Browser editor. | `jump_to_asset_browser.py` |
 | `jump_to_tab_by_name` | Switch the active workspace tab to *name*. | `jump_to_tab_by_name.py` |
 | `jump_to_tab_by_space_type` | Switch to a workspace whose main area matches *space_type*. | `jump_to_tab_by_space_type.py` |
 | `jump_to_view3d_object_by_name` | Move the 3D viewport to focus on an object by *name*. | `jump_to_view3d_object_by_name.py` |
 | `jump_to_view3d_object_data_by_name` | Move the 3D viewport to the object whose data block matches *name*. | `jump_to_view3d_object_data_by_name.py` |
 | `list_asset_catalogs` | List the catalog/directory structure of asset libraries. | `list_asset_catalogs.py` |
 | `load_asset_in_context` | Load an asset from the asset browser into the current context. | `load_asset_in_context.py` |
+| `place_asset_in_scene` | Place a COLLECTION or OBJECT asset at an explicit world transform. | `place_asset_in_scene.py` |
 | `render_thumbnail_to_path` | Render a small, low-quality thumbnail to *output_path* (temporarily overrides settings). | `render_thumbnail_to_path.py` |
 | `render_viewport_to_path` | Render the current scene to *output_path* using current render settings. | `render_viewport_to_path.py` |
 | `search_api_docs` |  | `search_api_docs.py` |
@@ -47,6 +53,7 @@ The MCP server provides **34 tools** for interacting with Blender.
 | `set_collection_color_tag` | Set the color tag of a collection in the current scene. | `set_collection_color_tag.py` |
 | `setup_pbr_material` | Create a physically-based material with optional Polyhaven textures. | `setup_pbr_material.py` |
 | `three_point_lighting_rig` | Create a three-point lighting rig (key, fill, rim) targeting an object. | `three_point_lighting_rig.py` |
+| `wire_node_group` | Load a node-group asset and wire it into a target node tree. | `wire_node_group.py` |
 
 ---
 
@@ -78,6 +85,7 @@ The MCP server provides **34 tools** for interacting with Blender.
 | `jump_to_tab_by_space_type` | Switch to a tab by space type |
 | `jump_to_view3d_object_by_name` | Frame the 3D viewport on an object |
 | `jump_to_view3d_object_data_by_name` | Frame the 3D viewport on object data |
+| `jump_to_asset_browser` | Switch to (or create) the Asset Browser editor |
 
 ### Visual Feedback
 | Tool | Purpose |
@@ -88,16 +96,41 @@ The MCP server provides **34 tools** for interacting with Blender.
 | `render_viewport_to_path` | Render the current viewport to a file |
 | `render_thumbnail_to_path` | Render a thumbnail of the scene |
 
-### Code Execution
+### Code Execution & Templates
 | Tool | Purpose |
 |------|---------|
 | `execute_blender_code` | Execute arbitrary Python code in Blender |
+| `execute_blender_plan` | Two-phase: plan → pre-tested template code |
+| `list_blender_templates` | Discover the 18 pre-tested Blender templates and their defaults |
+
+### Assets
+| Tool | Purpose |
+|------|---------|
+| `get_asset_libraries` | List configured asset libraries |
+| `list_asset_catalogs` | List catalogs within an asset library |
+| `search_assets` | Search asset libraries by name/tag/type (index-backed) |
+| `get_asset_tags` | Read an asset's full metadata (tags, description, license, …) |
+| `load_asset_in_context` | Load an asset (material, node group, action, …) into the scene |
+| `place_asset_in_scene` | Place an asset with explicit positioning and import method |
+| `assign_material_to_objects` | Assign an existing material to one or more objects |
+
+### Node Groups
+| Tool | Purpose |
+|------|---------|
+| `get_active_node_tree` | Serialize the active material / GN / compositor node tree |
+| `get_node_group_interface` | Read a node group's interface (sockets, types, defaults) |
+| `wire_node_group` | Splice a node group into a target tree (4 insert modes) |
 
 ### Materials & Lighting
 | Tool | Purpose |
 |------|---------|
 | `setup_pbr_material` | Create a physically-based material with optional Polyhaven textures |
 | `three_point_lighting_rig` | Create a three-point lighting rig (key, fill, rim) targeting an object |
+
+### Collections
+| Tool | Purpose |
+|------|---------|
+| `set_collection_color_tag` | Set a collection's color tag |
 
 ### Animation
 | Tool | Purpose |

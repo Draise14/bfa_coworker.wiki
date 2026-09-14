@@ -62,7 +62,7 @@ After enabling the add-on:
 
 1. The add-on may auto-start the bridge server (depending on your settings).
 2. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker** to configure.
-3. Choose your [[Quick-Start|operating mode]] (Local LLM or Remote API).
+3. Choose your [[Quick-Start|operating mode]] (Local LLM, Remote API, or External Harness).
 4. Open the **3D Viewport**, press **N** to open the sidebar, and click the **Coworker** tab.
 5. Start chatting!
 

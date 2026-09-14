@@ -96,6 +96,12 @@ The add-on uses three ports by default:
 - Check that the bridge server is running.
 - Verify ports are not in use.
 
+### 🔌 External Harness: Client Sees No Tools
+- Make sure **Operating Mode** is set to **External Harness** and the bridge is running.
+- Enable **Use Blender's Python** in Advanced preferences, then copy the config again.
+- Fully restart the MCP client — a window close is not enough on most OSes.
+- See the dedicated [[User-Documentation/Harness-Troubleshooting|Harness Troubleshooting]] page.
+
 ### 🌐 "Online Access Must Be Enabled"
 - Blender requires online access permission.
 - Enable it in Blender's System Preferences.

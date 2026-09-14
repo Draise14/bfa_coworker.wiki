@@ -15,7 +15,7 @@ The MCP (Model Context Protocol) server is a separate Python process that expose
 MCP Server (blmcp/)
     │
     ├── FastMCP Framework
-    ├── 34 Tools (auto-discovered)
+    ├── 41 Tools (auto-discovered)
     ├── Bundled Blender API Docs (RST)
     ├── Bundled Blender Manual (RST)
     └── System Prompts (prompts.yml)
@@ -44,8 +44,14 @@ python -m blmcp --transport http --port 9191
 
 | Mode | Description | Use Case |
 |------|-------------|----------|
-| **STDIO** | Communicates via stdin/stdout | Claude Desktop, VS Code |
-| **HTTP** | Communicates via HTTP with SSE | Network mode, custom clients |
+| **Stdio** | Communicates via stdin/stdout (JSON-RPC) | External clients — Claude Desktop/Code, Cursor, Windsurf, Cline, Codex, OpenCode |
+| **HTTP (Managed)** | Managed subprocess over HTTP | Built-in chat UI (Local LLM / Remote API) |
+| **HTTP (Network)** | Listens on a configurable host:port | Browser-based or remote clients |
+
+The add-on's `mcp_server_mode` preference picks between **Managed (HTTP)**,
+**Stdio (External Client)**, and **Network (HTTP Server)**. In the two external
+modes the add-on does *not* manage the server process — the client launches it.
+See the [[User-Documentation/External-Harness|External Harness]] page.
 
 ### Python Resolution
 
@@ -53,6 +59,11 @@ The agent controller resolves the Python interpreter in this order:
 1. `bfa-coworker-mcp` console_scripts entry point
 2. Blender's bundled Python (`sys.prefix/bin/python.exe`)
 3. System Python (last resort)
+
+For generated harness configs, `_get_blender_python_for_config()` prefers
+Blender's bundled Python with vendored deps on `PYTHONPATH`. If the vendor
+native extensions were compiled for a different Python version, it falls back
+to a compatible system Python.
 
 ---
 
@@ -86,9 +97,9 @@ def register(mcp: FastMCP) -> None:
 
 The agent controller uses a **hybrid tool domain system** to keep the context window small:
 
-- **Surface Tools** (always loaded): `execute_blender_code`, `get_blendfile_summary_datablocks`, `get_object_detail_summary`, `get_objects_summary`
-- **Domain Tools** (loaded on demand): Animation, Material, Modeling, Lighting, Rendering, VSE, Geometry Nodes
-- **Domain Detection**: Keywords in the user prompt trigger automatic domain loading
+- **Surface Tools** (always loaded): `execute_blender_code`, `execute_blender_plan`, `list_blender_templates`, `get_blendfile_summary_datablocks`, `get_object_detail_summary`, `get_objects_summary`, `get_operation_history`, `get_screenshot_of_window_as_image`, `get_screenshot_of_window_as_json`, `render_thumbnail_to_path`, `get_python_api_docs`, `search_api_docs`, `search_manual_docs`
+- **Domain Tools** (loaded on demand): `animation`, `material`, `modeling`, `lighting`, `rendering`, `vse`, `geometry_nodes`, `assets`
+- **Domain Detection**: Keywords in the user prompt — plus a scene-content heuristic (`_detect_domain_from_scene()`) — trigger automatic domain loading
 - **`load_tools` meta-tool**: The LLM can request additional domains explicitly
 
 ---

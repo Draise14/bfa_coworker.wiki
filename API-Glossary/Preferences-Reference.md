@@ -2,14 +2,14 @@
 
 # Preferences Reference
 
-All 54 configurable properties
+All 59 configurable properties
 
 
 ---
 
 ## Summary
 
-The add-on exposes **54 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
+The add-on exposes **59 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
 
 
 ---
@@ -59,7 +59,7 @@ The add-on exposes **54 configurable properties** through the `_BFACW_Preference
 
 ---
 
-## Advanced (22 properties)
+## Advanced (24 properties)
 
 | Property | Type | Label | Description |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ The add-on exposes **54 configurable properties** through the `_BFACW_Preference
 | `timer_interval_active` | `FloatProperty` | Timer Interval | Seconds between queue polling ticks in interactive mode |
 | `timer_interval_idle` | `FloatProperty` | Timer Interval Idle | Seconds between queue polling ticks while idle (no pending work) |
 | `timer_interval_idle_delay` | `FloatProperty` | Idle Delay | Seconds of inactivity before switching to the idle polling interval |
-| `operating_mode` | `EnumProperty` | Operating Mode | Select how the Coworker agent connects to an LLM |
+| `operating_mode` | `EnumProperty` | Operating Mode | Select how the Coworker agent connects to an LLM. |
 | `agent_autostart` | `BoolProperty` | Auto-Start Coworker |  |
 | `port_offset` | `IntProperty` | Port Offset | Offset added to all default ports (bridge: 9876, MCP: 9191, LLM: 8081). |
 | `bridge_port` | `IntProperty` | Bridge Port | Override the bridge server port. 0 = use default (9876) + offset |
@@ -82,6 +82,8 @@ The add-on exposes **54 configurable properties** through the `_BFACW_Preference
 | `mcp_server_mode` | `EnumProperty` | MCP Server Mode | How the MCP server is launched in External Harness mode |
 | `mcp_server_host` | `StringProperty` | MCP Server Host | Host for the MCP HTTP server in Network mode |
 | `mcp_server_port_override` | `IntProperty` | MCP Server Port | Port for the MCP HTTP server in Network mode (0 = use default 9191 + offset) |
+| `use_blender_python_for_harness` | `BoolProperty` | Use Blender's Python | When ON, harness configs use Blender's bundled Python with vendor dependencies — no pip install needed. |
+| `harness_preset` | `EnumProperty` | Harness Preset | Select an external MCP client to configure |
 | `custom_skills_text` | `StringProperty` | Custom Skills | Extra instructions or skills injected into every conversation. |
 | `save_code_to_text_editor` | `BoolProperty` | Save Executed Code to Text Editor | After each successful execute_blender_code call, save the code |
 | `saved_providers_json` | `StringProperty` | Saved Providers | JSON-serialized list of saved provider profiles |

@@ -26,7 +26,7 @@ Get up and running in 3 steps
 
 ## ⚙️ Step 2: Choose Your Operating Mode
 
-You have two options:
+You have three options — pick the one that matches how you like to work.
 
 ### 🖥️ Option A: Local LLM (Self-Contained)
 
@@ -65,6 +65,29 @@ Best for maximum model quality without local hardware requirements.
 > - **Callouts:** 1. Provider dropdown, 2. API URL field, 3. API Key field (masked), 4. Model name, 5. Test Connection button
 
 
+### 🔌 Option C: External Harness
+
+Best if you already use an MCP-capable client (Claude Desktop, Claude Code, Codex,
+Cursor, Windsurf, Cline, OpenCode, …). Blender becomes a tool inside that client —
+the add-on runs no LLM of its own.
+
+1. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker**.
+2. Set **Operating Mode** to **"External Harness"**.
+3. In the **Advanced** tab, pick your client in the **Harness Preset** dropdown.
+4. Click **Copy MCP Config** — a ready-to-paste JSON config is copied to your clipboard.
+5. Paste it into your client's config file and **fully restart** the client.
+6. In Blender, click **Start Bridge** (or enable Auto-Start). The status should read
+   `External Harness — Bridge on port 9876`.
+
+> 📖 Full per-client instructions live on the [[User-Documentation/External-Harness|External Harness]] page.
+
+> 📸 **SCREENSHOT NEEDED:** Advanced preferences showing External Harness mode, the Harness Preset dropdown, and Copy MCP Config
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Advanced tab
+> - **State:** External Harness operating mode selected, harness preset chosen, Copy MCP Config button visible
+> - **Callouts:** 1. Operating Mode selector, 2. Harness Preset dropdown, 3. Use Blender's Python toggle, 4. Copy MCP Config button
+
+
 ---
 
 ## 💬 Step 3: Start Chatting
@@ -90,4 +113,5 @@ Best for maximum model quality without local hardware requirements.
 - Explore the [[User-Documentation/Configuration|Configuration]] page for detailed settings
 - Learn about the [[User-Documentation/Chat-Interface|Chat Interface]] features
 - Set up [[User-Documentation/Local-LLM-Setup|Local LLM]] or [[User-Documentation/Remote-API-Setup|Remote API]] in depth
-- Check [[User-Documentation/Troubleshooting|Troubleshooting]] if you run into issues
+- Connect an external client via [[User-Documentation/External-Harness|External Harness]]
+- Check [[User-Documentation/Troubleshooting|Troubleshooting]] or [[User-Documentation/Harness-Troubleshooting|Harness Troubleshooting]] if you run into issues

@@ -23,21 +23,21 @@ graph TB
 
     subgraph "MCP Server Process"
         G[MCP Server<br/>blmcp/ FastMCP]
-        G --> H[34 Tools<br/>Scene, Render, Docs...]
+        G --> H[41 Tools<br/>Scene, Render, Docs...]
     end
 
-    subgraph "External Clients"
-        I[Claude Desktop]
-        J[VS Code]
-        K[Custom Client]
+    subgraph "External Harness Clients"
+        I[Claude Desktop / Code]
+        J[Cursor / Windsurf / Cline]
+        K[Codex / OpenCode / Generic]
     end
 
     C <-->|TCP :9876| G
     B -->|HTTP :9191| G
     F -->|HTTPS| L[Cloud API]
-    G -->|HTTP/SSE| I
-    G -->|HTTP/SSE| J
-    G -->|HTTP/SSE| K
+    I -->|stdio| G
+    J -->|stdio| G
+    K -->|stdio| G
 ```
 
 ---
@@ -58,14 +58,31 @@ Runs inside Blender / Bforartists' Python environment. Provides:
 
 A separate Python process using the **FastMCP** framework. Provides:
 
-- **34 Tools** — Scene inspection, navigation, rendering, documentation search
+- **41 Tools** — Scene inspection, navigation, rendering, assets, node groups, documentation search
 - **Tool Auto-Discovery** — Tools are automatically loaded from the `tools/` directory
-- **Dual Transport** — Supports both STDIO and HTTP transports
+- **Transports** — Stdio for external harness clients, Managed HTTP for the built-in UI, Network HTTP for remote clients
 - **Bundled Documentation** — Full Blender Python API and User Manual as RST resources
 
 ### 3. Chat Client (`chat_client/`)
 
 A standalone Python chat client for connecting to the MCP server without Blender. Useful for testing and automation.
+
+---
+
+## Operating Modes
+
+The add-on has three top-level **Operating Modes**, selected in preferences:
+
+| Mode | LLM | MCP server | In-Blender chat UI |
+|------|-----|-----------|--------------------|
+| **Local LLM** | llama-server (managed) | Managed subprocess | Yes |
+| **Remote API** | OpenAI-compatible HTTP API | Managed subprocess | Yes |
+| **External Harness** | External MCP client's own model | Launched by the external client (`python -m blmcp --transport stdio`) | No |
+
+In **External Harness** mode the add-on only runs the **bridge server**; the MCP
+server is started by the external client. See the
+[[User-Documentation/External-Harness|External Harness]] page for the supported
+clients and their config formats.
 
 ---
 
@@ -110,11 +127,12 @@ User Message → Chat Panel → Agent Controller → LLM API
 - **Purpose**: Execute Python code in Blender's context
 - **Security**: Localhost only by default
 
-### MCP Server (HTTP)
-- **Default Port**: 9191
-- **Protocol**: HTTP with JSON-RPC (MCP standard)
+### MCP Server (HTTP or Stdio)
+- **Default Port**: 9191 (HTTP transport)
+- **Protocol**: HTTP with JSON-RPC (MCP standard) — or JSON-RPC over stdio for harness clients
 - **Purpose**: Tool discovery and invocation
-- **Transport**: STDIO (default) or HTTP (network mode)
+- **Transport**: **Stdio** for external clients, **HTTP** for the managed/network modes
+- **Launched by**: the add-on (Managed mode) or the external MCP client (harness mode)
 
 ### LLM Server (HTTP)
 - **Default Port**: 8081

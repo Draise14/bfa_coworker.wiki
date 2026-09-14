@@ -10,8 +10,10 @@
   - 💬 [Chat Interface](https://github.com/Draise14/bfa_coworker/wiki/Chat-Interface)
   - 🖥️ [Local LLM Setup](https://github.com/Draise14/bfa_coworker/wiki/Local-LLM-Setup)
   - ☁️ [Remote API Setup](https://github.com/Draise14/bfa_coworker/wiki/Remote-API-Setup)
+  - 🔌 [External Harness](https://github.com/Draise14/bfa_coworker/wiki/External-Harness)
   - 🎨 [Generative AI](https://github.com/Draise14/bfa_coworker/wiki/Generative-AI)
   - 🔧 [Troubleshooting](https://github.com/Draise14/bfa_coworker/wiki/Troubleshooting)
+  - 🩺 [Harness Troubleshooting](https://github.com/Draise14/bfa_coworker/wiki/Harness-Troubleshooting)
 - 🛠️ **Developer Documentation**
   - 🏗️ [Architecture](https://github.com/Draise14/bfa_coworker/wiki/Architecture)
   - 📁 [Addon Structure](https://github.com/Draise14/bfa_coworker/wiki/Addon-Structure)

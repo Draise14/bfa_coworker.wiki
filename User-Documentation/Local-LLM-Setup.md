@@ -54,13 +54,14 @@ Alternatively, install manually:
 
 ### ⭐ Option A: Use a Preset (Recommended)
 
-The add-on includes **16 curated model presets** organized by hardware capability:
+The add-on includes **10 curated model presets** (9 models + Custom) organized by hardware capability:
 
-| Category | VRAM | Models |
-|----------|------|--------|
-| **Flagship** | 24 GB+ | Gemma 4 26B, DeepSeek R1 Distill 32B, Qwen 2.5 Coder 32B, Mistral Small 3.1 24B, Gemma 3 27B, Qwen3.6 35B A3B |
-| **Mid-Range** | 12-20 GB | GPT-OSS 20B, Phi-4 14B, Qwen3.5 9B Heretic, Gemma 3 12B Vision |
-| **Lightweight** | ≤ 8 GB | Qwen3 8B, Phi-4 14B Q3, and more |
+| Category | RAM | Models |
+|----------|-----|--------|
+| **Flagship** | 16–28 GB | Qwen3.8-27B (Q8_0), Fable Fusion 27B (Q6_K), Nail 35B A3B (UD-Q4_K_XL) |
+| **Mid-Range** | 8–20 GB | GPT-OSS 20B (Q4_K_M, default), Qwen3.8-27B (Q4_K_M), Fable Fusion 27B (IQ4_XS) |
+| **Lightweight** | 4–8 GB | Gemma 4 E4B (Q4_K_M), Qwen3.5-9B DeepSeek-V4-Flash (Q4_K_M), Qwen3.5-9B (Q8_0) |
+| **Custom** | — | Manually specify a HuggingFace repo ID and filename |
 
 Each preset pre-configures:
 - **Context Window** — Auto-set from preset (capped at 65536 for safety)

@@ -54,7 +54,7 @@ addon/bfa_coworker/
 
 | Module | Responsibility | Key Classes/Functions |
 | --- | --- | --- |
-| `__init__.py` | Registration hub | `register()`, `unregister()`, `_classes` tuple (29 classes) |
+| `__init__.py` | Registration hub | `register()`, `unregister()`, `_classes` tuple (41 classes) |
 | `shared.py` | Constants & helpers | `effective_ports()`, `MODEL_PRESET_ITEMS`, `BFACW_DEBUG` |
 | `preferences.py` | User preferences UI | `_BFACW_Preferences`, `BFACW_OT_pref_tab_select` |
 | `operators_server.py` | Bridge server control | `_BFACW_OT_server_start/stop` |
@@ -83,7 +83,7 @@ When the add-on is enabled, `register()` in `__init__.py` runs:
 
 1. **Logging** — Install file-based logging and policy warning filter
 2. **Vendor Migration** — Move vendored deps out of addon tree
-3. **Class Registration** — Register all 29 operator classes
+3. **Class Registration** — Register all 41 operator classes
 4. **CLI Command** — Register `bfa_coworker` CLI command
 5. **Mode Migration** — Migrate legacy settings to unified operating mode
 6. **Chat UI** — Register chat panel and operators

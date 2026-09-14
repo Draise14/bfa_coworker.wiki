@@ -125,18 +125,25 @@ Located in `tests/integration/`:
 - `test_blender_mcp_with_llm.py` — End-to-end tests with a real LLM
 
 ### Built-in Test Suites
-The add-on includes 8 multi-step test suites accessible from the Diagnostics panel:
+The add-on includes 15 multi-step test suites accessible from the Diagnostics panel:
 
 | Suite | Steps | Description |
 |-------|-------|-------------|
 | Scene Build | 6 | Create ground, props, collections, materials, lighting, camera |
 | Animation | 5 | Bouncing ball with squash & stretch, camera move |
-| Modifiers | 6 | Build a sculpt-ready head base mesh |
-| Assets + Materials | 5 | HDRI, textures, glass material, three-point lighting |
+| Modifiers | 6 | Modifier chain on a torus (array, bevel, remesh, solidify, subdivide) |
+| Assets Browser | 6 | Search, assign, node group, collection, mesh, world assets |
+| Poly Haven | 5 | Texture, model, HDRI download + apply + render |
+| Shader Nodes | 4 | Material, node tree, assign, preview |
+| Geometry Nodes | 4 | GN modifier, node tree, random scale, verify |
+| Sequencer | 4 | Color strip, transform, text, range |
+| Image Editor | 3 | New image, draw, save |
+| Compositor | 4 | Enable, node tree, settings, render |
+| Multi-Editor Cross | 4 | Mesh → GN modifier → material → render across editors |
 | Baseline | 6 | General capability baseline test |
 | Error Handling | 3 | Tests error recovery and graceful failure |
 | Vision: Camera | 4 | Vision models: camera placement + reframing verified via viewport screenshots |
-| Vision: Place | 5 | Vision models: stacking and relative placement verified visually via screenshots |
+| Vision: Relative Placement | 5 | Vision models: stacking and relative placement verified visually |
 
 ---
 

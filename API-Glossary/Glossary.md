@@ -62,7 +62,10 @@ A group of related MCP tools (e.g., Animation, Material, Modeling) that are load
 ## E
 
 ### External Harness
-An operating mode where the MCP server is managed by an external client (Claude Desktop, VS Code) rather than the add-on itself.
+An operating mode where the add-on runs only the **bridge server** and an external
+MCP client (the *harness* — Claude Desktop, Claude Code, Codex, Cursor, Windsurf,
+Cline, OpenCode, …) launches the MCP server itself with
+`python -m blmcp --transport stdio`. See the [[User-Documentation/External-Harness|External Harness]] page.
 
 ---
 
@@ -87,6 +90,14 @@ The file format used by llama.cpp for quantized LLM models. Coworker downloads G
 ---
 
 ## H
+
+### Harness
+An external MCP client that drives Blender in **External Harness** mode — see [[User-Documentation/External-Harness|External Harness]].
+
+### Harness Preset
+A named configuration for a supported external client (identifier, config-file
+location, setup steps, and docs link). Selected via the **Harness Preset**
+preference; drives the **Copy MCP Config** operator.
 
 ### HuggingFace
 A platform hosting AI models. Coworker downloads GGUF models from HuggingFace repositories.
@@ -121,7 +132,10 @@ The maximum number of tokens the LLM can generate in a single response. If the r
 A protocol that allows LLM agents to interact with tools and resources. Coworker implements an MCP server for Blender.
 
 ### MCP Server
-A separate Python process that exposes Blender functionality as MCP tools. Uses FastMCP framework.
+A separate Python process that exposes Blender functionality as MCP tools. Uses the FastMCP framework. Launched by the add-on (Managed mode) or by an external harness client (Stdio/Network modes).
+
+### MCP Server Mode
+The preference controlling how the MCP server is launched: **Managed (HTTP)**, **Stdio (External Client)**, or **Network (HTTP Server)**.
 
 ### MCP Tools
 Individual capabilities exposed by the MCP server (e.g., scene inspection, rendering, documentation search).
@@ -134,7 +148,7 @@ Individual capabilities exposed by the MCP server (e.g., scene inspection, rende
 The top-level selector in Preferences that determines how the agent connects to an LLM: Local LLM, Remote API, or External Harness.
 
 ### OpenRouter
-A service that provides access to 200+ AI models through a single API. Coworker includes OpenRouter as a default provider.
+A service that provides access to 300+ AI models through a single API. Coworker includes OpenRouter as a default provider.
 
 ---
 

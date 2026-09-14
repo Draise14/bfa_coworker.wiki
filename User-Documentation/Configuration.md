@@ -17,7 +17,7 @@ At the top of the preferences panel, you'll find the **Operating Mode** selector
 |------|-------------|
 | **Local LLM** | Run a local model via llama.cpp (self-contained, offline-capable) |
 | **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| **External Harness** | Use an external MCP client (Claude Desktop, VS Code, etc.) |
+| **External Harness** | Bridge-only — connect an external MCP client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, …) |
 
 > 📸 **SCREENSHOT NEEDED:** Preferences panel showing the Operating Mode selector at the top
 >
@@ -37,13 +37,14 @@ Configure and download local models for the self-contained agent.
 - **Download llama-server** button if not found
 
 ### 📊 Model Presets
-Curated model presets organized by hardware capability:
+Curated model presets organized by hardware capability (10 entries incl. Custom):
 
-| Category | VRAM | Example Models |
-|----------|------|----------------|
-| **Flagship** | 24 GB+ | Gemma 4 26B, DeepSeek R1 Distill 32B, Qwen 2.5 Coder 32B |
-| **Mid-Range** | 12-20 GB | Mistral Small 3.1 24B, Gemma 3 27B, Phi-4 14B |
-| **Lightweight** | ≤ 8 GB | Qwen3 8B, Gemma 3 12B Vision, Phi-4 14B Q3 |
+| Category | RAM / Disk | Example Models |
+|----------|-----------|----------------|
+| **Flagship** | 16–28 GB RAM | Qwen3.8-27B (Q8_0), Fable Fusion 27B (Q6_K), Nail 35B A3B (UD-Q4_K_XL) |
+| **Mid-Range** | 8–20 GB RAM | GPT-OSS 20B (Q4_K_M, default), Qwen3.8-27B (Q4_K_M), Fable Fusion 27B (IQ4_XS) |
+| **Lightweight** | 4–8 GB RAM | Gemma 4 E4B (Q4_K_M), Qwen3.5-9B DeepSeek-V4-Flash (Q4_K_M), Qwen3.5-9B (Q8_0) |
+| **Custom** | — | Manually specify a HuggingFace repo ID and filename |
 
 ### ⬇️ Download & Start
 - Select a preset → click **Download Model**
@@ -57,9 +58,12 @@ Curated model presets organized by hardware capability:
 - Direct path selection for custom model files
 
 ### ⚙️ Advanced Settings
+- llama-server source toggle — **Bundled** (managed: Download/Update/Remove) or **Custom** (your own llama.cpp build, never modified)
+- Resolved llama-server path with an **Open Folder** button
 - Model Repo ID (HuggingFace)
 - Model Filename
 - Context Window Size (4096–262144 tokens)
+- **Reasoning Effort** — Off / Low / Medium / High / Custom (maps to a per-reply thinking budget of 0 / 512 / 1024 / 2048 tokens; local path only)
 - Max Output Tokens (512–131072)
 - HuggingFace Token (for gated models)
 
@@ -136,8 +140,17 @@ Port settings, external harness configuration, skills, and diagnostics.
 - Server status indicator (Running/Stopped)
 
 ### 🔌 MCP Server (External Harness)
-- **STDIO mode** — Claude Desktop config snippet with copy button
-- **Network mode** — Host/port settings with start/stop controls
+- **MCP Server Mode** — how the MCP server is launched:
+  - **Managed (HTTP)** — the add-on runs it as a subprocess (used by the built-in chat UI)
+  - **Stdio (External Client)** — for external MCP clients; the add-on only provides config snippets
+  - **Network (HTTP Server)** — listens on a configurable host:port for browser/remote clients
+- **Harness Preset** — pick your external client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Generic STDIO)
+- **Use Blender's Python** — when ON, generated configs use Blender's bundled Python with vendored deps (no `pip install` needed)
+- **Copy MCP Config** — copy the ready-to-paste JSON config for the selected preset
+- **Open Config Folder** — reveal the client's config file location in your OS file manager
+- **Configure Harness** — jump straight to this tab from the chat panel
+
+> 📖 See the [[User-Documentation/External-Harness|External Harness]] page for per-client setup and the [[User-Documentation/Harness-Troubleshooting|Harness Troubleshooting]] page for fixes.
 
 ### 🤖 Agent Control
 - Auto-Start Agent toggle
@@ -170,13 +183,23 @@ When `BFACW_DEBUG=True`, a diagnostics panel appears below all tabs with:
 
 - **Check Ports** — Tests port availability
 - **Diagnose** — Pings all components (bridge, MCP, LLM)
-- **6 Test Suites** — Multi-step artist workflow benchmarks:
+- **Asset Tool Self-Tests** — Runs every asset tool deterministically in-session against a throwaway fixture library (no MCP server, no agent, no LLM) with live PASS/FAIL and timings
+- **15 Test Suites** — Multi-step artist workflow benchmarks:
   - Scene Build (6 steps)
   - Animation (5 steps)
   - Modifiers (6 steps)
-  - Assets + Materials (5 steps)
+  - Assets Browser (6 steps)
+  - Poly Haven (5 steps)
+  - Shader Nodes (4 steps)
+  - Geometry Nodes (4 steps)
+  - Sequencer (4 steps)
+  - Image Editor (3 steps)
+  - Compositor (4 steps)
+  - Multi-Editor Cross (4 steps)
   - Baseline (6 steps)
   - Error Handling (3 steps)
+  - Vision: Camera (4 steps)
+  - Vision: Relative Placement (5 steps)
 
 > 📸 **SCREENSHOT NEEDED:** Diagnostics panel showing port check results and test suite buttons
 >

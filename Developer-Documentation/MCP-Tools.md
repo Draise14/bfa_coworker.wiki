@@ -9,17 +9,13 @@ Available tools for the AI agent
 
 ## Overview
 
-The MCP server provides **34 tools** that the AI agent can use to interact with Blender. These are organized into categories based on their purpose.
+The MCP server provides **41 tools** that the AI agent can use to interact with Blender. These are organized into categories based on their purpose.
 
 ---
 
 ## Scene Exploration
 
 Use these tools first to understand the current scene state. They provide structured summaries of objects, collections, data-blocks, file paths, and linked libraries.
-
-### `assign_material_to_objects`
-
-Assign an existing material to one or more objects by name.
 
 ### `get_blendfile_summary_datablocks`
 
@@ -68,17 +64,9 @@ Return the Blender Python API docs for *identifier*, or list modules matching a 
 
 
 
-### `search_assets`
-
-Search across asset libraries by name/tag/type.
-
 ### `search_manual_docs`
 
 
-
-### `search_polyhaven_assets`
-
-Search Poly Haven for free assets (HDRIs, textures, or models).
 
 
 ---
@@ -86,10 +74,6 @@ Search Poly Haven for free assets (HDRIs, textures, or models).
 ## Navigation
 
 Jump to different areas, tabs, and objects in Blender. These tools help the agent move around the UI without relying on raw `bpy` code.
-
-### `get_blendfile_summary_datablocks`
-
-Return a summary of the blend file: data-block counts, active workspace, and render engine.
 
 ### `jump_to_tab_by_name`
 
@@ -139,11 +123,77 @@ Render the current scene to *output_path* using current render settings.
 
 ## Code Execution
 
-Execute arbitrary Python code in Blender. This is the most flexible tool — use it when no dedicated tool exists for the operation you need.
+Execute arbitrary Python code in Blender, or use the pre-tested template system. `execute_blender_code` is the most flexible tool — use it when no dedicated tool exists for the operation you need.
 
 ### `execute_blender_code`
 
 Execute Python code in the connected Blender instance.
+
+### `execute_blender_plan`
+
+Execute a structured plan of Blender operations.
+
+### `list_blender_templates`
+
+List all available Blender code templates with their default parameters.
+
+
+---
+
+## Assets
+
+Search, inspect, and load assets from the Blender Asset Browser. Backed by an on-disk metadata index, so search and tag queries never pollute your session.
+
+### `assign_material_to_objects`
+
+Assign an existing material to one or more objects by name.
+
+### `get_asset_libraries`
+
+List all configured asset libraries in Blender.
+
+### `get_asset_tags`
+
+Get detailed tags and metadata for an asset, including node group editor type.
+
+### `jump_to_asset_browser`
+
+Switch to (or create) the Asset Browser editor.
+
+### `list_asset_catalogs`
+
+List the catalog/directory structure of asset libraries.
+
+### `load_asset_in_context`
+
+Load an asset from the asset browser into the current context.
+
+### `place_asset_in_scene`
+
+Place a COLLECTION or OBJECT asset at an explicit world transform.
+
+### `search_assets`
+
+Search across asset libraries by name/tag/type.
+
+
+---
+
+## Node Groups
+
+Read and wire geometry/shader node groups. `wire_node_group` splices a loaded node-group asset into a target tree with validated, undo-able links.
+
+### `get_active_node_tree`
+
+Serialize a node tree for the LLM.
+
+### `get_node_group_interface`
+
+Return the interface of a node group loaded in the current blend file.
+
+### `wire_node_group`
+
+Load a node-group asset and wire it into a target node tree.
 
 
 ---
@@ -152,9 +202,9 @@ Execute Python code in the connected Blender instance.
 
 Create physically-based materials and lighting setups. These tools automate common artist workflows.
 
-### `assign_material_to_objects`
+### `set_collection_color_tag`
 
-Assign an existing material to one or more objects by name.
+Set the color tag of a collection in the current scene.
 
 ### `setup_pbr_material`
 

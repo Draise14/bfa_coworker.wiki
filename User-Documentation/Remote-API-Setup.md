@@ -11,7 +11,7 @@ Connect to cloud LLM providers
 
 The Coworker add-on supports any OpenAI-compatible API, including:
 
-- **OpenRouter** — Access to 200+ models with a single API key
+- **OpenRouter** — Access to 300+ models with a single API key
 - **OpenAI** — GPT-4o, GPT-4.1, GPT-5 Mini
 - **Anthropic** — Claude 4.6 Sonnet (via OpenRouter)
 - **Google** — Gemini 2.5 Flash/Pro (via OpenRouter)

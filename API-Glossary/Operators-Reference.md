@@ -2,14 +2,14 @@
 
 # Operators Reference
 
-All 51 operator classes
+All 59 operator classes
 
 
 ---
 
 ## Summary
 
-The add-on registers **51 operator classes** that provide the user interface for controlling the Coworker system.
+The add-on registers **59 operator classes** that provide the user interface for controlling the Coworker system.
 
 | Class Name | ID Name | Label | Description | Module |
 | --- | --- | --- | --- | --- |
@@ -20,8 +20,11 @@ The add-on registers **51 operator classes** that provide the user interface for
 | `_BFACW_OT_ping_agent` | `bfacw.ping_agent` | Ping | Test connectivity to MCP server and LLM backend | `operators_agent.py` |
 | `_BFACW_OT_test_step` | `bfacw.test_step` | Run Step | Run the next step in this test suite | `operators_agent.py` |
 | `_BFACW_OT_test_step_reset` | `bfacw.test_step_reset` | Reset | Reset this test suite back to step 1 | `operators_agent.py` |
+| `_BFACW_OT_asset_selftest_run` | `bfacw.asset_selftest_run` | Run All Auto | Run every asset tool against a throwaway fixture library in-session (no MCP server, no LLM) with PASS/FAIL + timing per step | `operators_agent.py` |
+| `_BFACW_OT_asset_selftest_reset` | `bfacw.asset_selftest_reset` | Reset | Clear asset self-test results | `operators_agent.py` |
 | `BFACW_OT_copy_mcp_config` | `bfacw.copy_mcp_config` | Copy MCP Config | Copy the MCP client configuration to the clipboard | `operators_agent.py` |
 | `BFACW_OT_open_harness_prefs` | `bfacw.open_harness_prefs` | Configure Harness | Open preferences to configure external MCP client harness | `operators_agent.py` |
+| `BFACW_OT_open_addon_prefs` | `bfacw.open_addon_prefs` | Open Settings | Open preferences to configure Coworker | `operators_agent.py` |
 | `BFACW_OT_open_config_folder` | `bfacw.open_config_folder` | Open Config Folder | Open the folder containing the MCP client config file | `operators_agent.py` |
 | `BFACW_OT_open_url` | `bfacw.open_url` | Open URL | Open documentation link in your web browser | `operators_agent.py` |
 | `BFACW_OT_mcp_server_start` | `bfacw.mcp_server_start` | Start MCP Server | Start the MCP HTTP server for external clients | `operators_agent.py` |
@@ -44,21 +47,26 @@ The addon bundles its own copy — no manual PATH setup needed.
 To use a custom llama.cpp build instead, add its folder to your PATH:
   Windows: System Properties → Environment Variables → Path
   macOS/Linux: export PATH="/path/to/llama.cpp/build/bin:$PATH" | `operators_llm.py` |
+| `_BFACW_OT_remove_llama_server` | `bfacw.remove_llama_server` | Remove llama-server | Remove the bundled llama-server binaries and CUDA runtime DLLs | `operators_llm.py` |
+| `_BFACW_OT_open_llama_server_folder` | `bfacw.open_llama_server_folder` | Open llama-server Folder | Reveal the detected llama-server binary location in your file manager | `operators_llm.py` |
 | `_BFACW_OT_scan_existing_models` | `bfacw.scan_existing_models` | Scan for Models | Scan the models directory and HuggingFace cache for GGUF model files | `operators_llm.py` |
 | `_BFACW_OT_select_preset` | `bfacw.select_preset` | Select Preset | Select this recommended model preset | `operators_llm.py` |
 | `_BFACW_OT_set_ctx_preset` | `bfacw.set_ctx_preset` | Set Context Size | Set the context window size for the local LLM | `operators_llm.py` |
 | `_BFACW_OT_select_existing_model` | `bfacw.select_existing_model` | Use This Model | Use the selected model file directly | `operators_llm.py` |
 | `_BFACW_OT_open_models_dir` | `bfacw.open_models_dir` | Open Models Directory | Open the models download folder in your file browser | `operators_llm.py` |
+| `_BFACW_OT_download_custom_model` | `bfacw.download_custom_model` | Download Custom Model | Download a model from a HuggingFace URL or direct .gguf link | `operators_llm.py` |
 | `_BFACW_OT_server_start` | `bfacw.server_start` | Start Bridge Server | Start the MCP socket bridge server that the MCP server can connect to | `operators_server.py` |
 | `_BFACW_OT_server_stop` | `bfacw.server_stop` | Stop Server | Stop the MCP Bridge Server | `operators_server.py` |
 | `_BFACW_Preferences` | `` |  |  | `preferences.py` |
 | `BFACW_OT_pref_tab_select` | `bfacw.pref_tab_select` | Select Preferences Tab | Switch to this preferences tab | `preferences.py` |
+| `BFACW_OT_copy_code_block` | `bfacw.copy_code_block` | Copy Code |  | `ui_chat.py` |
 | `BFACW_OT_chat_send` | `bfacw.chat_send` | Send | Send your message to the Coworker agent | `ui_chat.py` |
 | `BFACW_OT_chat_clear` | `bfacw.chat_clear` | New Thread | Clear conversation history and start a fresh thread (system prompt stays) | `ui_chat.py` |
 | `BFACW_OT_queue_clear` | `bfacw.queue_clear` | Clear Queue | Remove all queued messages from the message queue | `ui_chat.py` |
 | `BFACW_OT_queue_show` | `bfacw.queue_show` | Show Queue | Display all queued messages in a popup menu | `ui_chat.py` |
 | `BFACW_OT_export_session_log` | `bfacw.export_session_log` | Export Session Log | Export full session history, system prompt, and version info to a text block | `ui_chat.py` |
 | `BFACW_OT_copy_session_log` | `bfacw.copy_session_log` | Copy Session Log | Copy full session history to clipboard | `ui_chat.py` |
+| `BFACW_OT_copy_status_error` | `bfacw.copy_status_error` | Copy Error | Copy the full error text to the clipboard for troubleshooting | `ui_chat.py` |
 | `BFACW_OT_chat_stop` | `bfacw.chat_stop` | Stop | Stop the current generation | `ui_chat.py` |
 | `BFACW_OT_chat_queue_send` | `bfacw.chat_queue_send` | Queue Message | Add the current message to the queue for processing after the current turn | `ui_chat.py` |
 | `BFACW_OT_copy_message` | `bfacw.copy_message` | Copy Message | Copy this message's content to the clipboard | `ui_chat.py` |
