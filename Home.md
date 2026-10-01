@@ -2,7 +2,7 @@
 
 # Bforartists Coworker
 
-> **Chat based coworker — an MCP-powered agent with LLM support**
+> **Chat based coworker -- an MCP-powered agent with LLM support**
 
 <div align="center">
 
@@ -34,9 +34,10 @@
 | 📦 **Self-Contained** | Everything bundled — no external tools or Python setup needed |
 | 🧠 **Local LLM** | Download and run models locally via llama.cpp (10 curated presets) |
 | ☁️ **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| 🔌 **External Harness** | Drive Blender from Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, or any MCP client |
+| 🔌 **External Harness** | Drive Blender from Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, or any MCP client |
 | 🔧 **MCP Tools** | 41 dedicated tools for scene inspection, navigation, rendering, and more |
 | 💬 **Chat UI** | In-Blender chat panel with streaming responses, reasoning display, @mentions |
+| 🧠 **Session Memory** | Long conversations compact automatically — goals, decisions and pending work are remembered across the context window |
 | 🎨 **Generative AI** | Experimental image/video/audio generation via plugins |
 | 🌐 **Poly Haven** | Download CC0 assets (HDRIs, textures) directly from the agent |
 | 🧪 **Test Suites** | Built-in multi-step artist workflow benchmarks |
@@ -85,7 +86,7 @@ graph TB
 | Section | Pages |
 |---------|-------|
 | 🚀 **[Quick Start](Quick-Start)** | Install → Configure → Chat in 3 steps |
-| 👤 **[User Documentation](Installation)** | Installation, Configuration, Chat Interface, Local LLM, Remote API, External Harness, Generative AI, Troubleshooting |
+| 👤 **[User Documentation](Installation)** | Installation, Configuration, Chat Interface, Session Memory, Local LLM, Remote API, External Harness, Generative AI, Troubleshooting |
 | 🛠️ **[Developer Documentation](Architecture)** | Architecture, Addon Structure, MCP Server, MCP Tools, Plugin System, Skills, Building, Contributing |
 | 📋 **[API & Glossary](Operators-Reference)** | Operators Reference, Preferences Reference, MCP Tools Reference, Glossary |
 
@@ -98,6 +99,6 @@ graph TB
 | 🔧 MCP tools available | **41** |
 | 🧠 Curated model presets | **10** (Light, Mid, Flagship + Custom) |
 | ☁️ Remote API providers | **2** (OpenRouter, Custom) |
-| 🔌 Supported external harnesses | **8** (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Generic) |
+| 🔌 Supported external harnesses | **9** (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, Generic) |
 | 🧪 Built-in test suites | **15** |
 | 🎨 Generative plugin types | **4** (Image, Video, Audio, Text) |

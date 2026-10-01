@@ -148,6 +148,8 @@ User Message → Chat Panel → Agent Controller → LLM API
 | **Separate MCP process** | Avoids blocking Blender's UI thread during tool execution |
 | **TCP bridge** | Decouples MCP server from Blender's Python environment |
 | **Tool domains** | Keeps context window small by loading only relevant tools |
+| **Session memory** | Retires old turns into a compact memory block so long conversations survive the context window |
+| **Co-work scene lock** | Temporarily makes agent-created objects un-selectable so the user cannot re-target them mid-turn |
 | **Smart undo** | Tracks entity changes per turn for automatic rollback |
 | **Weak sandbox** | Blocks dangerous operations without full isolation overhead |
 | **Vendored dependencies** | No pip install needed — everything bundled in the addon |

@@ -17,7 +17,7 @@ At the top of the preferences panel, you'll find the **Operating Mode** selector
 |------|-------------|
 | **Local LLM** | Run a local model via llama.cpp (self-contained, offline-capable) |
 | **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| **External Harness** | Bridge-only — connect an external MCP client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, …) |
+| **External Harness** | Bridge-only — connect an external MCP client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, …) |
 
 > 📸 **SCREENSHOT NEEDED:** Preferences panel showing the Operating Mode selector at the top
 >
@@ -62,8 +62,10 @@ Curated model presets organized by hardware capability (10 entries incl. Custom)
 - Resolved llama-server path with an **Open Folder** button
 - Model Repo ID (HuggingFace)
 - Model Filename
+- **Context Window Preset** — one-click sizes (4K / 8K / 16K / 32K / 64K / 128K / Custom); the recommended size for your hardware is suggested when you pick a model
 - Context Window Size (4096–262144 tokens)
 - **Reasoning Effort** — Off / Low / Medium / High / Custom (maps to a per-reply thinking budget of 0 / 512 / 1024 / 2048 tokens; local path only)
+- **Quantize KV Cache (q8_0)** — store the KV cache in 8-bit to roughly halve its memory and fit a larger context on the same VRAM (slight quality cost; GPU backends only; applies on next server start)
 - Max Output Tokens (512–131072)
 - HuggingFace Token (for gated models)
 
@@ -144,10 +146,9 @@ Port settings, external harness configuration, skills, and diagnostics.
   - **Managed (HTTP)** — the add-on runs it as a subprocess (used by the built-in chat UI)
   - **Stdio (External Client)** — for external MCP clients; the add-on only provides config snippets
   - **Network (HTTP Server)** — listens on a configurable host:port for browser/remote clients
-- **Harness Preset** — pick your external client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Generic STDIO)
+- **Harness Preset** — pick your external client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, Generic STDIO)
 - **Use Blender's Python** — when ON, generated configs use Blender's bundled Python with vendored deps (no `pip install` needed)
 - **Copy MCP Config** — copy the ready-to-paste JSON config for the selected preset
-- **Open Config Folder** — reveal the client's config file location in your OS file manager
 - **Configure Harness** — jump straight to this tab from the chat panel
 
 > 📖 See the [[User-Documentation/External-Harness|External Harness]] page for per-client setup and the [[User-Documentation/Harness-Troubleshooting|Harness Troubleshooting]] page for fixes.
@@ -155,6 +156,8 @@ Port settings, external harness configuration, skills, and diagnostics.
 ### 🤖 Agent Control
 - Auto-Start Agent toggle
 - Check Status button (pings bridge, MCP, and LLM)
+- **Lock Scene While Working** — while a turn runs, temporarily make the objects and collections the coworker created or touched un-selectable, so they cannot be re-targeted mid-turn (default on; see [[User-Documentation/Chat-Interface|Chat Interface]])
+- **Reset Scene On Benchmark Step Failure** — when a benchmark step fails, delete the objects it left behind and return to object mode, so one bad step cannot corrupt the next (test suites only)
 
 ### 🔌 Port Settings
 - Port Offset (global offset for all ports)

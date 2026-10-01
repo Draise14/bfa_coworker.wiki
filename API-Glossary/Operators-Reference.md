@@ -2,14 +2,14 @@
 
 # Operators Reference
 
-All 59 operator classes
+All 63 operator classes
 
 
 ---
 
 ## Summary
 
-The add-on registers **59 operator classes** that provide the user interface for controlling the Coworker system.
+The add-on registers **63 operator classes** that provide the user interface for controlling the Coworker system.
 
 | Class Name | ID Name | Label | Description | Module |
 | --- | --- | --- | --- | --- |
@@ -23,9 +23,9 @@ The add-on registers **59 operator classes** that provide the user interface for
 | `_BFACW_OT_asset_selftest_run` | `bfacw.asset_selftest_run` | Run All Auto | Run every asset tool against a throwaway fixture library in-session (no MCP server, no LLM) with PASS/FAIL + timing per step | `operators_agent.py` |
 | `_BFACW_OT_asset_selftest_reset` | `bfacw.asset_selftest_reset` | Reset | Clear asset self-test results | `operators_agent.py` |
 | `BFACW_OT_copy_mcp_config` | `bfacw.copy_mcp_config` | Copy MCP Config | Copy the MCP client configuration to the clipboard | `operators_agent.py` |
+| `BFACW_OT_test_mcp_config` | `bfacw.test_mcp_config` | Test Config | Check that the generated MCP config can actually start the server: verifies the Python interpreter, PYTHONPATH entries, and imports | `operators_agent.py` |
 | `BFACW_OT_open_harness_prefs` | `bfacw.open_harness_prefs` | Configure Harness | Open preferences to configure external MCP client harness | `operators_agent.py` |
 | `BFACW_OT_open_addon_prefs` | `bfacw.open_addon_prefs` | Open Settings | Open preferences to configure Coworker | `operators_agent.py` |
-| `BFACW_OT_open_config_folder` | `bfacw.open_config_folder` | Open Config Folder | Open the folder containing the MCP client config file | `operators_agent.py` |
 | `BFACW_OT_open_url` | `bfacw.open_url` | Open URL | Open documentation link in your web browser | `operators_agent.py` |
 | `BFACW_OT_mcp_server_start` | `bfacw.mcp_server_start` | Start MCP Server | Start the MCP HTTP server for external clients | `operators_agent.py` |
 | `BFACW_OT_mcp_server_stop` | `bfacw.mcp_server_stop` | Stop MCP Server | Stop the MCP HTTP server | `operators_agent.py` |
@@ -43,9 +43,9 @@ The add-on registers **59 operator classes** that provide the user interface for
 | `_BFACW_OT_stop_llm` | `bfacw.stop_llm` | Stop Local LLM | Stop the local llama-server | `operators_llm.py` |
 | `_BFACW_OT_download_llama_server` | `bfacw.download_llama_server` | Download llama-server | Download and install the llama-server binary from GitHub releases.
 Select the GPU backend above (Auto / CUDA / Vulkan / CPU) before downloading.
-The addon bundles its own copy — no manual PATH setup needed.
+The addon bundles its own copy -- no manual PATH setup needed.
 To use a custom llama.cpp build instead, add its folder to your PATH:
-  Windows: System Properties → Environment Variables → Path
+  Windows: System Properties -> Environment Variables -> Path
   macOS/Linux: export PATH="/path/to/llama.cpp/build/bin:$PATH" | `operators_llm.py` |
 | `_BFACW_OT_remove_llama_server` | `bfacw.remove_llama_server` | Remove llama-server | Remove the bundled llama-server binaries and CUDA runtime DLLs | `operators_llm.py` |
 | `_BFACW_OT_open_llama_server_folder` | `bfacw.open_llama_server_folder` | Open llama-server Folder | Reveal the detected llama-server binary location in your file manager | `operators_llm.py` |
@@ -77,6 +77,10 @@ To use a custom llama.cpp build instead, add its folder to your PATH:
 | `BFACW_OT_agent_start` | `bfacw.agent_start` | Start Coworker | Start the Coworker agent: MCP bridge, MCP server, and LLM backend | `ui_chat.py` |
 | `BFACW_OT_agent_stop` | `bfacw.agent_stop` | Stop Coworker | Stop the Coworker agent and all subprocesses | `ui_chat.py` |
 | `BFACW_OT_agent_restart` | `bfacw.agent_restart` | Restart Coworker | Stop all components and restart the Coworker agent | `ui_chat.py` |
+| `BFACW_OT_session_checkpoint_restore` | `bfacw.session_checkpoint_restore` | Restore | Restore this checkpoint. The current conversation is saved as a checkpoint first, so nothing is lost. | `ui_chat.py` |
+| `BFACW_OT_session_checkpoint_select` | `bfacw.session_checkpoint_select` | Select Checkpoint | Choose this checkpoint as the restore target | `ui_chat.py` |
+| `BFACW_OT_session_memory_view_edit` | `bfacw.session_memory_view_edit` | Apply Memory | Write the edited session memory block to the store, or reload it into the editor when the box is left empty | `ui_chat.py` |
+| `BFACW_OT_session_compact_now` | `bfacw.session_compact_now` | Compact Now | Retire the oldest conversation turns into the session memory and archive. The pre-compaction state is saved as a checkpoint first. | `ui_chat.py` |
 
 ---
 

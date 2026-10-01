@@ -8,6 +8,7 @@
   - 📥 [Installation](https://github.com/Draise14/bfa_coworker/wiki/Installation)
   - ⚙️ [Configuration](https://github.com/Draise14/bfa_coworker/wiki/Configuration)
   - 💬 [Chat Interface](https://github.com/Draise14/bfa_coworker/wiki/Chat-Interface)
+  - 🧠 [Session Memory](https://github.com/Draise14/bfa_coworker/wiki/Session-Memory)
   - 🖥️ [Local LLM Setup](https://github.com/Draise14/bfa_coworker/wiki/Local-LLM-Setup)
   - ☁️ [Remote API Setup](https://github.com/Draise14/bfa_coworker/wiki/Remote-API-Setup)
   - 🔌 [External Harness](https://github.com/Draise14/bfa_coworker/wiki/External-Harness)

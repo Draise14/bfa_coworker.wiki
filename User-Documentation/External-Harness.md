@@ -11,7 +11,7 @@ Run Blender as a tool for an external MCP client (Claude Desktop, Cursor, VS Cod
 
 In **External Harness** mode the add-on does **not** run an LLM. Instead it exposes
 Blender to an *external* MCP client — the **harness** — that you already use for
-coding (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, …).
+coding (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, …).
 You keep your favourite client and its model; Blender becomes one more tool it can drive.
 
 | | Self-Contained (Local LLM / Remote API) | External Harness |
@@ -51,7 +51,7 @@ graph LR
 >
 > - **Where:** Edit → Preferences → Add-ons → Coworker → Advanced tab
 > - **State:** External Harness operating mode selected, harness preset chosen, Copy MCP Config button visible
-> - **Callouts:** 1. Operating Mode selector, 2. Harness Preset dropdown, 3. Use Blender's Python toggle, 4. Copy MCP Config button, 5. Open Config Folder button
+> - **Callouts:** 1. Operating Mode selector, 2. Harness Preset dropdown, 3. Use Blender's Python toggle, 4. Copy MCP Config button
 
 
 ---
@@ -60,13 +60,14 @@ graph LR
 
 | Harness | Open Source | Config Key | Description |
 | --- | --- | --- | --- |
-| **Claude Desktop** | ❌ No | `"mcpServers"` | Anthropic's desktop app — the original MCP client. Free desktop app for Windows, macOS, Linux. |
-| **Claude Code** | ❌ No | `"mcpServers"` | Anthropic's terminal harness — #1 in every 2026 ranking. Richest hook/delegation surface. |
+| **Claude Desktop** | ❌ No | `"mcpServers"` | Anthropic's desktop app -- the original MCP client. Free desktop app for Windows, macOS, Linux. |
+| **Claude Code** | ❌ No | `"mcpServers"` | Anthropic's terminal harness -- #1 in every 2026 ranking. Richest hook/delegation surface. |
 | **Codex CLI** | ✅ Yes | `"mcpServers"` | OpenAI's open-source coding agent (Apache 2.0, 92K+ stars). Terminal-first with desktop app. |
 | **Cursor** | ❌ No | `"servers"` | Most popular IDE harness. VS Code fork with native agent mode and MCP support. |
 | **Windsurf** | ❌ No | `"servers"` | IDE-native harness with Cascade agent flow. MCP support for external tools. |
 | **Cline** | ✅ Yes | `"servers"` | Open-source VS Code extension (Apache 2.0, 63K+ stars). Deep MCP integration, 8M+ developers. |
 | **OpenCode** | ✅ Yes | `"mcpServers"` | #1 open-source harness (MIT, 176K+ stars). Terminal TUI, desktop app, or IDE-embedded. |
+| **Freebuff** | ✅ Yes | `"mcpServers"` | Freebuff agent client - configure via its MCP settings UI or harness chat; no config-file hunting needed. |
 | **Generic STDIO** | ❌ No | `raw command block` | Fallback config for any MCP-compatible client not listed above. |
 
 ---
@@ -113,7 +114,7 @@ After generation it is wrapped as:
 
 ### Claude Desktop
 
-Anthropic's desktop app — the original MCP client. Free desktop app for Windows, macOS, Linux.
+Anthropic's desktop app -- the original MCP client. Free desktop app for Windows, macOS, Linux.
 
 - **Identifier:** `claude_desktop`
 - **Config format:** `"mcpServers"`
@@ -130,10 +131,10 @@ Linux: ~/.config/Claude/claude_desktop_config.json
 
 **Setup steps:**
 
-1. Open Claude Desktop → Settings → Developer → Edit Config
+1. Open Claude Desktop -> Settings -> Developer -> Edit Config
 2. Paste the config into the JSON editor and save
-3. Restart Claude Desktop completely (File → Exit, then re-open)
-4. You should see a hammer icon in the chat input — tools are ready
+3. Restart Claude Desktop completely (File -> Exit, then re-open)
+4. You should see a hammer icon in the chat input -- tools are ready
 
 > 💬 **Pasting the config:** Claude Desktop has no chat-paste flow - paste into the config file (Edit Config) instead.
 
@@ -143,7 +144,7 @@ Linux: ~/.config/Claude/claude_desktop_config.json
 
 ### Claude Code
 
-Anthropic's terminal harness — #1 in every 2026 ranking. Richest hook/delegation surface.
+Anthropic's terminal harness -- #1 in every 2026 ranking. Richest hook/delegation surface.
 
 - **Identifier:** `claude_code`
 - **Config format:** `"mcpServers"`
@@ -161,7 +162,7 @@ CLAUDE.md project file or ~/.claude/claude_desktop_config.json
 1. Install Claude Code: npm install -g @anthropic/claude-code
 2. Create or edit ~/.claude/claude_desktop_config.json
 3. Paste the config into the mcpServers section
-4. Run claude in your terminal — tools will auto-discover
+4. Run claude in your terminal -- tools will auto-discover
 
 > 💬 **Pasting the config:** Claude Code: run /mcp in the chat to add the server interactively, or use `claude mcp add --transport stdio` in a terminal.
 
@@ -214,10 +215,10 @@ Most popular IDE harness. VS Code fork with native agent mode and MCP support.
 
 **Setup steps:**
 
-1. Open Cursor → Settings → Features → MCP Servers
+1. Open Cursor -> Settings -> Features -> MCP Servers
 2. Click 'Add New MCP Server' and paste the config
 3. Or manually edit ~/.cursor/mcp.json
-4. Restart Cursor — the agent will auto-discover Blender tools
+4. Restart Cursor -- the agent will auto-discover Blender tools
 
 > 💬 **Pasting the config:** Cursor: paste the config into Settings > Features > MCP Servers (Add New MCP Server accepts the JSON directly), or edit the file below.
 
@@ -271,13 +272,13 @@ Open-source VS Code extension (Apache 2.0, 63K+ stars). Deep MCP integration, 8M
 **Setup steps:**
 
 1. Install Cline from VS Code Marketplace
-2. Open Cline settings → MCP Servers → Add Server
+2. Open Cline settings -> MCP Servers -> Add Server
 3. Paste the config into the JSON editor
-4. Restart VS Code — Cline will connect to Blender's bridge
+4. Restart VS Code -- Cline will connect to Blender's bridge
 
 > 💬 **Pasting the config:** Cline: use Paste Configuration in the MCP Servers settings (VS Code extension panel).
 
-> ⚠️ **Note:** Cline has a permission-gated tool model — you approve each Blender operation by default.
+> ⚠️ **Note:** Cline has a permission-gated tool model -- you approve each Blender operation by default.
 
 ---
 
@@ -309,6 +310,33 @@ Open-source VS Code extension (Apache 2.0, 63K+ stars). Deep MCP integration, 8M
 
 ---
 
+### Freebuff
+
+Freebuff agent client - configure via its MCP settings UI or harness chat; no config-file hunting needed.
+
+- **Identifier:** `freebuff`
+- **Config format:** `"mcpServers"`
+- **Open source:** ✅ Yes
+
+**Config file location:**
+
+```
+Location varies by Freebuff version and install - the MCP/agent settings UIor harness chat flow is the recommended way to add the server.
+```
+
+**Setup steps:**
+
+1. Open Freebuff settings and find the MCP / tools / agent servers section
+2. Add a new MCP server and paste the config below
+3. Or paste the config into the Freebuff harness chat and confirm the setup
+4. Restart or reload Freebuff so the new tools are picked up
+
+> 💬 **Pasting the config:** Freebuff: paste the config into the harness chat or the MCP settings UI - it registers the server for you.
+
+> ⚠️ **Note:** Freebuff accepts the Claude Desktop format (mcpServers key). Prefer the settings UI or chat flow - file locations vary per system.
+
+---
+
 ### Generic STDIO
 
 Fallback config for any MCP-compatible client not listed above.
@@ -320,7 +348,7 @@ Fallback config for any MCP-compatible client not listed above.
 **Config file location:**
 
 ```
-Varies by client — check your harness documentation for MCP stdio config format.
+Varies by client -- check your harness documentation for MCP stdio config format.
 ```
 
 **Setup steps:**

@@ -19,9 +19,15 @@ addon/bfa_coworker/
 ├── operators_agent.py       # Agent operators (test, ping, test suites, Poly Haven)
 ├── agent_controller.py      # Conversation loop, MCP client, tool orchestration
 ├── llm_manager.py           # LLM lifecycle — download, start/stop, config
+├── llm_transport.py         # HTTP transport for LLM requests (streaming, retries)
+├── session_memory.py        # Session memory, compaction, checkpoints (bpy-free)
+├── co_work_guard.py         # Soft co-work scene lock (bpy-free)
 ├── ui_chat.py               # Chat panel UI, operators, @mentions, history
 ├── mcp_to_blender_server.py # TCP bridge server inside Blender
 ├── gen_controller.py        # Generative AI controller
+├── autofix.py               # Automatic code-fix helpers for failed tool code
+├── asset_selftests.py       # Deterministic asset-tool self-tests (no LLM)
+├── blender_templates.py     # Blender text-datablock templates
 ├── gen_plugins/             # Generative plugin system
 │   ├── __init__.py          # Plugin auto-discovery & registry
 │   ├── base.py              # GenPlugin base class
@@ -62,7 +68,10 @@ addon/bfa_coworker/
 | `operators_agent.py` | Agent operations | `_BFACW_OT_ping_agent`, `_BFACW_OT_test_step` |
 | `agent_controller.py` | Conversation orchestration | `run_conversation_turn()`, `start_mcp_server()` |
 | `llm_manager.py` | LLM lifecycle | `download_model()`, `start_local_llama()`, `LLMConfig` |
-| `ui_chat.py` | Chat panel UI | `BFACW_PT_chat_panel`, `BFACW_OT_chat_send` |
+| `llm_transport.py` | LLM HTTP transport | `chat_completion()`, streaming, retry/error handling |
+| `session_memory.py` | Session memory & checkpoints | `compact_history()`, `CheckpointStore`, `build_memory_block()` |
+| `co_work_guard.py` | Co-work scene lock | `lock()`, `unlock()`, `is_locked()`, `managed_names()` |
+| `ui_chat.py` | Chat panel UI | `BFACW_PT_chat_panel`, `BFACW_PT_chat_session`, `BFACW_OT_chat_send` |
 | `mcp_to_blender_server.py` | TCP bridge server | `start()`, `stop()`, `poll()`, `_execute_code()` |
 | `gen_controller.py` | Generative AI | `GenConfig`, `GenState`, `generate()` |
 | `gen_plugins/` | Plugin system | `GenPlugin`, `PLUGIN_REGISTRY`, `discover()` |

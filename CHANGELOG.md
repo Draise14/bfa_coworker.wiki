@@ -2,6 +2,20 @@
 
 All notable changes to the bfa_coworker wiki documentation will be recorded here.
 
+## [Unreleased] — 2026-10-01
+
+### Added
+- **Session Memory & Checkpoints** page (`User-Documentation/Session-Memory.md`) — context window usage, automatic compaction, the memory block, **Compact Now**, checkpoints (reasons + non-destructive **Restore**), the archive, and **New Thread** reset.
+- Glossary terms: **Checkpoint**, **Compaction**, **Memory Block**, **Scene Lock (Co-work)**, **Session Memory**, **Workshop**.
+- New preference coverage in the auto-generated Preferences Reference: `local_ctx_preset`, `local_kv_cache_quant`, `reasoning_effort`, `thinking_budget_tokens`, `lock_scene_while_working`, `reset_scene_on_failure`.
+
+### Changed
+- **Chat Interface** page rewritten for the new panel layout — the sidebar is now **Coworker / Session / Queue / Status & Diagnostics**; documented the turn-based history (turn header, `You:`, collapsible **Workshop**, `* Coworker:` reply), the live readout, the status line phases, and the **Co-work Scene Lock**.
+- **Configuration** page: added the Context Window Preset, KV-cache quantization, and the scene-safety toggles.
+- **Addon Structure** page: added `llm_transport.py`, `session_memory.py`, `co_work_guard.py`, `autofix.py`, `asset_selftests.py`, `blender_templates.py`.
+- **Architecture** page: added session memory and the co-work scene lock to the key design decisions.
+- **Home** page: added the Session Memory feature highlight and linked the new page.
+
 ## [Unreleased] — 2026-08-14
 
 ### Added

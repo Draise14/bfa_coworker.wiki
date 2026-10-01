@@ -11,6 +11,15 @@ In-Blender AI Chat Panel
 
 The Coworker chat panel provides an in-Blender interface for interacting with the AI agent. It's available in the **3D Viewport sidebar** and the **Text Editor sidebar**.
 
+The sidebar is split into four stacked panels, in order:
+
+| Panel | Purpose |
+|-------|---------|
+| **Coworker** | Mode, Start/Stop, status line, input, and the conversation history |
+| **Session** | Context usage, session memory, compaction, and checkpoints |
+| **Queue** | Messages queued while the agent is busy |
+| **Status & Diagnostics** | Health dots, model info, token/speed readouts, logs |
+
 > 📸 **SCREENSHOT NEEDED:** Full chat panel in the 3D View sidebar showing a conversation
 >
 > - **Where:** 3D Viewport → Sidebar (N key) → Coworker tab
@@ -20,28 +29,68 @@ The Coworker chat panel provides an in-Blender interface for interacting with th
 
 ---
 
-## Panel Layout
+## 🗂️ Panel Layout
 
-### 📋 Header Section
-- **Agent Status** — Shows current state (Idle, Thinking..., Running, Stopped)
-- **Liveness Dots** — Green/yellow/red indicators for Bridge, MCP, and LLM
-- **Mode Indicator** — Shows current chat mode (Agent or Ask)
-- **Tool Count** — Number of tools available to the agent
+### 💬 Coworker Panel
+
+The main panel holds everything you need to hold a conversation:
+
+- **Mode row** — shows the active operating mode (Local LLM / Remote API / External MCP) and a **Settings** button that jumps to the add-on preferences. The model name is deliberately *not* shown here — it lives in **Status & Diagnostics**.
+- **Start / Stop** — starts or stops the agent (or the bridge, in External Harness mode).
+- **Status line** — a one-line state readout with an icon:
+  - `Reading your message` / `Warming up the model` / `Thinking` while a turn runs, with a spinner and elapsed seconds
+  - `Offline` when the agent is stopped
+  - `Error: …` with a **Copy Error** button when something fails
+  - a non-fatal **warning** line (e.g. a tool-calling downgrade) when there is no error
+- **Scene protection notice** — while the coworker works, the objects it created are briefly un-selectable (see [Co-work Scene Lock](#-co-work-scene-lock)); this row tells you how many are locked.
+- **Mode toggle** — **Agent** or **Ask** (see [Chat Modes](#-chat-modes)).
+- **Input** — a multi-line text box, with an **@ Mention** button below it.
+- **Action buttons** — **Send** + **New Thread** when idle; **Queue** + **Stop** while a turn is running.
+- **Conversation history** — drawn directly under the input so the chat reads as one continuous thread (see below).
 
 ### 💭 Conversation History
-- Messages grouped into turns (user + agent response)
-- Newest messages appear at the top
-- Each turn shows:
-  - **User message** with copy button
-  - **Agent response** with reasoning (collapsible) and tool results
-  - **Tool results** shown in sub-boxes with summary and expandable details
 
-### ⌨️ Input Area
-- Multi-line text input field
-- **@mention** button for searching and inserting object names
-- **Send** button (or Ctrl+Enter)
-- **Stop** button to interrupt generation
-- **New Thread** button to clear conversation
+Messages are grouped into **turns** — one real user send is one turn. Each turn is a box containing:
+
+- **Turn header** — `Turn N` with a status icon (✓ when the turn concluded) and a copy button.
+- **`You:`** — your message, always visible.
+- **Workshop** — a collapsible section holding the turn's internals: reasoning, tool calls and their results, injected system context, and self-prompts. It is collapsed by default; only the internals collapse, so the turn header and your message stay visible.
+- **`* Coworker:`** — the final reply, rendered as markdown.
+
+While a turn is still running, the **active turn** shows a live readout (`Coworker (live)` with a spinner) that streams the answer as it forms; it is replaced by the final message only when the turn ends. A **Newest First** toggle flips the display order, and the number of visible turns is capped by the **Max Visible Turns** preference.
+
+> 📸 **SCREENSHOT NEEDED:** A single expanded turn showing the Workshop with reasoning and tool results
+>
+> - **Where:** 3D Viewport → Sidebar → Coworker tab → a turn's Workshop
+> - **State:** A completed turn with the Workshop expanded, showing reasoning and a tool result box
+> - **Callouts:** 1. Turn header, 2. You: message, 3. Workshop (expanded), 4. Tool result, 5. Coworker reply
+
+### 🗃️ Session Panel
+
+The **Session** panel is where long conversations are managed. It shows:
+
+- **Context Window** — a live usage bar (percent of the context window currently occupied) with a warning once old turns are about to be compacted.
+- **Memory** — the compact session-memory note, with a multiline editor, an **Apply Memory** button, and a **Compact Now** button.
+- **Checkpoints** — a collapsible list of automatic snapshots, each with a radio button to pick the restore target and a **Restore** button.
+
+See the [[User-Documentation/Session-Memory|Session Memory & Checkpoints]] page for the full story.
+
+### 📥 Queue Panel
+
+While the agent is busy you can keep typing: **Queue** adds your message to a pending list instead of interrupting the turn. The **Queue** panel lists the pending messages (with their mode) and offers **Clear Queue**.
+
+### 🩺 Status & Diagnostics Panel
+
+Collapsed by default. It shows:
+
+- **Liveness dots** — Bridge, MCP, and LLM indicators.
+- **Restart Coworker** — restart the agent without leaving Blender.
+- **Mode** and **Tools loaded** count.
+- **Model** — the active local or remote model name.
+- **Tokens** — session prompt + completion totals (and the current turn's total while thinking).
+- **Speed** — prompt-eval and generation throughput (tok/s) from llama-server.
+- **Last turn** — a one-line cost breakdown: wall time, generation tokens/seconds, prefill tokens/seconds, and tool calls.
+- **Export Log** / **Copy Log** — dump the full session (history, system prompt, version info) to a text block or the clipboard.
 
 > 📸 **SCREENSHOT NEEDED:** Chat panel input area showing the @mention popup with object search
 >
@@ -60,13 +109,13 @@ The LLM can execute tools — create objects, modify scenes, render, etc. Full a
 ### ❓ Ask Mode
 Read-only Q&A mode. The LLM can search documentation and inspect the scene but cannot make changes.
 
-Toggle between modes using the dropdown in the chat panel header.
+Toggle between modes using the **Agent / Ask** buttons in the Coworker panel.
 
 ---
 
 ## @️ Mentions
 
-Type `@` in the chat input or click the **@** button to open the object search popup. This lets you:
+Type `@` in the chat input or click the **@ Mention** button to open the object search popup. This lets you:
 
 - Search for objects by name
 - Insert precise object references into your message
@@ -91,11 +140,23 @@ Rules are useful for:
 
 ---
 
+## 🔒 Co-work Scene Lock
+
+The coworker edits the *same* scene you do. To stop the two of you fighting over the selection mid-turn, the add-on applies a **soft scene lock** while a turn runs:
+
+- The objects and collections the coworker created or touched are temporarily made **un-selectable** in the viewport.
+- Programmatic access is unaffected, and the objects you had selected (and the active object) when the turn started are **excluded** from the lock.
+- Everything is released when the turn ends — FINISH, error, Stop, or exception.
+
+The Coworker panel shows a **Scene protection** row while the lock is active. Turn it off with the **Lock Scene While Working** preference (Advanced tab).
+
+---
+
 ## 💾 Conversation History
 
 - Chat history is automatically saved per `.blend` file
 - Stored as JSON in `scripts/bfa_coworker_chat_history/`
-- **New Thread** clears the current conversation
+- **New Thread** clears the current conversation *and* resets the session memory, checkpoints, and turn counter
 - **Copy Message** button on each message copies content to clipboard
 - History persists across Blender sessions
 

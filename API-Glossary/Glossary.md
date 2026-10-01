@@ -38,8 +38,14 @@ A feature allowing users to configure and save multiple remote API provider prof
 ### Chat Panel
 The in-Blender UI for interacting with the AI agent. Available in the 3D Viewport and Text Editor sidebars.
 
+### Checkpoint
+An automatic snapshot of the session (memory block + history + message count), created at each compaction and other key moments. Restoring one is non-destructive — the current state is saved first. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
+
 ### CLI (Command Line Interface)
 The `bfa_coworker` CLI command for running the bridge server in background mode: `blender --background file.blend --command bfa_coworker`.
+
+### Compaction
+Retiring the oldest conversation turns into the session memory and archive when the prompt approaches the context limit, so a long conversation keeps going instead of failing. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
 
 ### Context Window
 The maximum number of tokens the LLM can process at once. Larger values allow longer conversations but use more RAM.
@@ -64,7 +70,7 @@ A group of related MCP tools (e.g., Animation, Material, Modeling) that are load
 ### External Harness
 An operating mode where the add-on runs only the **bridge server** and an external
 MCP client (the *harness* — Claude Desktop, Claude Code, Codex, Cursor, Windsurf,
-Cline, OpenCode, …) launches the MCP server itself with
+Cline, OpenCode, Freebuff, …) launches the MCP server itself with
 `python -m blmcp --transport stdio`. See the [[User-Documentation/External-Harness|External Harness]] page.
 
 ---
@@ -140,6 +146,9 @@ The preference controlling how the MCP server is launched: **Managed (HTTP)**, *
 ### MCP Tools
 Individual capabilities exposed by the MCP server (e.g., scene inspection, rendering, documentation search).
 
+### Memory Block
+A compact, structured note (Goal / Decisions / Objects & files touched / Pending / Errors seen) that summarizes retired turns and is injected into the system prompt so the agent remembers across compactions. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
+
 ---
 
 ## O
@@ -180,8 +189,14 @@ Chain-of-thought output from the LLM, shown in a collapsible panel in the chat U
 
 ## S
 
+### Scene Lock (Co-work)
+A soft lock applied while a turn runs: the objects and collections the coworker created or touched are temporarily made un-selectable so they cannot be re-targeted mid-turn. Released when the turn ends. See [[User-Documentation/Chat-Interface|Chat Interface]].
+
 ### Self-Contained
 A design principle where the add-on bundles everything needed — no external tools, no manual server setup, no Python environment wrangling.
+
+### Session Memory
+The engine that retires old turns, summarizes them into a memory block, and archives them so the agent remembers goals and pending work across compactions. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
 
 ### Skills
 Version-aware markdown files containing Blender-specific knowledge injected into the LLM's system prompt.
@@ -221,3 +236,6 @@ Skill files that are loaded based on the current Blender version, ensuring the L
 
 ### Weak Sandbox
 A lightweight security layer that blocks dangerous operations (like `wm.quit_blender()`) without the overhead of full isolation.
+
+### Workshop
+The collapsible section inside each conversation turn that holds the turn's internals — reasoning, tool calls and results, injected system context, and self-prompts. See [[User-Documentation/Chat-Interface|Chat Interface]].

@@ -68,7 +68,7 @@ Best for maximum model quality without local hardware requirements.
 ### 🔌 Option C: External Harness
 
 Best if you already use an MCP-capable client (Claude Desktop, Claude Code, Codex,
-Cursor, Windsurf, Cline, OpenCode, …). Blender becomes a tool inside that client —
+Cursor, Windsurf, Cline, OpenCode, Freebuff, …). Blender becomes a tool inside that client —
 the add-on runs no LLM of its own.
 
 1. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker**.

@@ -2,19 +2,19 @@
 
 # Preferences Reference
 
-All 59 configurable properties
+All 62 configurable properties
 
 
 ---
 
 ## Summary
 
-The add-on exposes **59 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
+The add-on exposes **62 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
 
 
 ---
 
-## Local LLM (11 properties)
+## Local LLM (15 properties)
 
 | Property | Type | Label | Description |
 | --- | --- | --- | --- |
@@ -27,7 +27,11 @@ The add-on exposes **59 configurable properties** through the `_BFACW_Preference
 | `model_preset_info` | `StringProperty` |  |  |
 | `existing_model_path` | `StringProperty` | Existing Model Path | When set, this absolute path is used directly instead of resolving via repo/filename. Set by selecting an existing model. |
 | `local_ctx_size` | `IntProperty` | Context Window Size | Context window size (in tokens) passed to llama-server via --ctx-size. |
+| `local_kv_cache_quant` | `BoolProperty` | Quantize KV Cache (q8_0) | Store the KV cache in 8-bit instead of 16-bit -- roughly halves its memory and lets you run a larger context on the same VRAM. Slight quality cost. GPU backends only; applies on next server start. |
+| `local_ctx_preset` | `EnumProperty` | Context Window Preset | One-click context window sizes. The recommended size for your hardware is suggested automatically when you pick a model. Custom reveals a manual slider for fine control. |
 | `local_max_tokens` | `IntProperty` | Max Output Tokens | Maximum tokens per LLM API call (reasoning + content + tool calls). |
+| `reasoning_effort` | `EnumProperty` | Reasoning Effort | How hard the model thinks before it answers -- a friendly name for the token budget sent to llama-server as thinking_budget_tokens. Custom reveals the exact number. |
+| `thinking_budget_tokens` | `IntProperty` | Thinking Budget | Maximum tokens for chain-of-thought reasoning per API call. |
 | `hf_token` | `StringProperty` | HuggingFace Token | Optional HuggingFace token for gated models. |
 
 ---
@@ -59,7 +63,7 @@ The add-on exposes **59 configurable properties** through the `_BFACW_Preference
 
 ---
 
-## Advanced (24 properties)
+## Advanced (26 properties)
 
 | Property | Type | Label | Description |
 | --- | --- | --- | --- |
@@ -77,12 +81,14 @@ The add-on exposes **59 configurable properties** through the `_BFACW_Preference
 | `bridge_port` | `IntProperty` | Bridge Port | Override the bridge server port. 0 = use default (9876) + offset |
 | `mcp_port` | `IntProperty` | MCP Port | Override the MCP HTTP server port. 0 = use default (9191) + offset |
 | `llm_port` | `IntProperty` | LLM Port | Override the LLM server port. 0 = use default (8081) + offset |
+| `lock_scene_while_working` | `BoolProperty` | Lock Scene While Working | While the coworker is running a turn, temporarily make the objects and collections it created or touched un-selectable, so they cannot be re-targeted in the viewport mid-turn. Everything is restored when the turn ends. Turn this off to allow full selection during a turn |
+| `reset_scene_on_failure` | `BoolProperty` | Reset Scene On Benchmark Step Failure | When a benchmark step FAILS, delete the objects it left behind and return to object mode, so one bad step cannot corrupt the next one (duplicate geometry, .001 name drift). Only affects the test suites |
 | `pref_tab` | `EnumProperty` | Tab |  |
 | `agent_mode` | `EnumProperty` | Coworker Mode | How the Coworker agent operates |
 | `mcp_server_mode` | `EnumProperty` | MCP Server Mode | How the MCP server is launched in External Harness mode |
 | `mcp_server_host` | `StringProperty` | MCP Server Host | Host for the MCP HTTP server in Network mode |
 | `mcp_server_port_override` | `IntProperty` | MCP Server Port | Port for the MCP HTTP server in Network mode (0 = use default 9191 + offset) |
-| `use_blender_python_for_harness` | `BoolProperty` | Use Blender's Python | When ON, harness configs use Blender's bundled Python with vendor dependencies — no pip install needed. |
+| `use_blender_python_for_harness` | `BoolProperty` | Use Blender's Python | When ON, harness configs use Blender's bundled Python with vendor dependencies -- no pip install needed. |
 | `harness_preset` | `EnumProperty` | Harness Preset | Select an external MCP client to configure |
 | `custom_skills_text` | `StringProperty` | Custom Skills | Extra instructions or skills injected into every conversation. |
 | `save_code_to_text_editor` | `BoolProperty` | Save Executed Code to Text Editor | After each successful execute_blender_code call, save the code |
