@@ -2,14 +2,14 @@
 
 # Operators Reference
 
-All 63 operator classes
+All 69 operator classes
 
 
 ---
 
 ## Summary
 
-The add-on registers **63 operator classes** that provide the user interface for controlling the Coworker system.
+The add-on registers **69 operator classes** that provide the user interface for controlling the Coworker system.
 
 | Class Name | ID Name | Label | Description | Module |
 | --- | --- | --- | --- | --- |
@@ -39,6 +39,7 @@ The add-on registers **63 operator classes** that provide the user interface for
 | `BFACW_OT_compare_benchmarks` | `bfacw.compare_benchmarks` | Compare Benchmarks | Show timing delta from the previous benchmark run | `operators_agent.py` |
 | `_BFACW_OT_download_model` | `bfacw.download_model` | Download Model | Download the configured GGUF model from HuggingFace and start llama-server | `operators_llm.py` |
 | `_BFACW_OT_cancel_download` | `bfacw.cancel_download` | Cancel Download | Cancel the in-progress model download | `operators_llm.py` |
+| `_BFACW_OT_confirm_model_download` | `bfacw.confirm_model_download` | Download Model? | The selected model is not on disk yet. Confirm to download it from HuggingFace before llama-server starts, or cancel to configure a model manually | `operators_llm.py` |
 | `_BFACW_OT_start_llm` | `bfacw.start_llm` | Start Local LLM | Start the local llama-server with the configured model | `operators_llm.py` |
 | `_BFACW_OT_stop_llm` | `bfacw.stop_llm` | Stop Local LLM | Stop the local llama-server | `operators_llm.py` |
 | `_BFACW_OT_download_llama_server` | `bfacw.download_llama_server` | Download llama-server | Download and install the llama-server binary from GitHub releases.
@@ -69,6 +70,9 @@ To use a custom llama.cpp build instead, add its folder to your PATH:
 | `BFACW_OT_copy_status_error` | `bfacw.copy_status_error` | Copy Error | Copy the full error text to the clipboard for troubleshooting | `ui_chat.py` |
 | `BFACW_OT_chat_stop` | `bfacw.chat_stop` | Stop | Stop the current generation | `ui_chat.py` |
 | `BFACW_OT_chat_queue_send` | `bfacw.chat_queue_send` | Queue Message | Add the current message to the queue for processing after the current turn | `ui_chat.py` |
+| `BFACW_OT_chat_capture_render` | `bfacw.chat_capture_render` | Render View | Render the current 3D Viewport view through a temporary camera (your own camera is never moved) and attach the result | `ui_chat.py` |
+| `BFACW_OT_chat_capture_screen` | `bfacw.chat_capture_screen` | Capture Screen | Screenshot the 3D Viewport (or whole window) and attach it | `ui_chat.py` |
+| `BFACW_OT_chat_image_drop` | `bfacw.chat_image_drop` | Attach Image to Coworker Chat | Attach the dropped image file to the chat | `ui_chat.py` |
 | `BFACW_OT_copy_message` | `bfacw.copy_message` | Copy Message | Copy this message's content to the clipboard | `ui_chat.py` |
 | `BFACW_OT_mention_search` | `bfacw.mention_search` | @ Mention | Search objects, materials, collections, and more to insert @mention | `ui_chat.py` |
 | `BFACW_OT_mention_insert` | `bfacw.mention_insert` | Insert @mention | Insert the selected item name as an @mention in the chat input | `ui_chat.py` |
@@ -77,10 +81,12 @@ To use a custom llama.cpp build instead, add its folder to your PATH:
 | `BFACW_OT_agent_start` | `bfacw.agent_start` | Start Coworker | Start the Coworker agent: MCP bridge, MCP server, and LLM backend | `ui_chat.py` |
 | `BFACW_OT_agent_stop` | `bfacw.agent_stop` | Stop Coworker | Stop the Coworker agent and all subprocesses | `ui_chat.py` |
 | `BFACW_OT_agent_restart` | `bfacw.agent_restart` | Restart Coworker | Stop all components and restart the Coworker agent | `ui_chat.py` |
-| `BFACW_OT_session_checkpoint_restore` | `bfacw.session_checkpoint_restore` | Restore | Restore this checkpoint. The current conversation is saved as a checkpoint first, so nothing is lost. | `ui_chat.py` |
+| `BFACW_OT_session_checkpoint_restore` | `bfacw.session_checkpoint_restore` | Restore | Go back to this checkpoint. The current conversation is saved as a checkpoint first, so nothing is lost | `ui_chat.py` |
 | `BFACW_OT_session_checkpoint_select` | `bfacw.session_checkpoint_select` | Select Checkpoint | Choose this checkpoint as the restore target | `ui_chat.py` |
 | `BFACW_OT_session_memory_view_edit` | `bfacw.session_memory_view_edit` | Apply Memory | Write the edited session memory block to the store, or reload it into the editor when the box is left empty | `ui_chat.py` |
-| `BFACW_OT_session_compact_now` | `bfacw.session_compact_now` | Compact Now | Retire the oldest conversation turns into the session memory and archive. The pre-compaction state is saved as a checkpoint first. | `ui_chat.py` |
+| `BFACW_OT_session_compact_now` | `bfacw.session_compact_now` | Checkpoint Now | Save a checkpoint of the whole session, then summarize the oldest turns into the session memory to free context. The goal and plan are pinned and never summarized away. Restore the checkpoint from the list below at any time. | `ui_chat.py` |
+| `BFACW_OT_plan_open` | `bfacw.plan_open` | Edit Plan | Open the pinned goal & plan as an editable text ('Coworker Plan.md'). Edit the goal, steps ([ ] / [>] / [x]) or notes -- your changes are sent to the Coworker with its next request | `ui_chat.py` |
+| `BFACW_OT_plan_clear` | `bfacw.plan_clear` | Clear Plan | Remove the current step plan and your notes. The session goal and current request stay pinned | `ui_chat.py` |
 
 ---
 

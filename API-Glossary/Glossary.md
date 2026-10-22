@@ -44,8 +44,11 @@ An automatic snapshot of the session (memory block + history + message count), c
 ### CLI (Command Line Interface)
 The `bfa_coworker` CLI command for running the bridge server in background mode: `blender --background file.blend --command bfa_coworker`.
 
+### Goal & Plan
+The pinned session goal, current request and step plan. Sent with every request and kept out of summarization, so long turns and checkpoints never lose what you asked for; steps tick off live as the coworker reports them done. See [[User-Documentation/Chat-Interface|Chat Interface]].
+
 ### Compaction
-Retiring the oldest conversation turns into the session memory and archive when the prompt approaches the context limit, so a long conversation keeps going instead of failing. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
+Shown as **Checkpoint** in the UI. Retiring the oldest conversation turns into the session memory and archive when the prompt approaches the context limit, so a long conversation keeps going instead of failing. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
 
 ### Context Window
 The maximum number of tokens the LLM can process at once. Larger values allow longer conversations but use more RAM.

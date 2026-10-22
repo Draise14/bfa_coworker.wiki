@@ -9,101 +9,73 @@ How the coworker remembers across a long conversation
 
 ## 🧠 Why Session Memory Exists
 
-A local model has a fixed **context window** — the maximum number of tokens it can read at once. A long conversation eventually fills it. Instead of failing, the coworker **compacts**: it retires the oldest turns, summarizes them into a compact **memory block**, and keeps going. The memory block is injected into the system prompt, so the agent still knows the goal, the decisions, and what is pending.
+A local model has a fixed **context window** — the maximum number of tokens it can read at once. A long conversation eventually fills it. Instead of failing, the coworker saves a **checkpoint**, summarizes the oldest turns into a compact **memory note**, and keeps going. Your **goal and plan** are pinned separately, so a summary can never lose what you asked for.
 
-Everything is visible and controllable from the **Session** panel in the 3D Viewport sidebar.
+Everything is visible from the **Session** panel (3D Viewport sidebar → Coworker tab).
 
-> 📸 **SCREENSHOT NEEDED:** Session panel showing the context usage bar, memory editor, and checkpoint list
+> 📸 **SCREENSHOT NEEDED:** Session panel with its Context and Memory & Checkpoints sub-panels
 >
 > - **Where:** 3D Viewport → Sidebar → Coworker tab → Session panel
-> - **State:** Session panel visible with a partially-filled context bar, a memory note, and checkpoints expanded
-> - **Callouts:** 1. Context Window bar, 2. Memory editor, 3. Apply Memory / Compact Now, 4. Checkpoints list, 5. Restore
+> - **State:** A long conversation: the summary line, a partly filled Context bar, a plain-language memory, and two checkpoints
+> - **Callouts:** 1. Summary line, 2. Context bar, 3. Memory (plain words), 4. Checkpoint Now, 5. Checkpoint rows with restore buttons
 
 
 ---
 
-## 📊 Context Window
+## 📊 Context
 
-The **Context Window** box shows how full the window is:
-
-- A percentage and a progress bar for the **latest request's** prompt tokens (current occupancy — not a running total, so the bar falls again after a compaction).
-- A note — *"Approaching limit — old turns will be compacted"* — once usage reaches the compaction trigger.
+The **Context** sub-panel shows one bar: how much of the context window the latest request used (e.g. *42% of 16k tokens*). It falls again after a checkpoint. When it gets full, a note says older turns will be summarized automatically.
 
 ---
 
-## 🗜️ Automatic Compaction
+## 🔖 Automatic Checkpoints
 
-Compaction runs automatically when the estimated prompt reaches **60%** of the safe prompt budget (`COMPACTION_TRIGGER_RATIO`). It can also fire on an **overflow** — when a request would exceed the window — and the turn then retries once with the reduced history.
+When the prompt approaches the window (or a request would overflow it), the coworker:
 
-When it runs:
+1. Saves a **checkpoint** of the whole session first.
+2. Moves the oldest turns out of the model's context (they stay visible in the chat and on disk).
+3. Rewrites the **memory note** with a small dedicated request (with a simple fallback summary if that fails).
 
-1. The oldest turns are **retired** from the live history (the most recent ~20 messages stay verbatim).
-2. The retired turns are appended to a disk **archive** (`archive.jsonl`).
-3. A dedicated, small LLM call rewrites the **memory block** (with a heuristic fallback if that call fails).
-4. An automatic **checkpoint** snapshots the *pre-compaction* state.
-
-The system prompt is never retired or archived — it is a live instruction, not conversation.
+During one very long turn it also shortens its own older tool results in what it sends, so the request always fits — the chat keeps everything. The prompt-size estimate calibrates itself from the server's real token counts.
 
 ---
 
-## 📝 The Memory Block
+## 📝 Memory
 
-The memory block is a compact, structured note kept under ~600 tokens, with fixed headings:
+The **Memory & Checkpoints** sub-panel shows the memory note in plain words — *"Earlier you asked: …"*, *"You: …"*, *"Coworker: …"*, *"Problems hit: …"*. Its size grows with your context window, and when it is full the **oldest** lines go first.
 
-```
-[Session memory]
-Goal: …
-Decisions: …
-Objects & files touched: …
-Pending: …
-Errors seen: …
-Last updated: turn N
-```
-
-- It is injected into the **sent** system prompt on every request (the stored prompt is untouched).
-- Turn-scoped `[System: …]` context messages are **excluded** from memory building, so a warning that was only true for one turn never becomes a false memory.
-- You can edit it by hand: type in the **Memory** box and click **Apply Memory**. Leaving the box empty reloads the current note.
+The exact note the model reads can be edited: click the **pencil** toggle, edit it, and press **Apply Memory**.
 
 ---
 
-## 🖐️ Compact Now
+## 🖐️ Checkpoint Now
 
-The **Compact Now** button compacts on demand:
-
-- It keeps a smaller recent window (8 messages) than the automatic path.
-- It refuses to run when there is nothing genuinely retirable — a young conversation is never reduced to the system prompt.
-- It snapshots the pre-compaction state first, so the action is **reversible** via a checkpoint.
+**Checkpoint Now** saves a checkpoint and summarizes older turns on demand. It does nothing when the conversation is still too young to summarize.
 
 ---
 
-## 🚩 Checkpoints
+## 🚩 Restore Points
 
-Checkpoints are automatic snapshots of the session (memory block + history + message count). They are created at each compaction and at other key moments, and are labelled by **reason**:
+Each checkpoint reads like a history entry:
 
-| Reason | Created when |
-|--------|--------------|
-| `compaction` | The automatic 60% trigger fires |
-| `overflow` | A request would exceed the window |
-| `manual-compaction` | You press **Compact Now** |
-| `pre-restore` | You restore a checkpoint (the current state is saved first) |
+> **Checkpoint 3: Looks like there are a lot of floating parts…**
+> 10:42 · 24 msgs · ~4.1k tokens · auto
 
-The list keeps the newest **10** checkpoints. Each row shows its reason, time, and message count, with a radio button to pick the **restore target**.
+*auto* = saved automatically, *manual* = **Checkpoint Now**, *before restore* = the state saved when you restored another one. The newest **10** are kept.
 
-### ♻️ Restore
-
-**Restore** rewinds the conversation to the selected checkpoint. It is **non-destructive**: the current session is snapshotted as a `pre-restore` checkpoint first, so nothing is lost.
+Click a row's **restore** button (you are asked to confirm) to go back to it. Restoring is **non-destructive** — the current state is saved as a checkpoint first — and it also restores the goal & plan as they were.
 
 ---
 
-## 🗄️ The Archive
+## 📌 Goal & Plan
 
-Retired turns are appended to `archive.jsonl` next to the chat-history JSON. The archive is a continuity/debugging fallback, not the active conversation, so it is capped (newest-N rotation) and cannot grow without bound.
+The goal and plan live in the **chat panel** (under the buttons), not in the summarized memory. See [[User-Documentation/Chat-Interface|Chat Interface]] → *Goal & Plan*.
 
 ---
 
 ## 🧹 New Thread
 
-**New Thread** clears the conversation *and* resets all session state — the memory block, the checkpoints, the turn counter, and the loaded tool domains — so a fresh thread never inherits stale context.
+**New Thread** clears the conversation *and* resets all session state — memory, checkpoints, goal & plan, the turn counter, and the loaded tool domains.
 
 ---
 
@@ -112,13 +84,14 @@ Retired turns are appended to `archive.jsonl` next to the chat-history JSON. The
 | File | Contents |
 |------|----------|
 | `scripts/bfa_coworker_chat_history/<blend>.json` | The live conversation history |
-| `scripts/bfa_coworker_chat_history/default_session_memory.json` | Memory block + checkpoints (sidecar) |
-| `scripts/bfa_coworker_chat_history/archive.jsonl` | Retired turns (capped) |
+| `scripts/bfa_coworker_chat_history/default_session_memory.json` | Memory, checkpoints, goal & plan (sidecar) |
+| `scripts/bfa_coworker_chat_history/archive.jsonl` | Summarized turns (capped) |
+| Text block `Coworker Plan.md` | The editable goal & plan (only after you open it) |
 
 ---
 
 ## 🔗 Related
 
 - [[User-Documentation/Chat-Interface|Chat Interface]] — the panels these controls live in
-- [[User-Documentation/Configuration|Configuration]] — context window and reasoning settings
-- [[API-Glossary/Glossary|Glossary]] — Compaction, Checkpoint, Memory Block
+- [[User-Documentation/Configuration|Configuration]] — context window, reasoning, auto-continue rounds
+- [[API-Glossary/Glossary|Glossary]] — Checkpoint, Memory Block, Goal & Plan

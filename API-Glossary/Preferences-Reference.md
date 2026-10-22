@@ -2,14 +2,14 @@
 
 # Preferences Reference
 
-All 62 configurable properties
+All 64 configurable properties
 
 
 ---
 
 ## Summary
 
-The add-on exposes **62 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
+The add-on exposes **64 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
 
 
 ---

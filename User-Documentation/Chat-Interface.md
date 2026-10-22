@@ -16,7 +16,7 @@ The sidebar is split into four stacked panels, in order:
 | Panel | Purpose |
 |-------|---------|
 | **Coworker** | Mode, Start/Stop, status line, input, and the conversation history |
-| **Session** | Context usage, session memory, compaction, and checkpoints |
+| **Session** | A one-line summary, with **Context** and **Memory & Checkpoints** sub-panels |
 | **Queue** | Messages queued while the agent is busy |
 | **Status & Diagnostics** | Health dots, model info, token/speed readouts, logs |
 
@@ -38,23 +38,26 @@ The main panel holds everything you need to hold a conversation:
 - **Mode row** — shows the active operating mode (Local LLM / Remote API / External MCP) and a **Settings** button that jumps to the add-on preferences. The model name is deliberately *not* shown here — it lives in **Status & Diagnostics**.
 - **Start / Stop** — starts or stops the agent (or the bridge, in External Harness mode).
 - **Status line** — a one-line state readout with an icon:
-  - `Reading your message` / `Warming up the model` / `Thinking` while a turn runs, with a spinner and elapsed seconds
+  - `Reading your message` / `Dreaming, one moment` / `Thinking` while a turn runs, with a spinner and elapsed seconds
   - `Offline` when the agent is stopped
   - `Error: …` with a **Copy Error** button when something fails
   - a non-fatal **warning** line (e.g. a tool-calling downgrade) when there is no error
 - **Scene protection notice** — while the coworker works, the objects it created are briefly un-selectable (see [Co-work Scene Lock](#-co-work-scene-lock)); this row tells you how many are locked.
 - **Mode toggle** — **Agent** or **Ask** (see [Chat Modes](#-chat-modes)).
+- **Thinking** — the reasoning-effort selector (Local LLM mode). It is sent with every request, so you can change it any time; it applies from your next message.
+- **Image** — attach a reference image for vision models (see [Attaching an Image](#-attaching-an-image)).
 - **Input** — a multi-line text box, with an **@ Mention** button below it.
 - **Action buttons** — **Send** + **New Thread** when idle; **Queue** + **Stop** while a turn is running.
-- **Conversation history** — drawn directly under the input so the chat reads as one continuous thread (see below).
+- **Goal & Plan** — a collapsible section under the buttons, shown once a conversation has a goal (see [Goal & Plan](#-goal--plan)).
+- **Conversation history** — drawn under the input so the chat reads as one continuous thread (see below).
 
 ### 💭 Conversation History
 
 Messages are grouped into **turns** — one real user send is one turn. Each turn is a box containing:
 
 - **Turn header** — `Turn N` with a status icon (✓ when the turn concluded) and a copy button.
-- **`You:`** — your message, always visible.
-- **Workshop** — a collapsible section holding the turn's internals: reasoning, tool calls and their results, injected system context, and self-prompts. It is collapsed by default; only the internals collapse, so the turn header and your message stay visible.
+- **`You:`** — your message, always visible. An attached image shows as an image icon.
+- **Workshop** — a collapsible section holding the turn's internals: reasoning, tool calls and their results, and the coworker's notes to itself (titled, e.g. *Coworker → itself: keep going*, *Continued after the output limit*, *Step budget reached*). It is collapsed by default; only the internals collapse, so the turn header and your message stay visible. Notes to itself are never shown as your messages.
 - **`* Coworker:`** — the final reply, rendered as markdown.
 
 While a turn is still running, the **active turn** shows a live readout (`Coworker (live)` with a spinner) that streams the answer as it forms; it is replaced by the final message only when the turn ends. A **Newest First** toggle flips the display order, and the number of visible turns is capped by the **Max Visible Turns** preference.
@@ -65,15 +68,36 @@ While a turn is still running, the **active turn** shows a live readout (`Cowork
 > - **State:** A completed turn with the Workshop expanded, showing reasoning and a tool result box
 > - **Callouts:** 1. Turn header, 2. You: message, 3. Workshop (expanded), 4. Tool result, 5. Coworker reply
 
+### 📌 Goal & Plan
+
+Long requests stay on track because the coworker keeps a **pinned goal and plan** that is sent with every request and survives checkpoints:
+
+- **Session goal** — your first request of the thread; **Current request** — your latest one.
+- **Plan** — a short step list the coworker creates for multi-step work. Steps **tick off live while the turn runs** — when the coworker marks them, or says so in its reply ("Step 2 is done").
+- **Edit in Text Editor** — opens the goal and plan as `Coworker Plan.md`; edit the goal, the steps (`[ ]` todo, `[>]` doing, `[x]` done) or add notes, and the coworker uses your edits on its next request. **Clear Plan** removes the steps and notes.
+
+### 🛑 Knowing When to Stop
+
+- When every plan step is done, the coworker is told to stop and reply instead of polishing on.
+- **Long requests** continue automatically in rounds (**Auto-Continue Rounds** preference, default 3) — but only while they make real progress (a scene change or a ticked step), and at most one extra round without a plan.
+- A run of steps that only re-check the scene or repeat the same call ends the turn.
+- Every wrap-up ends with **one suggested next step as a question**, e.g. *"Want me to add the chimney next?"*
+
 ### 🗃️ Session Panel
 
-The **Session** panel is where long conversations are managed. It shows:
+The **Session** panel shows a one-line summary (e.g. *Context 42% · 3 checkpoints*) with two sub-panels:
 
-- **Context Window** — a live usage bar (percent of the context window currently occupied) with a warning once old turns are about to be compacted.
-- **Memory** — the compact session-memory note, with a multiline editor, an **Apply Memory** button, and a **Compact Now** button.
-- **Checkpoints** — a collapsible list of automatic snapshots, each with a radio button to pick the restore target and a **Restore** button.
+- **Context** — one bar: how full the model's context window is (e.g. *42% of 16k tokens*).
+- **Memory & Checkpoints** — what was summarized from older turns, in plain words; a **Checkpoint Now** button; and the restore points, each titled with the first words of your request at that time (*Checkpoint 3: Looks like there are a lot of floating parts…*), its time, size, and a restore button. The raw note the model reads can be edited behind the pencil toggle.
 
 See the [[User-Documentation/Session-Memory|Session Memory & Checkpoints]] page for the full story.
+
+### 🖼️ Attaching an Image
+
+The image row (collapsible) holds a Blender-standard image socket: pick a loaded image, open a file, capture the **Render** or the **Screen**, or drag an image onto the panel. The image is sent with your message to a vision-capable model.
+
+- **Sticky by default** — it is re-sent with every message until you clear it. Tick **Send once** to send it with the next message only.
+- The image is **kept safe**: it is saved with your `.blend` (and copied to disk when it has no file of its own), and re-linked automatically if Blender drops it — only your own clear removes it.
 
 ### 📥 Queue Panel
 
