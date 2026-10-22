@@ -53,11 +53,9 @@ graph LR
 > `pip install` is required. Toggle **Use Blender's Python** off in preferences if
 > you would rather use a system Python that has `bfa-coworker-mcp` installed.
 
-> 📸 **SCREENSHOT NEEDED:** Advanced preferences: the Harness Preset, Add to (your app), Test Config and Copy MCP Config
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Advanced tab → MCP Server
-> - **State:** External Harness mode selected, harness preset chosen
-> - **Callouts:** 1. Mode switcher, 2. Harness Preset dropdown, 3. Add to (your app) / Test Config, 4. Copy MCP Config
+![Advanced preferences: the Harness Preset, Add to (your app), Test Config and Copy MCP Config](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/preferences_harness.png)
+
+*Advanced preferences: the Harness Preset, Add to (your app), Test Config and Copy MCP Config*
 
 
 ---
@@ -69,11 +67,9 @@ In External Harness mode the chat lives in the other app, so Coworker shows an
 with the tool, its input, ok / error / waiting, how long it took and a short preview.
 **Copy Log** copies the whole list for a bug report.
 
-> 📸 **SCREENSHOT NEEDED:** The External Harness card with the live activity view
->
-> - **Where:** Coworker editor (or the 3D View sidebar → Coworker tab) in Harness mode
-> - **State:** Bridge running, a client has made a few tool calls
-> - **Callouts:** 1. Start / Stop Bridge, 2. Copy Config / Configure, 3. Activity list (ok / error, time, preview), 4. Copy Log
+![The External Harness card with the live activity view](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/external_harness_card.png)
+
+*The External Harness card with the live activity view*
 
 
 ### 🖼️ Images for your app
