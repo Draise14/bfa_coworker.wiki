@@ -12,11 +12,20 @@ Key terms and definitions
 ### Agent
 The AI-powered assistant that processes user requests, decides which tools to use, and generates responses. Managed by `agent_controller.py`.
 
+### ACP (Agent Client Protocol)
+The open protocol Coworker uses to talk to agent apps in **External Agent** mode: it starts the agent, sends your messages, streams its replies, thinking and tool steps back, and relays its permission requests. See [[User-Documentation/External-Agent|External Agent]].
+
 ### Agent Mode
-A chat mode where the LLM can execute tools — create objects, modify scenes, render, etc. Full agent capabilities.
+Older name for the **Coworker** chat mode: the model can execute tools — create objects, modify scenes, render, etc.
+
+### Approval Card
+The card above the chat's input that asks before a step runs: who wants to run what, with **Allow once**, **Allow this turn** and **Deny**. See [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
 
 ### Ask Mode
 A read-only chat mode where the LLM can search documentation and inspect the scene but cannot make changes.
+
+### Auto Mode
+A Plan-panel toggle that keeps Coworker working on its own while the plan is on track (e.g. overnight). Stops on plan done, its Hours / Turns limits, no progress, errors or Stop, and says why. See [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
 
 ### Auto-Start
 A preference that automatically starts the bridge server (and optionally the full agent) when Blender launches.
@@ -36,7 +45,7 @@ A feature allowing users to configure and save multiple remote API provider prof
 ## C
 
 ### Chat Panel
-The in-Blender UI for interacting with the AI agent. Available in the 3D Viewport and Text Editor sidebars.
+The in-Blender UI for talking to Coworker: the **Coworker editor**, and the **sidebar chat** in the Coworker tab of every editor. *Classic Panels* (Preferences → Chat Display) brings back the older panel layout.
 
 ### Checkpoint
 An automatic snapshot of the session (memory block + history + message count), created at each compaction and other key moments. Restoring one is non-destructive — the current state is saved first. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
@@ -54,14 +63,17 @@ Shown as **Checkpoint** in the UI. Retiring the oldest conversation turns into t
 The maximum number of tokens the LLM can process at once. Larger values allow longer conversations but use more RAM.
 
 ### Coworker
-The name of this Blender add-on. Provides an MCP-powered AI agent for Blender.
+The name of this Blender add-on. Provides an MCP-powered AI agent for Blender. Also the default chat mode (next to Ask and Plan) in which it works in the scene.
+
+### Coworker Editor
+A full-size chat editor: pick **Coworker** in any area's Editor Type menu. Newest message at the bottom, input pinned under it, Enter sends, @ mentions, images, markdown replies. See [[User-Documentation/Chat-Interface|Chat Interface]].
 
 ---
 
 ## D
 
 ### Diagnostics
-A debug panel in Preferences (visible when `BFACW_DEBUG=True`) with port checking, ping, and multi-step test suites.
+A panel in Preferences (shown when **Debug / Diagnostics** is on) with port checking, Diagnose, asset self-tests and the benchmark suites — on every engine.
 
 ### Domain (Tool Domain)
 A group of related MCP tools (e.g., Animation, Material, Modeling) that are loaded on demand to keep the context window small.
@@ -69,6 +81,15 @@ A group of related MCP tools (e.g., Animation, Material, Modeling) that are load
 ---
 
 ## E
+
+### Engine
+What answers the chat: Local and Remote run through Coworker's own loop (`LoopEngine`), External Agent through an agent app (`AcpEngine`). Every engine sends the same events to the chat, so Send, Queue, Stop, the plan, questions and Revert work the same everywhere.
+
+### Explain This
+A right-click menu entry: on any setting, button or menu it asks Coworker (in Ask mode, so nothing changes) what it does and when to use it; in an editor's empty space it becomes **Explain This Editor**. See [[User-Documentation/Explain-and-Translate|Explain & Translate]].
+
+### External Agent
+An operating mode in which an agent app on your computer (Claude Code, OpenCode, Codex, Gemini, Copilot or any ACP agent) does the work with Coworker's Blender tools while you chat in Coworker. See [[User-Documentation/External-Agent|External Agent]].
 
 ### External Harness
 An operating mode where the add-on runs only the **bridge server** and an external
@@ -107,6 +128,9 @@ An external MCP client that drives Blender in **External Harness** mode — see 
 A named configuration for a supported external client (identifier, config-file
 location, setup steps, and docs link). Selected via the **Harness Preset**
 preference; drives the **Copy MCP Config** operator.
+
+### History
+The panel listing your chats, not tied to the .blend: open (which also loads the chat's .blend), pin, rename, delete, search. See [[User-Documentation/Chat-Interface|Chat Interface]].
 
 ### HuggingFace
 A platform hosting AI models. Coworker downloads GGUF models from HuggingFace repositories.
@@ -157,7 +181,10 @@ A compact, structured note (Goal / Decisions / Objects & files touched / Pending
 ## O
 
 ### Operating Mode
-The top-level selector in Preferences that determines how the agent connects to an LLM: Local LLM, Remote API, or External Harness.
+The top-level switcher that decides who does the work: **Local**, **Remote**, **Agent** (External Agent) or **Harness** (External Harness). Also at the top of the Coworker panel and on the chat's mode button.
+
+### Only Coworker Tools
+An External Agent setting (on by default): the agent may only use Coworker's Blender tools; its own shell and file edits are refused.
 
 ### OpenRouter
 A service that provides access to 300+ AI models through a single API. Coworker includes OpenRouter as a default provider.
@@ -165,6 +192,12 @@ A service that provides access to 300+ AI models through a single API. Coworker 
 ---
 
 ## P
+
+### Permissions
+How much the chat asks before tools run, on every engine: **Strict** (asks before each change), **Permissive** (asks only before risky steps) or **Auto** (never asks). The lock button left of Send. See [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
+
+### Plan Mode
+A chat mode next to Coworker and Ask: it makes a step plan with read-only tools and changes nothing; **Carry Out the Plan** builds it, with any engine.
 
 ### Plugin Discovery
 The automatic process of finding and registering generative AI plugins from the `gen_plugins/` directory.
@@ -180,6 +213,13 @@ Custom instructions injected into every conversation. Useful for project-specifi
 
 ---
 
+## Q
+
+### Queue
+Messages you type while Coworker is busy wait in the Queue panel as cards (Next, Edit, Delete) and are sent one by one; *Send Next Now* and *Clear All* manage them.
+
+---
+
 ## R
 
 ### Remote API
@@ -188,6 +228,12 @@ An operating mode where the LLM is accessed through a remote API (OpenAI, OpenRo
 ### Reasoning
 Chain-of-thought output from the LLM, shown in a collapsible panel in the chat UI.
 
+### Revert Turn
+The Undo button on the last reply: takes back the whole turn (back to its *Before …* undo step), while you haven't changed the scene since. See [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
+
+### Risky Step
+Code that would save, open or quit, delete or move files, export, or run another program. Checked at the bridge for every engine; asks first in Strict and Permissive.
+
 ---
 
 ## S
@@ -195,11 +241,20 @@ Chain-of-thought output from the LLM, shown in a collapsible panel in the chat U
 ### Scene Lock (Co-work)
 A soft lock applied while a turn runs: the objects and collections the coworker created or touched are temporarily made un-selectable so they cannot be re-targeted mid-turn. Released when the turn ends. See [[User-Documentation/Chat-Interface|Chat Interface]].
 
+### Scene Digest
+A short summary of the scene (`get_scene_digest`) that answers "unchanged" when nothing changed since the last call, so the model doesn't re-read the whole scene.
+
 ### Self-Contained
 A design principle where the add-on bundles everything needed — no external tools, no manual server setup, no Python environment wrangling.
 
+### Session Token
+A private token every request to Coworker's bridge and MCP server must carry, so web pages can't run code in Blender. Stored in `%LOCALAPPDATA%\bfa_coworker\session_token` (Windows) or `~/.cache/bfa_coworker/session_token`. See [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
+
 ### Session Memory
 The engine that retires old turns, summarizes them into a memory block, and archives them so the agent remembers goals and pending work across compactions. See [[User-Documentation/Session-Memory|Session Memory & Checkpoints]].
+
+### Sidebar Chat
+The compact form of the chat in the **Coworker** tab of an editor's sidebar (3D View, Node editors, Image, Sequencer, Movie Clip, Dope Sheet, Graph, NLA, Text, Spreadsheet). The same conversation as the Coworker editor. See [[User-Documentation/Chat-Interface|Chat Interface]].
 
 ### Skills
 Version-aware markdown files containing Blender-specific knowledge injected into the LLM's system prompt.
@@ -223,6 +278,19 @@ Built-in multi-step artist workflow benchmarks accessible from the Diagnostics p
 ### Tool Domains
 Groups of related MCP tools loaded on demand based on the user's request.
 
+### Tools on Demand
+External Agent's **Load Tools When Needed** (on by default): the basic tools first, the specialised ones when the agent asks (`load_tools`). About 10K fewer tokens per request.
+
+### Translate
+A right-click menu entry on text fields, file paths, 3D text objects, text strips and the Text Editor: pick From / To and Coworker writes the translation back as one undo step. See [[User-Documentation/Explain-and-Translate|Explain & Translate]].
+
+---
+
+## U
+
+### Use Editor Context Only
+The editor icon on a sidebar chat's header: Coworker then works only on what that editor shows (the node tree, the strip, the image, the text) and leaves the rest of the scene alone.
+
 ---
 
 ## V
@@ -241,4 +309,4 @@ Skill files that are loaded based on the current Blender version, ensuring the L
 A lightweight security layer that blocks dangerous operations (like `wm.quit_blender()`) without the overhead of full isolation.
 
 ### Workshop
-The collapsible section inside each conversation turn that holds the turn's internals — reasoning, tool calls and results, injected system context, and self-prompts. See [[User-Documentation/Chat-Interface|Chat Interface]].
+The collapsible section inside each conversation turn that holds the turn's internals — reasoning, tool calls (with the code that ran) and results, injected system context, and self-prompts. It folds away so you see the answer first. See [[User-Documentation/Chat-Interface|Chat Interface]].

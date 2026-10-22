@@ -6,7 +6,7 @@
 
 <div align="center">
 
-**Current Version:** 1.1.37 | **Blender Minimum:** 5.1.0 | **License:** GPL-3.0-or-later
+**Current Version:** 1.1.40 | **Blender Minimum:** 5.1.0 | **License:** GPL-3.0-or-later
 
 </div>
 
@@ -14,16 +14,45 @@
 
 ## Overview
 
-**Bforartists Coworker** is a self-contained add-on for **Blender / Bforartists** that bundles an LLM agent, MCP server, and in-Blender chat UI — no external tools, no manual server setup, no Python environment wrangling. Install the add-on, pick a model, start chatting.
+**Bforartists Coworker** puts an AI coworker inside **Bforartists / Blender**. Chat with it
+in its own **Coworker editor** or in the **Coworker tab of any editor's sidebar**; it
+inspects your scene, writes and runs Blender Python, sets up materials, lights, nodes and
+renders — and you watch it happen. Run the model on your own GPU, use an online model,
+let the agent app you already pay for do the work, or drive Blender from your own MCP app.
 
-> 🏡 **Built for [Bforartists](https://github.com/Bforartists/Bforartists)** — a fork of Blender with an artist-friendly UI. Also compatible with official Blender 5.1.0+.
+> 🏡 **Built for [Bforartists](https://github.com/Bforartists/Bforartists)** — a fork of Blender with an artist-friendly UI. Also works with official Blender 5.1.0+.
 
-> 📸 **SCREENSHOT NEEDED:** Full Blender window with Coworker chat panel open in the 3D View sidebar
->
-> - **Where:** Blender → 3D Viewport → Sidebar (N key) → Coworker tab
-> - **State:** Blender open with a simple scene, Coworker chat panel visible on the right side
-> - **Callouts:** 1. Chat input field at bottom, 2. Conversation history above, 3. Status indicator, 4. Mode toggle (Agent/Ask)
+![The Coworker editor: a full-size chat in your theme](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/coworker_editor.png)
 
+*The Coworker editor: a full-size chat in your theme*
+
+
+---
+
+## 🎉 What's New in 1.1.40
+
+The biggest release yet — full notes on the
+[v1.1.40 release page](https://github.com/Draise14/bfa_coworker/releases/tag/v1.1.40).
+
+| | |
+|---|---|
+| 💬 **The Coworker editor** | A full-size chat as an editor type: Enter sends, **@** mentions, markdown replies, images, its own window |
+| 🧭 **Coworker in every sidebar** | The 3D View, Node editors, Image, Sequencer, Clip, Dope Sheet, Graph, NLA, Text and Spreadsheet editors; *Use Editor Context Only* |
+| 🤖 **External Agent mode** | Claude Code, OpenCode, Codex, Gemini or Copilot do the work with Coworker's tools — [[User-Documentation/External-Agent\|External Agent]] |
+| 🔍 **Explain This / Translate** | Right-click almost anything — [[User-Documentation/Explain-and-Translate\|Explain & Translate]] |
+| 🔒 **Permissions** | *Strict / Permissive / Auto* on every engine — [[User-Documentation/Permissions-and-Safety\|Permissions & Safety]] |
+| 🗂️ **History, Plan, Queue, Revert** | Your chats in one list; Plan mode and Auto mode; type ahead; undo a whole turn |
+
+---
+
+## Four Modes
+
+| Mode | You chat in | The work is done by |
+|---|---|---|
+| 🖥️ **Local** | Coworker | A model on your GPU via llama.cpp — private, offline — [[User-Documentation/Local-LLM-Setup\|Local LLM Setup]] |
+| ☁️ **Remote** | Coworker | An online model with your API key (OpenRouter, OpenAI...) — [[User-Documentation/Remote-API-Setup\|Remote API Setup]] |
+| 🤖 **Agent** | Coworker | Your own agent app and subscription — [[User-Documentation/External-Agent\|External Agent]] |
+| 🔌 **Harness** | Your MCP app (Claude Desktop, Cursor, VS Code...) | That app, with Blender as its tool — [[User-Documentation/External-Harness\|External Harness]] |
 
 ---
 
@@ -31,16 +60,14 @@
 
 | Feature | Description |
 |---------|-------------|
-| 📦 **Self-Contained** | Everything bundled — no external tools or Python setup needed |
-| 🧠 **Local LLM** | Download and run models locally via llama.cpp (10 curated presets) |
-| ☁️ **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| 🔌 **External Harness** | Drive Blender from Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, or any MCP client |
-| 🔧 **MCP Tools** | 41 dedicated tools for scene inspection, navigation, rendering, and more |
-| 💬 **Chat UI** | In-Blender chat panel with streaming responses, reasoning display, @mentions |
-| 🧠 **Session Memory** | Long conversations compact automatically — goals, decisions and pending work are remembered across the context window |
-| 🎨 **Generative AI** | Experimental image/video/audio generation via plugins |
-| 🌐 **Poly Haven** | Download CC0 assets (HDRIs, textures) directly from the agent |
-| 🧪 **Test Suites** | Built-in multi-step artist workflow benchmarks |
+| 📦 **Self-Contained** | One installer, updates through Blender's own Get Extensions |
+| 💬 **Chat everywhere** | The Coworker editor plus a compact chat in every editor's sidebar, the same conversation in both |
+| 🔧 **MCP Tools** | 45 dedicated tools for scene inspection, nodes, assets, rendering and more |
+| 🎛️ **Operators** | 88 add-on operators, from Explain This to Revert Turn |
+| 🧠 **Session Memory** | Long conversations compact automatically; your goal and plan are never lost |
+| 🛡️ **Safety** | Permissions on every engine, risky steps ask first, a private session token for the local servers |
+| 🌐 **Poly Haven** | Download CC0 HDRIs, textures and models from the chat |
+| 🧪 **Benchmarks** | 6 core benchmarks and 3 quick challenges, on every engine, compared side by side |
 
 ---
 
@@ -49,35 +76,29 @@
 ```mermaid
 graph TB
     subgraph "Blender Process"
-        A[Chat Panel<br/>ui_chat.py] --> B[Agent Controller<br/>agent_controller.py]
-        B --> C[Bridge Server<br/>mcp_to_blender_server.py]
-        B --> D[LLM Manager<br/>llm_manager.py]
+        A[Chat: Coworker editor + sidebars<br/>ui_gpu/, ui_chat.py] --> B[Engine<br/>engine.py]
+        B --> L1[Local / Remote loop<br/>agent_controller.py]
+        B --> L2[External Agent<br/>engine_acp.py, acp_client.py]
+        L1 --> D[LLM Manager<br/>llm_manager.py]
         D --> E[llama-server<br/>Local LLM]
-        B --> F[Remote API<br/>OpenAI/OpenRouter]
+        L1 --> F[Remote API]
+        C[Bridge Server<br/>mcp_to_blender_server.py]
     end
 
     subgraph "MCP Server Process"
         G[MCP Server<br/>blmcp/ FastMCP]
-        G --> H[41 Tools<br/>Scene, Render, Docs...]
+        G --> H[45 Tools]
     end
 
-    subgraph "External Harness Clients"
-        I[Claude Desktop / Code]
-        J[Cursor / Windsurf / Cline]
-        K[Codex / OpenCode / Generic]
-    end
+    X[Your agent app<br/>Claude Code / OpenCode / ...] 
+    I[Your MCP app<br/>Claude Desktop / Cursor / ...]
 
-    C <-->|TCP :9876| G
-    B -->|HTTP :9191| G
-    F -->|HTTPS| L[Cloud API]
+    L1 -->|HTTP| G
+    L2 -->|ACP over stdio| X
+    X -->|MCP| G
     I -->|stdio| G
-    J -->|stdio| G
-    K -->|stdio| G
+    G <-->|TCP + session token| C
 ```
-
-> 🔌 In **External Harness** mode the MCP server is launched by your own MCP
-> client (`python -m blmcp --transport stdio`) instead of by the add-on — see
-> the [External Harness](External-Harness) page.
 
 ---
 
@@ -85,20 +106,15 @@ graph TB
 
 | Section | Pages |
 |---------|-------|
-| 🚀 **[Quick Start](Quick-Start)** | Install → Configure → Chat in 3 steps |
-| 👤 **[User Documentation](Installation)** | Installation, Configuration, Chat Interface, Session Memory, Local LLM, Remote API, External Harness, Generative AI, Troubleshooting |
+| 🚀 **[Quick Start](Quick-Start)** | Install → pick a mode → chat |
+| 👤 **[User Documentation](Installation)** | Installation, Configuration, Chat Interface, Explain & Translate, Permissions & Safety, Session Memory, Local LLM, Remote API, External Agent, External Harness, Generative AI, Troubleshooting |
 | 🛠️ **[Developer Documentation](Architecture)** | Architecture, Addon Structure, MCP Server, MCP Tools, Plugin System, Skills, Building, Contributing |
 | 📋 **[API & Glossary](Operators-Reference)** | Operators Reference, Preferences Reference, MCP Tools Reference, Glossary |
 
 ---
 
-## Quick Stats
+## Get Involved
 
-| Metric | Count |
-|--------|-------|
-| 🔧 MCP tools available | **41** |
-| 🧠 Curated model presets | **10** (Light, Mid, Flagship + Custom) |
-| ☁️ Remote API providers | **2** (OpenRouter, Custom) |
-| 🔌 Supported external harnesses | **9** (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, Generic) |
-| 🧪 Built-in test suites | **15** |
-| 🎨 Generative plugin types | **4** (Image, Video, Audio, Text) |
+- **Download:** [latest release](https://github.com/Draise14/bfa_coworker/releases/latest)
+- **Report an issue:** [GitHub Issues](https://github.com/Draise14/bfa_coworker/issues)
+- **What's next:** the Tier 4 tracker, [#97](https://github.com/Draise14/bfa_coworker/issues/97)

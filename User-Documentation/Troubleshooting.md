@@ -92,15 +92,33 @@ The add-on uses three ports by default:
 ## 🔗 Connection Issues
 
 ### ⛔ Agent Shows "Not Running"
-- Start the agent from the Chat panel or Preferences.
-- Check that the bridge server is running.
+- Press **Start** on the chat (the top bar of the sidebar chat, or the Coworker editor's header).
+- Check that the bridge server is running (*Status & Diagnostics*).
 - Verify ports are not in use.
+
+### 🪟 Several Bforartists Windows
+- Each window runs its own Coworker with its own ports; it always works on the window you
+  pressed **Start** in. *Status & Diagnostics* shows *Linked to this window* and lists the
+  other open Coworker windows.
 
 ### 🔌 External Harness: Client Sees No Tools
 - Make sure **Operating Mode** is set to **External Harness** and the bridge is running.
 - Enable **Use Blender's Python** in Advanced preferences, then copy the config again.
 - Fully restart the MCP client — a window close is not enough on most OSes.
 - See the dedicated [[User-Documentation/Harness-Troubleshooting|Harness Troubleshooting]] page.
+
+### 🤖 External Agent
+- **"... isn't installed"** — press **Install** in the setup row, or follow the hint (most
+  agents need Node.js). See [[User-Documentation/External-Agent|External Agent]].
+- **"... isn't logged in"** — log in once in the agent's own app (e.g. run `claude` or
+  `codex` in a terminal), then press **Start** again.
+- **"The agent stopped -- press Start to reconnect"** — it crashed; its last output is in
+  the chat. Press **Start**.
+- **Connected, but every scene tool fails** after you disabled and re-enabled the add-on —
+  update to 1.1.40: a send now restarts the bridge on the agent's port; if that port is
+  taken, the chat asks you to **Stop** and **Start**.
+- **A mode is missing from the agent's Mode dropdown** — with **Only Coworker Tools** on,
+  modes that would stop it asking (*Accept edits*, *Auto*, *Bypass permissions*) are hidden.
 
 ### 🌐 "Online Access Must Be Enabled"
 - Blender requires online access permission.
@@ -127,8 +145,27 @@ The add-on uses three ports by default:
 - The add-on auto-continues on truncation (max 2 attempts).
 
 ### 🤔 Wrong Model Responding
-- Check the configured model in Preferences.
-- Verify the operating mode (Local vs Remote).
+- Check the mode in the mode switcher and the **Model** next to it in the chat.
+- *Status & Diagnostics* shows the real mode (e.g. *External Agent (Claude Code)*).
+
+### 🔒 It Keeps Asking Before Every Change
+- That's **Strict** permissions (the default). Use the lock button left of **Send**:
+  **Allow this turn** for the rest of the turn, or switch to **Permissive** or **Auto**.
+  See [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
+
+### 🔍 Explain This / Translate Are Greyed Out
+- They need Coworker running: press **Start** first.
+
+### 🧭 The Coworker Tab Is Missing in an Editor
+- The tab is in the sidebars of the 3D View, Node editors, Image / UV, Sequencer, Movie
+  Clip, Dope Sheet, Graph, NLA, Text and Spreadsheet editors. Press **N** (or *View →
+  Sidebar*) to open the sidebar.
+- Prefer the old layout in the 3D View? *Preferences → Coworker → Chat Display → Sidebar
+  Chat → Classic Panels*.
+
+### ↩️ Revert Turn Is Not Offered
+- Revert only works while you haven't changed the scene since that turn; after your own
+  edits, use **Edit → Undo History** instead.
 
 ---
 
@@ -152,8 +189,9 @@ Enable **Log** in Advanced settings to print every tool request/response to the 
 
 ## 🆘 Getting Help
 
-1. Check the log file for error details.
+1. Check the log file for error details. **Export Log** / **Copy Log** (in *Status & Diagnostics*) save or copy
+   the whole session for a bug report.
 2. Use the **Diagnose** button in the Diagnostics panel.
-3. Search or ask on the [GitHub Issues](https://github.com/bforartists/bfa_coworker/issues) page.
+3. Search or ask on the [GitHub Issues](https://github.com/Draise14/bfa_coworker/issues) page.
 4. Include the log file content when reporting issues.
 5. Mention whether you're using **Bforartists** or official **Blender** and which version.

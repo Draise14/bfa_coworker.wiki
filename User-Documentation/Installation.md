@@ -2,7 +2,7 @@
 
 # Installation
 
-Coworker v1.1.37 — Blender 5.1.0+
+Coworker v1.1.40 — Blender 5.1.0+
 
 
 ---
@@ -17,42 +17,40 @@ Coworker v1.1.37 — Blender 5.1.0+
 
 ---
 
-## 📦 Download
+## 📦 Download & Install (recommended: the Coworker Installer)
 
-### ⬇️ Option 1: GitHub Releases (Recommended)
+1. Download **[`bfa_coworker_installer.zip`](https://github.com/Draise14/bfa_coworker/releases/latest/download/bfa_coworker_installer.zip)** -- this link always gets the latest release (or pick one on the [releases page](https://github.com/Draise14/bfa_coworker/releases)). Do **not** extract it.
+2. **Drag the zip into Blender / Bforartists**, or use **Edit → Preferences → Add-ons → ▼ → Install from Disk...**, and enable **Coworker Installer**.
+3. A second later the installer:
+   - adds the **Bforartists Coworker** online repository (with *Check for Updates on Startup* on),
+   - installs the Coworker copy bundled inside the zip into it -- nothing is downloaded -- and enables it,
+   - if you had an older Coworker installed from a zip, saves its settings (API key, model paths, ports...), replaces it, and the new copy picks the settings up.
 
-1. Go to the [releases page](https://github.com/bforartists/bfa_coworker/releases).
-2. Download the latest `bfa_coworker-1.1.37.zip`.
-3. Do **not** extract the zip — Blender installs it directly.
+> 📸 **SCREENSHOT NEEDED:** The Coworker Installer after the first run
+>
+> - **Where:** Edit → Preferences → Add-ons → Coworker Installer
+> - **State:** Status rows: repository added, Coworker version updating automatically, bundled copy version; buttons below
+> - **Callouts:** 1. Repository status, 2. Installed Coworker, 3. Bundled copy, 4. Reinstall Bundled / Uninstall buttons
 
-### 🔨 Option 2: Build from Source
+
+### 🔗 Without the installer: add the repository yourself
+
+Prefer not to install a helper add-on? Add the repository once and install Coworker from it:
+
+1. **Edit → Preferences → Get Extensions → Repositories (▼ menu) → + → Add Remote Repository**.
+2. URL: `https://raw.githubusercontent.com/Draise14/bfa_coworker/main/extensions/index.json` -- turn on **Check for Updates on Startup**.
+3. Search **Coworker** in Get Extensions and click **Install**.
+
+Requires **Allow Online Access** (Preferences → System). Blender then checks for a new
+Coworker each time it starts. The plain `bfa_coworker-1.1.40.zip` on the releases page still installs from disk too, but a copy installed that way does **not** update itself.
+
+### 🔨 Build from Source
 
 ```bash
-git clone https://github.com/bforartists/bfa_coworker.git
+git clone https://github.com/Draise14/bfa_coworker.git
 cd bfa_coworker
-python build_addon.py
+python build_addon.py                    # writes releases/bfa_coworker-<v>.zip and bfa_coworker_installer.zip
 ```
-
-The built `.zip` will be in the `dist/` directory.
-
----
-
-## 🔌 Install in Blender / Bforartists
-
-1. Open Blender or Bforartists.
-2. Go to **Edit** → **Preferences** → **Add-ons**.
-3. Click the **▼** button at the top of the Add-ons list.
-4. Select **Install from Disk...**.
-5. Navigate to the downloaded `.zip` file and select it.
-6. Find **"Coworker"** in the add-ons list (search for "coworker").
-7. Check the checkbox to enable the add-on.
-
-> 📸 **SCREENSHOT NEEDED:** Blender Preferences with Add-ons tab, Coworker add-on found and checkbox visible
->
-> - **Where:** Edit → Preferences → Add-ons → search 'coworker'
-> - **State:** Preferences window, Add-ons tab, search bar showing 'coworker', add-on listed with checkbox unchecked
-> - **Callouts:** 1. Search bar, 2. Coworker add-on entry, 3. Enable checkbox, 4. Expand arrow for settings
-
 
 ---
 
@@ -60,36 +58,41 @@ The built `.zip` will be in the `dist/` directory.
 
 After enabling the add-on:
 
-1. The add-on may auto-start the bridge server (depending on your settings).
-2. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker** to configure.
-3. Choose your [[Quick-Start|operating mode]] (Local LLM, Remote API, or External Harness).
-4. Open the **3D Viewport**, press **N** to open the sidebar, and click the **Coworker** tab.
-5. Start chatting!
+1. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker**.
+2. Pick a mode in the **mode switcher** at the top — **Local**, **Remote**, **Agent** or
+   **Harness** (see the [[Quick-Start|Quick Start]]) — and fill in what that mode needs.
+3. Open the chat: change any area's *Editor Type* to **Coworker** for the full chat, or
+   press **N** in the 3D View (or most other editors) and click the **Coworker** tab.
+4. Press **Start**, then type and press **Enter**.
 
 > 💡 This add-on is developed primarily for **Bforartists** ([github.com/Bforartists/Bforartists](https://github.com/Bforartists/Bforartists)), a fork of Blender with an artist-friendly UI. It also works with official Blender 5.1.0+.
 
-> 📸 **SCREENSHOT NEEDED:** 3D Viewport sidebar showing the Coworker chat panel for the first time
->
-> - **Where:** 3D Viewport → Sidebar (N key) → Coworker tab
-> - **State:** Blender with default scene, sidebar open, Coworker tab visible with empty chat area and Start button
-> - **Callouts:** 1. Coworker tab in sidebar, 2. Start Agent button, 3. Chat input field (disabled until agent starts)
+![The Coworker tab in the 3D View sidebar](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/sidebar_3d_view.png)
+
+*The Coworker tab in the 3D View sidebar*
 
 
 ---
 
 ## 🔄 Updating
 
-1. Download the new `.zip` from the releases page.
-2. In Blender Preferences → Add-ons, expand the Coworker entry.
-3. Click **Remove** to uninstall the old version.
-4. Install the new `.zip` following the steps above.
-5. Your preferences are preserved in Blender's config.
+Installed through the **Coworker Installer** or the repository, Coworker updates like any Blender extension:
+
+- On startup Blender checks the repository; a new version shows an update badge in **Preferences → Get Extensions**.
+- Click **Update** (or **Check for Updates** in the repositories menu). Blender upgrades it in place -- no restart, settings kept. The Coworker servers are stopped and restarted with the add-on.
+- **Preferences → Coworker → Advanced → Updates** shows where your copy updates from (or how to turn updates on for a copy installed from a zip).
+
+**Rolling back:** *Coworker Installer → Reinstall Bundled* puts back the version the installer shipped with. Any older release can also be installed from its zip (that copy then stops updating until you reinstall through the installer).
 
 ---
 
 ## 🗑️ Uninstalling
 
-1. Go to **Edit** → **Preferences** → **Add-ons**.
-2. Find **Coworker** in the list.
-3. Uncheck the checkbox to disable, or expand and click **Remove** to uninstall.
-4. Optionally delete the models directory (`~/bfa_coworker_models/`) to free disk space.
+Blender gives add-ons no "on uninstall" hook, so removing the installer from the add-on list leaves Coworker and its repository in place. Use the installer's buttons instead:
+
+| Button | Removes |
+|---|---|
+| **Uninstall Coworker** | Coworker only (the repository stays; settings are kept for a later reinstall) |
+| **Uninstall Everything** | Coworker, the Bforartists Coworker repository, then the installer itself |
+
+Installed without the installer? **Get Extensions → Coworker → ▼ → Uninstall**, then remove the repository from the repositories list. Optionally delete the models directory (`~/bfa_coworker_models/`) to free disk space.

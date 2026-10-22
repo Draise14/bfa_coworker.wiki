@@ -2,219 +2,159 @@
 
 # Configuration
 
-Coworker v1.1.37 — Preferences Reference
+Coworker v1.1.40 — Preferences Reference
 
 
-The Coworker add-on preferences are organized into **4 tabs**, plus a top-level **Operating Mode** selector.
+Open **Edit → Preferences → Add-ons → Coworker** (or press the ⚙ settings button on any
+Coworker chat). At the top is the **Operating Mode** switcher; under it, the tabs that
+matter for the mode you picked. The full list of 76 settings is in the
+[[API-Glossary/Preferences-Reference|Preferences Reference]].
 
----
+![Coworker's preferences: the Operating Mode switcher on top, the tabs below](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/preferences_coworker.png)
 
-## 🎛️ Operating Mode Selector
-
-At the top of the preferences panel, you'll find the **Operating Mode** selector. This controls how the agent connects to an LLM:
-
-| Mode | Description |
-|------|-------------|
-| **Local LLM** | Run a local model via llama.cpp (self-contained, offline-capable) |
-| **Remote API** | Connect to OpenAI, OpenRouter, or any OpenAI-compatible API |
-| **External Harness** | Bridge-only — connect an external MCP client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, …) |
-
-> 📸 **SCREENSHOT NEEDED:** Preferences panel showing the Operating Mode selector at the top
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker
-> - **State:** Preferences open, Coworker selected, Operating Mode selector visible with 3 options
-> - **Callouts:** 1. Operating Mode radio buttons, 2. Tab selector below
+*Coworker's preferences: the Operating Mode switcher on top, the tabs below*
 
 
 ---
 
-## 🖥️ Tab 1: Local LLM
+## 🎛️ Operating Mode
 
-Configure and download local models for the self-contained agent.
+One click picks how Coworker thinks. The same switcher sits at the top of the Coworker
+panel and on the chat's mode button, so you rarely need Preferences for it.
 
-### ✅ llama-server Status
-- Shows whether the `llama-server` binary is installed
-- **Download llama-server** button if not found
+| Mode | Short name | Who does the work |
+|------|-----------|-------------------|
+| **Local LLM** | Local | A model on your own computer through llama.cpp (offline, private) |
+| **Remote API** | Remote | A cloud model through an OpenAI-compatible API (OpenRouter, OpenAI, …) with your key |
+| **External Agent** | Agent | An agent app on your computer (Claude Code, OpenCode, Codex, Gemini, Copilot, or any ACP agent). You chat in Coworker; it works with Coworker's Blender tools — see [[User-Documentation/External-Agent|External Agent]] |
+| **External Harness** | Harness | Bridge only: an outside MCP client (Claude Desktop, Cursor, …) chats and drives Blender — see [[User-Documentation/External-Harness|External Harness]] |
 
-### 📊 Model Presets
-Curated model presets organized by hardware capability (10 entries incl. Custom):
-
-| Category | RAM / Disk | Example Models |
-|----------|-----------|----------------|
-| **Flagship** | 16–28 GB RAM | Qwen3.8-27B (Q8_0), Fable Fusion 27B (Q6_K), Nail 35B A3B (UD-Q4_K_XL) |
-| **Mid-Range** | 8–20 GB RAM | GPT-OSS 20B (Q4_K_M, default), Qwen3.8-27B (Q4_K_M), Fable Fusion 27B (IQ4_XS) |
-| **Lightweight** | 4–8 GB RAM | Gemma 4 E4B (Q4_K_M), Qwen3.5-9B DeepSeek-V4-Flash (Q4_K_M), Qwen3.5-9B (Q8_0) |
-| **Custom** | — | Manually specify a HuggingFace repo ID and filename |
-
-### ⬇️ Download & Start
-- Select a preset → click **Download Model**
-- Progress bar shows percentage, speed, ETA
-- After download, llama-server starts automatically
-- **Cancel** button available during download
-
-### 📂 Existing Models
-- **Scan** button to find `.gguf` files in your models directory
-- **Open Folder** to browse the models directory
-- Direct path selection for custom model files
-
-### ⚙️ Advanced Settings
-- llama-server source toggle — **Bundled** (managed: Download/Update/Remove) or **Custom** (your own llama.cpp build, never modified)
-- Resolved llama-server path with an **Open Folder** button
-- Model Repo ID (HuggingFace)
-- Model Filename
-- **Context Window Preset** — one-click sizes (4K / 8K / 16K / 32K / 64K / 128K / Custom); the recommended size for your hardware is suggested when you pick a model
-- Context Window Size (4096–262144 tokens)
-- **Reasoning Effort** — Off / Low / Medium / High / Custom (maps to a per-reply thinking budget of 0 / 512 / 1024 / 2048 tokens; local path only). Also in the chat panel as **Thinking**; it can be changed any time and applies from your next message
-- The **context window** and **KV-cache quantization** are fixed when the model loads, so they are locked while the local model is running (a **Stop Model** button sits next to the notice)
-- **Auto-Continue Rounds** (Chat Display) — how many extra rounds a long request may run while it still makes real progress (default 3; 0 = stop and report)
-- **Quantize KV Cache (q8_0)** — store the KV cache in 8-bit to roughly halve its memory and fit a larger context on the same VRAM (slight quality cost; GPU backends only; applies on next server start)
-- Max Output Tokens (512–131072)
-- HuggingFace Token (for gated models)
-
-> 📸 **SCREENSHOT NEEDED:** Local LLM tab showing model presets, download button, and progress bar
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Local LLM tab
-> - **State:** Local LLM tab selected, model presets visible in 3 categories, download progress bar active
-> - **Callouts:** 1. Model preset buttons, 2. Download button, 3. Progress bar, 4. Advanced settings section
-
+- The switcher is **locked while Coworker runs** ("Stop the agent before switching modes").
+- The tabs follow the mode: **Local Settings** shows only in Local mode, **Remote Settings**
+  only in Remote mode; External Agent and External Harness use **Advanced**.
+- In **External Agent** mode the agent's setup appears right under the switcher (see below).
 
 ---
 
-## ☁️ Tab 2: Remote API
+## 🤝 External Agent setup (under the switcher)
 
-Configure access to remote LLM providers.
-
-### 🏢 Provider Selection
-- **OpenRouter** (default) — 10 curated models
-- **Custom** — Manual URL entry for any OpenAI-compatible API
-
-### 🔗 Connection Settings
-- API URL (auto-filled by provider selection)
-- API Key (masked input)
-- Model Name (e.g., `openai/gpt-4o`)
-- **Refresh Models** — Fetch live model list from the API
-- **Browse Models** — Open openrouter.ai/models in your browser
-- **Test Connection** — Verify the API is reachable
-
-### 💾 Saved Provider Profiles
-- Save multiple provider configurations
-- Load and delete saved profiles
-- Useful for switching between different API services
-
-> 📸 **SCREENSHOT NEEDED:** Remote API tab showing provider selector, API key field, and saved profiles
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Remote API tab
-> - **State:** Remote API tab selected, OpenRouter provider chosen, API key filled, saved profiles listed
-> - **Callouts:** 1. Provider dropdown, 2. API URL, 3. API Key field, 4. Model name, 5. Test Connection, 6. Saved profiles
-
+| Setting | What it does |
+|---------|--------------|
+| **Agent** | The agent app that does the work: Claude Code, OpenCode, Codex, Gemini, Copilot (preview ones are marked), or **Custom Command** |
+| **Command** | Custom Command only: the command that starts your agent in ACP mode (e.g. `myagent --acp`) |
+| Status line | *Looking for …*, *ready* (version, where it's installed), *isn't installed* or *isn't ready*, with a refresh button, the install location and **Install / Update / Remove** |
+| **Only Coworker Tools** | On (default): the agent may only use Coworker's Blender tools; its own shell and file edits are refused and your other agent setups (skills, rules) aren't loaded. Off: it asks you in the chat before one of its own tools |
+| **Load Tools When Needed** | On (default): the agent gets Coworker's basic tools first (scene, code, docs, screenshots, plan, questions) and the specialised ones (materials, nodes, assets, animation…) when it asks — about 10K fewer tokens on every request |
 
 ---
 
-## 🎨 Tab 3: Generative
+## 🖥️ Local Settings (Local mode)
 
-Experimental image/video/audio generation backends.
+### 1. Configure Local LLM Backend
+- **llama-server source** — **Bundled** (Coworker downloads, updates and removes it) or
+  **Custom** (your own llama.cpp build; Coworker never modifies it).
+- Status: *Found / Installed (build …)*, *OUTDATED* with **Update**, or **Download** if missing,
+  plus the install location and **Open Folder**.
 
-### 🔙 Backend Selection
-| Backend | Description |
-|---------|-------------|
-| **Local (Built-in)** | Run generative models locally via diffusers/torch |
-| **Pallaidium Bridge** | Connect to Pallaidium addon if installed |
-| **ComfyUI** | Connect to a local ComfyUI server |
-| **Remote API** | Use a remote OpenAI-compatible generation API |
+### 2. Pick a Large Language Model
+- Your system's RAM / VRAM, a **Recommended** model, and **More Models** — curated presets
+  grouped by hardware (Flagship / Mid-Range / Lightweight), each with what it needs and why.
 
-### 🌐 Poly Haven Test
-- **Download Test HDRI** — Test CC0 HDRI download
-- **Download Test Texture** — Test CC0 texture download
+### 3. Set the downloaded location
+- **Scan Folder** / **Open Folder** for existing `.gguf` files; **Your Selected Model Preset**
+  (a preset, or a custom Hugging Face repo + file).
+- **Download** with a progress bar (percentage, speed, ETA) and a cancel button; the
+  model starts once it's downloaded.
 
-> 📸 **SCREENSHOT NEEDED:** Generative tab showing backend selector and Poly Haven test buttons
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Generative tab
-> - **State:** Generative tab selected, Local backend chosen, Poly Haven test buttons visible
-> - **Callouts:** 1. Backend dropdown, 2. Model directory, 3. Output directory, 4. Poly Haven test buttons
-
-
----
-
-## ⚙️ Tab 4: Advanced
-
-Port settings, external harness configuration, skills, and diagnostics.
-
-### 🌉 Bridge Server
-- Host and port configuration
-- Server status indicator (Running/Stopped)
-
-### 🔌 MCP Server (External Harness)
-- **MCP Server Mode** — how the MCP server is launched:
-  - **Managed (HTTP)** — the add-on runs it as a subprocess (used by the built-in chat UI)
-  - **Stdio (External Client)** — for external MCP clients; the add-on only provides config snippets
-  - **Network (HTTP Server)** — listens on a configurable host:port for browser/remote clients
-- **Harness Preset** — pick your external client (Claude Desktop, Claude Code, Codex, Cursor, Windsurf, Cline, OpenCode, Freebuff, Generic STDIO)
-- **Use Blender's Python** — when ON, generated configs use Blender's bundled Python with vendored deps (no `pip install` needed)
-- **Copy MCP Config** — copy the ready-to-paste JSON config for the selected preset
-- **Configure Harness** — jump straight to this tab from the chat panel
-
-> 📖 See the [[User-Documentation/External-Harness|External Harness]] page for per-client setup and the [[User-Documentation/Harness-Troubleshooting|Harness Troubleshooting]] page for fixes.
-
-### 🤖 Agent Control
-- Auto-Start Agent toggle
-- Check Status button (pings bridge, MCP, and LLM)
-- **Lock Scene While Working** — while a turn runs, temporarily make the objects and collections the coworker created or touched un-selectable, so they cannot be re-targeted mid-turn (default on; see [[User-Documentation/Chat-Interface|Chat Interface]])
-- **Reset Scene On Benchmark Step Failure** — when a benchmark step fails, delete the objects it left behind and return to object mode, so one bad step cannot corrupt the next (test suites only)
-
-### 🔌 Port Settings
-- Port Offset (global offset for all ports)
-- Individual overrides for Bridge, MCP, and LLM ports
-- Effective ports display (read-only)
-
-### 📚 Skills
-- Shows loaded skill files for the current Blender version
-- Custom Skills text area for project-specific instructions
-
-### 📝 Text Editor Memory Bank
-- Toggle to save executed code to new text datablocks
-
-> 📸 **SCREENSHOT NEEDED:** Advanced tab showing port settings, MCP server config, and diagnostics
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Advanced tab
-> - **State:** Advanced tab selected, port settings visible, diagnostics panel at bottom
-> - **Callouts:** 1. Port offset, 2. Individual port overrides, 3. Effective ports display, 4. Diagnostics section
-
+### Advanced
+- **Context Window** (how much the model remembers per reply): one-click sizes with a
+  hardware hint. Fixed while the model is loaded — **Stop Model** to change it.
+- **Reasoning Effort** (how hard the model thinks per reply) — also in the chat as
+  *Effort*, any time.
+- KV-cache quantization, max output tokens, Hugging Face token.
 
 ---
 
-## 🩺 Diagnostics Panel
+## ☁️ Remote Settings (Remote mode)
 
-When `BFACW_DEBUG=True`, a diagnostics panel appears below all tabs with:
+- **Provider** (e.g. OpenRouter, or Custom for any OpenAI-compatible URL) — fills in the API URL.
+- **API Key** (masked) with help for the chosen provider.
+- **Model** — **Refresh Models** (lists what the API offers), **Browse Models**.
+- **Saved Provider Profiles** — save, load and delete provider + key + model combinations.
 
-- **Check Ports** — Tests port availability
-- **Diagnose** — Pings all components (bridge, MCP, LLM)
-- **Asset Tool Self-Tests** — Runs every asset tool deterministically in-session against a throwaway fixture library (no MCP server, no agent, no LLM) with live PASS/FAIL and timings
-- **15 Test Suites** — Multi-step artist workflow benchmarks:
-  - Scene Build (6 steps)
-  - Animation (5 steps)
-  - Modifiers (6 steps)
-  - Assets Browser (6 steps)
-  - Poly Haven (5 steps)
-  - Shader Nodes (4 steps)
-  - Geometry Nodes (4 steps)
-  - Sequencer (4 steps)
-  - Image Editor (3 steps)
-  - Compositor (4 steps)
-  - Multi-Editor Cross (4 steps)
-  - Baseline (6 steps)
-  - Error Handling (3 steps)
-  - Vision: Camera (4 steps)
-  - Vision: Relative Placement (5 steps)
+---
 
-> 📸 **SCREENSHOT NEEDED:** Diagnostics panel showing port check results and test suite buttons
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Diagnostics section (bottom)
-> - **State:** Diagnostics panel visible, port check results showing green checkmarks, test suite buttons in grid
-> - **Callouts:** 1. Check Ports button, 2. Diagnose button, 3. Test suite grid with step buttons, 4. Status indicators
+## 🎨 Generative (experimental)
 
+Image / video / audio backends (Local, Pallaidium, ComfyUI, Remote) and the **Poly Haven**
+download test. Still a work in progress — see [[User-Documentation/Generative-AI|Generative AI]].
+
+---
+
+## ⚙️ Advanced
+
+### Updates
+- **Automatic** when Coworker was installed from its extension repository (the Coworker
+  Installer does this): new versions show up in **Get Extensions**. Installed from a file?
+  It shows how to switch, with the repository URL and a copy button.
+
+### Bridge Server
+- **Host** and **Port**, and whether it's running.
+- **Require Session Token** (on by default) — only run requests that carry your private
+  session token, so web pages in your browser can't run code in Blender. See
+  [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
+- **Approval** — **Strict** (default) / **Permissive** / **Auto**: how much the chat asks before
+  tools run, on every engine. Also the 🔒 button left of **Send**.
+
+### MCP Server (External Harness mode)
+Four steps: **pick your MCP client**, **copy the config** (Copy to Clipboard, **Test Config**,
+**Add to <client>** to write it straight into the client's config with a backup), configure
+the client, restart it. Advanced options: MCP server mode, **Use Blender's Python**, a config
+preview. See [[User-Documentation/External-Harness|External Harness]].
+
+### Coworker Control
+- **Auto-Start Agent** with Blender.
+- **Check Status** — pings the bridge, the MCP server and the model.
+
+### Port Settings
+- **Port Offset** plus per-port overrides (Bridge, MCP, LLM) and the effective ports.
+  Each Blender window gets its own ports and session id, so several windows never mix up.
+
+### Skills, Custom Skills, Text Editor Memory Bank
+(not in External Harness mode)
+- The skill files loaded for your Blender version, **Reload Skills**.
+- **Custom Skills** — extra instructions sent with every conversation.
+- Save executed code to text datablocks.
+
+### Chat Display
+- **Sidebar Chat** — **Compact Chat** (default: the new chat, newest at the bottom, input
+  pinned, Enter sends — the same chat as the Coworker editor) or **Classic Panels** (the
+  previous layout).
+- **Max Visible Turns** (0 = all).
+- **Auto-Continue Rounds** — long requests keep going in rounds while the plan makes progress.
+
+### Debug Mode
+- **Debug / Diagnostics** — shows the Diagnostics panel (ports, Diagnose, benchmarks on
+  every engine, asset self-tests) and the llama-server console while it starts.
+
+---
+
+## 📍 Settings that live in the chat
+
+Many everyday settings are in the chat itself rather than Preferences:
+
+| Where | Setting |
+|-------|---------|
+| Mode button | Mode, **Model**, **Effort** (Local / Remote) or the agent's own Mode / Model / Effort |
+| Under the input | **Coworker / Ask / Plan** chat mode |
+| 🔒 left of Send | **Strict / Permissive / Auto** permissions |
+| Plan panel | **Auto** mode, with its **Hours** and **Turns** limits (8 h / 30 turns by default) |
+| Chat panel header (sidebars) | **Use Editor Context Only** |
+| Right-click → Translate… | **From / To** languages (remembered) |
 
 ---
 
 ## 📖 Preference Properties Reference
 
-See the full [[API-Glossary/Preferences-Reference|Preferences Reference]] for a complete list of all configurable properties.
+See the full [[API-Glossary/Preferences-Reference|Preferences Reference]] for every
+configurable property.

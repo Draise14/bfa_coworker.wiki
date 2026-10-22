@@ -2,6 +2,20 @@
 
 All notable changes to the bfa_coworker wiki documentation will be recorded here.
 
+## [1.1.40] — 2026-10-21
+
+### Added
+- **External Agent** page — set up Claude Code, OpenCode, Codex, Gemini or Copilot as the agent behind Coworker's chat: agents, setup, approvals, Mode / Model / Effort, resume, troubleshooting.
+- **Explain & Translate** page — the right-click *Explain This*, *Explain This Editor* and *Translate…* entries.
+- **Permissions & Safety** page — Strict / Permissive / Auto, approval cards, risky steps, Revert, Auto mode limits, the session token, per-window sessions.
+- Screenshots for 1.1.40 in `images/v1.1.40/` (the *Coworker Cafe Sequence* scene): the Coworker editor, the sidebar chat in the 3D View and node editor, an approval card, Translate, the right-click menu, Preferences and the mode switcher.
+- Glossary: Coworker editor, sidebar chat, External Agent, ACP, engine, Plan mode, Auto mode, permissions, approval card, Revert turn, Queue, History, session token, Explain This, Translate, Use Editor Context Only, tools on demand, scene digest.
+
+### Changed
+- **Chat Interface** rewritten for the Coworker editor and the Coworker tab in every editor's sidebar.
+- **Home**, **Quick Start**, **Installation** (Coworker Installer, updates through Get Extensions), **Configuration** (the four-mode switcher and today's Preferences layout), **External Harness** (activity view, images, session token), **Troubleshooting** and **Architecture** (the engine layer, ACP) brought up to 1.1.40.
+- Links point to `github.com/Draise14/bfa_coworker`.
+
 ## [Unreleased] — 2026-10-01
 
 ### Added

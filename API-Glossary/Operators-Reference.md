@@ -2,14 +2,14 @@
 
 # Operators Reference
 
-All 69 operator classes
+All 88 operator classes
 
 
 ---
 
 ## Summary
 
-The add-on registers **69 operator classes** that provide the user interface for controlling the Coworker system.
+The add-on registers **88 operator classes** that provide the user interface for controlling the Coworker system.
 
 | Class Name | ID Name | Label | Description | Module |
 | --- | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ The add-on registers **69 operator classes** that provide the user interface for
 | `_BFACW_OT_asset_selftest_run` | `bfacw.asset_selftest_run` | Run All Auto | Run every asset tool against a throwaway fixture library in-session (no MCP server, no LLM) with PASS/FAIL + timing per step | `operators_agent.py` |
 | `_BFACW_OT_asset_selftest_reset` | `bfacw.asset_selftest_reset` | Reset | Clear asset self-test results | `operators_agent.py` |
 | `BFACW_OT_copy_mcp_config` | `bfacw.copy_mcp_config` | Copy MCP Config | Copy the MCP client configuration to the clipboard | `operators_agent.py` |
+| `BFACW_OT_install_client_config` | `bfacw.install_client_config` | Add to Client | Write the bfa-coworker server into the selected client's config file. Other settings are kept and the previous file is backed up as <name>.bfacw.bak | `operators_agent.py` |
 | `BFACW_OT_test_mcp_config` | `bfacw.test_mcp_config` | Test Config | Check that the generated MCP config can actually start the server: verifies the Python interpreter, PYTHONPATH entries, and imports | `operators_agent.py` |
 | `BFACW_OT_open_harness_prefs` | `bfacw.open_harness_prefs` | Configure Harness | Open preferences to configure external MCP client harness | `operators_agent.py` |
 | `BFACW_OT_open_addon_prefs` | `bfacw.open_addon_prefs` | Open Settings | Open preferences to configure Coworker | `operators_agent.py` |
@@ -59,19 +60,36 @@ To use a custom llama.cpp build instead, add its folder to your PATH:
 | `_BFACW_OT_server_start` | `bfacw.server_start` | Start Bridge Server | Start the MCP socket bridge server that the MCP server can connect to | `operators_server.py` |
 | `_BFACW_OT_server_stop` | `bfacw.server_stop` | Stop Server | Stop the MCP Bridge Server | `operators_server.py` |
 | `_BFACW_Preferences` | `` |  |  | `preferences.py` |
+| `BFACW_OT_copy_update_url` | `bfacw.copy_update_url` | Copy Repository URL |  | `preferences.py` |
 | `BFACW_OT_pref_tab_select` | `bfacw.pref_tab_select` | Select Preferences Tab | Switch to this preferences tab | `preferences.py` |
+| `BFACW_OT_agent_option` | `bfacw.agent_option` | Agent Setting |  | `ui_chat.py` |
+| `BFACW_OT_external_agent_check` | `bfacw.external_agent_check` | Check Agent |  | `ui_chat.py` |
+| `BFACW_OT_external_agent_open_folder` | `bfacw.external_agent_open_folder` | Open Agent Folder |  | `ui_chat.py` |
+| `BFACW_OT_external_agent_npm` | `bfacw.external_agent_npm` | Agent Adapter |  | `ui_chat.py` |
 | `BFACW_OT_copy_code_block` | `bfacw.copy_code_block` | Copy Code |  | `ui_chat.py` |
 | `BFACW_OT_chat_send` | `bfacw.chat_send` | Send | Send your message to the Coworker agent | `ui_chat.py` |
 | `BFACW_OT_chat_clear` | `bfacw.chat_clear` | New Thread | Clear conversation history and start a fresh thread (system prompt stays) | `ui_chat.py` |
+| `BFACW_OT_chat_where` | `bfacw.chat_where` | Where It Ran |  | `ui_chat.py` |
+| `BFACW_OT_chat_open_blend` | `bfacw.chat_open_blend` | Open the Chat's .blend |  | `ui_chat.py` |
+| `BFACW_OT_chat_open` | `bfacw.chat_open` | Open Chat |  | `ui_chat.py` |
+| `BFACW_OT_chat_new` | `bfacw.chat_new` | New Chat |  | `ui_chat.py` |
+| `BFACW_OT_chat_rename` | `bfacw.chat_rename` | Rename Chat |  | `ui_chat.py` |
+| `BFACW_OT_chat_pin` | `bfacw.chat_pin` | Pin Chat |  | `ui_chat.py` |
+| `BFACW_OT_chat_delete` | `bfacw.chat_delete` | Delete Chat |  | `ui_chat.py` |
+| `BFACW_OT_queue_item` | `bfacw.queue_item` | Queued Message |  | `ui_chat.py` |
 | `BFACW_OT_queue_clear` | `bfacw.queue_clear` | Clear Queue | Remove all queued messages from the message queue | `ui_chat.py` |
 | `BFACW_OT_queue_show` | `bfacw.queue_show` | Show Queue | Display all queued messages in a popup menu | `ui_chat.py` |
 | `BFACW_OT_export_session_log` | `bfacw.export_session_log` | Export Session Log | Export full session history, system prompt, and version info to a text block | `ui_chat.py` |
 | `BFACW_OT_copy_session_log` | `bfacw.copy_session_log` | Copy Session Log | Copy full session history to clipboard | `ui_chat.py` |
 | `BFACW_OT_copy_status_error` | `bfacw.copy_status_error` | Copy Error | Copy the full error text to the clipboard for troubleshooting | `ui_chat.py` |
 | `BFACW_OT_chat_stop` | `bfacw.chat_stop` | Stop | Stop the current generation | `ui_chat.py` |
+| `BFACW_OT_agent_approve` | `bfacw.agent_approve` | Answer the Agent |  | `ui_chat.py` |
+| `BFACW_OT_plan_card` | `bfacw.plan_card` | Plan |  | `ui_chat.py` |
+| `BFACW_OT_revert_turn` | `bfacw.revert_turn` | Revert Turn |  | `ui_chat.py` |
+| `BFACW_OT_agent_answer` | `bfacw.agent_answer` | Answer |  | `ui_chat.py` |
 | `BFACW_OT_chat_queue_send` | `bfacw.chat_queue_send` | Queue Message | Add the current message to the queue for processing after the current turn | `ui_chat.py` |
-| `BFACW_OT_chat_capture_render` | `bfacw.chat_capture_render` | Render View | Render the current 3D Viewport view through a temporary camera (your own camera is never moved) and attach the result | `ui_chat.py` |
-| `BFACW_OT_chat_capture_screen` | `bfacw.chat_capture_screen` | Capture Screen | Screenshot the 3D Viewport (or whole window) and attach it | `ui_chat.py` |
+| `BFACW_OT_chat_capture_render` | `bfacw.chat_capture_render` | Render View | Render the 3D Viewport's view (in any window) through a temporary camera -- your own camera is never moved -- or, with no 3D Viewport open, the scene's camera; and attach it | `ui_chat.py` |
+| `BFACW_OT_chat_capture_screen` | `bfacw.chat_capture_screen` | Capture Screen | Attach part of the screen: click an editor, or drag a rectangle (Enter: the last one, Space: move, Shift: square, Esc: cancel) | `ui_chat.py` |
 | `BFACW_OT_chat_image_drop` | `bfacw.chat_image_drop` | Attach Image to Coworker Chat | Attach the dropped image file to the chat | `ui_chat.py` |
 | `BFACW_OT_copy_message` | `bfacw.copy_message` | Copy Message | Copy this message's content to the clipboard | `ui_chat.py` |
 | `BFACW_OT_mention_search` | `bfacw.mention_search` | @ Mention | Search objects, materials, collections, and more to insert @mention | `ui_chat.py` |
@@ -81,6 +99,7 @@ To use a custom llama.cpp build instead, add its folder to your PATH:
 | `BFACW_OT_agent_start` | `bfacw.agent_start` | Start Coworker | Start the Coworker agent: MCP bridge, MCP server, and LLM backend | `ui_chat.py` |
 | `BFACW_OT_agent_stop` | `bfacw.agent_stop` | Stop Coworker | Stop the Coworker agent and all subprocesses | `ui_chat.py` |
 | `BFACW_OT_agent_restart` | `bfacw.agent_restart` | Restart Coworker | Stop all components and restart the Coworker agent | `ui_chat.py` |
+| `BFACW_OT_plan_execute` | `bfacw.plan_execute` | Carry Out the Plan |  | `ui_chat.py` |
 | `BFACW_OT_session_checkpoint_restore` | `bfacw.session_checkpoint_restore` | Restore | Go back to this checkpoint. The current conversation is saved as a checkpoint first, so nothing is lost | `ui_chat.py` |
 | `BFACW_OT_session_checkpoint_select` | `bfacw.session_checkpoint_select` | Select Checkpoint | Choose this checkpoint as the restore target | `ui_chat.py` |
 | `BFACW_OT_session_memory_view_edit` | `bfacw.session_memory_view_edit` | Apply Memory | Write the edited session memory block to the store, or reload it into the editor when the box is left empty | `ui_chat.py` |

@@ -9,7 +9,7 @@ Available tools for the AI agent
 
 ## Overview
 
-The MCP server provides **41 tools** that the AI agent can use to interact with Blender. These are organized into categories based on their purpose.
+The MCP server provides **45 tools** that the AI agent can use to interact with Blender. These are organized into categories based on their purpose.
 
 ---
 

@@ -2,14 +2,14 @@
 
 # Preferences Reference
 
-All 64 configurable properties
+All 76 configurable properties
 
 
 ---
 
 ## Summary
 
-The add-on exposes **64 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
+The add-on exposes **76 configurable properties** through the `_BFACW_Preferences` class, organized across 4 tabs.
 
 
 ---
@@ -75,7 +75,7 @@ The add-on exposes **64 configurable properties** through the `_BFACW_Preference
 | `timer_interval_active` | `FloatProperty` | Timer Interval | Seconds between queue polling ticks in interactive mode |
 | `timer_interval_idle` | `FloatProperty` | Timer Interval Idle | Seconds between queue polling ticks while idle (no pending work) |
 | `timer_interval_idle_delay` | `FloatProperty` | Idle Delay | Seconds of inactivity before switching to the idle polling interval |
-| `operating_mode` | `EnumProperty` | Operating Mode | Select how the Coworker agent connects to an LLM. |
+| `operating_mode` | `EnumProperty` | Operating Mode | Where the chat and the model run (stop Coworker to switch) |
 | `agent_autostart` | `BoolProperty` | Auto-Start Coworker |  |
 | `port_offset` | `IntProperty` | Port Offset | Offset added to all default ports (bridge: 9876, MCP: 9191, LLM: 8081). |
 | `bridge_port` | `IntProperty` | Bridge Port | Override the bridge server port. 0 = use default (9876) + offset |

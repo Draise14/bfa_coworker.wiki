@@ -2,116 +2,103 @@
 
 # Quick Start
 
-Get up and running in 3 steps
+From download to your first chat (Coworker 1.1.40)
 
 
 ---
 
-## 📥 Step 1: Install the Add-on
+## 📥 Step 1: Install
 
-1. Download the latest release (`bfa_coworker-1.1.37.zip`) from the [releases page](https://github.com/bforartists/bfa_coworker/releases).
-2. Open Blender / Bforartists → **Edit** → **Preferences** → **Add-ons**.
-3. Click the **▼** dropdown and choose **Install from Disk...**.
-4. Select the downloaded `.zip` file.
-5. Enable the add-on by checking the checkbox next to **"Coworker"**.
-
-> 📸 **SCREENSHOT NEEDED:** Blender Preferences with Add-ons tab open, showing the Install from Disk dropdown
->
-> - **Where:** Edit → Preferences → Add-ons → ▼ → Install from Disk...
-> - **State:** Preferences window open, Add-ons tab selected, dropdown expanded showing Install option
-> - **Callouts:** 1. Install from Disk button, 2. Search bar, 3. Add-on list
-
+1. Download **[`bfa_coworker_installer.zip`](https://github.com/Draise14/bfa_coworker/releases/latest/download/bfa_coworker_installer.zip)** (always the latest release) — one download, Coworker is inside.
+2. **Drag the zip into Bforartists / Blender** (or Edit → Preferences → Add-ons → **▼** → **Install from Disk...**) and enable **Coworker Installer**.
+3. The installer adds the **Bforartists Coworker** update repository, installs Coworker and
+   enables it. New versions then show up in **Preferences → Get Extensions** like any other
+   extension. More on the [[User-Documentation/Installation|Installation]] page.
 
 ---
 
-## ⚙️ Step 2: Choose Your Operating Mode
+## ⚙️ Step 2: Pick a Mode
 
-You have three options — pick the one that matches how you like to work.
+The **mode switcher** sits at the top of the Coworker panel, in Preferences, and as a menu
+on the chat's mode icon. Pick the one that fits how you like to work:
 
-### 🖥️ Option A: Local LLM (Self-Contained)
+![The mode switcher: Local, Remote and Agent chat in Coworker; Harness drives Blender from another app](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/mode_switcher.png)
 
-Best for privacy and offline use. Requires a compatible GPU with sufficient VRAM.
-
-1. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker**.
-2. The **Operating Mode** selector is at the top — ensure **"Local LLM"** is selected.
-3. Under **"Pick a Model"**, choose a preset matching your hardware:
-   - **Flagship (24 GB+ VRAM)** — Best quality, largest models
-   - **Mid-Range (12-20 GB VRAM)** — Good balance for RTX 4090
-   - **Lightweight (≤ 8 GB VRAM)** — Runs on most GPUs
-4. Click **Download Model** — the add-on downloads the GGUF file and starts llama-server automatically.
-
-> 📸 **SCREENSHOT NEEDED:** Preferences panel showing the Local LLM tab with model presets and Download button
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Local LLM tab
-> - **State:** Local LLM tab selected, model presets visible by category, Download button active
-> - **Callouts:** 1. Operating Mode selector, 2. Model preset buttons, 3. Download button, 4. Progress bar area
+*The mode switcher: Local, Remote and Agent chat in Coworker; Harness drives Blender from another app*
 
 
-### ☁️ Option B: Remote API
+| Mode | You chat in | The work is done by | Best for |
+|---|---|---|---|
+| 🖥️ **Local** | Coworker | A model on your own GPU (llama.cpp) | Privacy, offline, no account |
+| ☁️ **Remote** | Coworker | An online model with your API key (OpenRouter, OpenAI, ...) | Top models without a big GPU |
+| 🤖 **Agent** | Coworker | Your agent app: Claude Code, OpenCode, Codex, Gemini, Copilot | Using the subscription you already have |
+| 🔌 **Harness** | Your own app (Claude Desktop, Cursor, VS Code...) | That app | Developers who live in an MCP client |
 
-Best for maximum model quality without local hardware requirements.
+### 🖥️ Local
 
-1. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker**.
-2. Set **Operating Mode** to **"Remote API"**.
-3. Select a **Provider** (e.g., OpenRouter).
-4. Enter your **API Key**.
-5. Enter a **Model Name** (e.g., `openai/gpt-4o`) or click **Browse Models**.
-6. Click **Test Connection** to verify.
+1. Choose **Local** and open **Local Settings**.
+2. If llama-server isn't found, click **Download** next to it (you can pick the GPU backend: CUDA, Vulkan or CPU).
+3. Pick a model preset for your hardware (Flagship 24 GB+, Mid-Range 12–20 GB,
+   Lightweight ≤ 8 GB), click **Download Model**, then **Start**.
 
-> 📸 **SCREENSHOT NEEDED:** Preferences panel showing the Remote API tab with provider selector and API key field
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Remote API tab
-> - **State:** Remote API tab selected, OpenRouter provider chosen, API key field filled, Test Connection visible
-> - **Callouts:** 1. Provider dropdown, 2. API URL field, 3. API Key field (masked), 4. Model name, 5. Test Connection button
+Details: [[User-Documentation/Local-LLM-Setup|Local LLM Setup]].
 
+### ☁️ Remote
 
-### 🔌 Option C: External Harness
+1. Choose **Remote**, pick a **Provider** (e.g. OpenRouter) and paste your **API Key**.
+2. Enter a model (**Refresh** lists the provider's models) and press **Test Connection**.
 
-Best if you already use an MCP-capable client (Claude Desktop, Claude Code, Codex,
-Cursor, Windsurf, Cline, OpenCode, Freebuff, …). Blender becomes a tool inside that client —
-the add-on runs no LLM of its own.
+Details: [[User-Documentation/Remote-API-Setup|Remote API Setup]].
 
-1. Go to **Edit** → **Preferences** → **Add-ons** → **Coworker**.
-2. Set **Operating Mode** to **"External Harness"**.
-3. In the **Advanced** tab, pick your client in the **Harness Preset** dropdown.
-4. Click **Copy MCP Config** — a ready-to-paste JSON config is copied to your clipboard.
-5. Paste it into your client's config file and **fully restart** the client.
-6. In Blender, click **Start Bridge** (or enable Auto-Start). The status should read
-   `External Harness — Bridge on port 9876`.
+### 🤖 Agent
 
-> 📖 Full per-client instructions live on the [[User-Documentation/External-Harness|External Harness]] page.
+1. Choose **Agent** and pick your agent. The setup row shows if it's installed, its
+   version and whose account it uses; **Install** is one click (Node.js needed for most).
+2. Log in once in the agent's own app, as the hint says.
 
-> 📸 **SCREENSHOT NEEDED:** Advanced preferences showing External Harness mode, the Harness Preset dropdown, and Copy MCP Config
->
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Advanced tab
-> - **State:** External Harness operating mode selected, harness preset chosen, Copy MCP Config button visible
-> - **Callouts:** 1. Operating Mode selector, 2. Harness Preset dropdown, 3. Use Blender's Python toggle, 4. Copy MCP Config button
+Details: [[User-Documentation/External-Agent|External Agent]].
 
+### 🔌 Harness
+
+1. Choose **Harness**, then in *Advanced → MCP Server* pick your app and press
+   **Add to** your app (or **Copy MCP Config** and paste it yourself). Restart that app.
+2. Press **Start Bridge** on the chat's card.
+
+Details: [[User-Documentation/External-Harness|External Harness]].
 
 ---
 
 ## 💬 Step 3: Start Chatting
 
-1. Open the **3D Viewport**.
-2. Press **N** to open the sidebar.
-3. Click the **Coworker** tab.
-4. Type your message in the input field and press **Send** (or Ctrl+Enter).
+Two ways to open the chat — both show the same conversation:
 
-> 💡 This add-on is developed primarily for **Bforartists** ([github.com/Bforartists/Bforartists](https://github.com/Bforartists/Bforartists)), a fork of Blender with an artist-friendly UI. It also works with official Blender.
+- **The Coworker editor:** change any area's *Editor Type* to **Coworker** (next to the node
+  editors) for a full-size chat. **Open Coworker Editor** (the button on the sidebar chat) opens it in its own window.
+- **The sidebar:** press **N** in the 3D View, a Node editor, the Sequencer, the Image
+  Editor, the Text Editor and more, and click the **Coworker** tab. A message sent from an
+  editor tells Coworker what that editor shows.
 
-> 📸 **SCREENSHOT NEEDED:** 3D Viewport with Coworker chat panel open, showing a conversation in progress
->
-> - **Where:** 3D Viewport → Sidebar (N key) → Coworker tab
-> - **State:** Blender with a 3D scene, chat panel showing user message and agent response with tool results
-> - **Callouts:** 1. Chat input field, 2. Send button, 3. Conversation history, 4. Agent status indicator, 5. Mode toggle
+Then press **Start**, type, and press **Enter** (Shift+Enter adds a line, **@** mentions an
+object or material).
+
+![The Coworker editor: a full-size chat in your theme](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/coworker_editor.png)
+
+*The Coworker editor: a full-size chat in your theme*
 
 
 ---
 
-## 📚 Next Steps
+## ✨ Try These
 
-- Explore the [[User-Documentation/Configuration|Configuration]] page for detailed settings
-- Learn about the [[User-Documentation/Chat-Interface|Chat Interface]] features
-- Set up [[User-Documentation/Local-LLM-Setup|Local LLM]] or [[User-Documentation/Remote-API-Setup|Remote API]] in depth
-- Connect an external client via [[User-Documentation/External-Harness|External Harness]]
-- Check [[User-Documentation/Troubleshooting|Troubleshooting]] or [[User-Documentation/Harness-Troubleshooting|Harness Troubleshooting]] if you run into issues
+- **Right-click any setting → Explain This.** Coworker tells you what it does, without
+  changing anything.
+- **Right-click a text field, a text object or a text strip → Translate...**
+- **Plan mode** next to *Coworker* and *Ask*: get a step plan first, then **Carry Out the
+  Plan**.
+- **Undo a whole turn** with the Undo button on the last reply.
+
+More: [[User-Documentation/Chat-Interface|Chat Interface]] ·
+[[User-Documentation/Explain-and-Translate|Explain & Translate]] ·
+[[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
+
+> 💡 Coworker is developed for **[Bforartists](https://github.com/Bforartists/Bforartists)**, the artist-friendly Blender fork, and also works with official Blender.

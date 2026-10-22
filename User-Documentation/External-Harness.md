@@ -18,7 +18,7 @@ You keep your favourite client and its model; Blender becomes one more tool it c
 |---|---|---|
 | **LLM** | Managed by the add-on | Your external MCP client |
 | **MCP server** | Managed as a subprocess by the add-on | Launched by the external client (`python -m blmcp --transport stdio`) |
-| **In-Blender chat UI** | Used | Not used — chat happens in the external client |
+| **In-Blender chat UI** | Used | A card: Start / Stop Bridge, Copy Config, Configure, and the live **activity view** |
 | **Bridge server** | Running | Running (the external client talks to it through the MCP server) |
 | **Best for** | Artists who want everything in Blender | Developers already living in an MCP-capable client |
 
@@ -39,20 +39,55 @@ graph LR
 4. Click **Copy MCP Config** to copy the ready-made JSON to your clipboard.
 5. Paste it into your client's config file (see the per-preset locations below) and
    **fully restart** the client.
-6. In Blender, start the **Bridge** (chat panel → *Start Bridge*, or enable Auto-Start).
-   The status should read `External Harness — Bridge on port 9876`.
+6. In Blender, start the **Bridge**: pick **Harness** in the mode switcher, then press
+   **Start Bridge** on the chat's card (or enable Auto-Start). The status should read
+   `External Harness — Bridge on port 9876`.
+
+> 💡 **Easier:** *Preferences → Coworker → Advanced → MCP Server* has **Add to** *your app*
+> for Claude Desktop, Claude Code, Cursor, Windsurf, Codex, OpenCode and VS Code: it writes
+> the entry into that app's own settings (keeping your other settings, with a backup), and
+> **Test Config** checks what the app will really run.
 
 > 💡 The generated config embeds the full path to **Blender's bundled Python** with
 > `PYTHONPATH` pointing at the add-on's vendored dependencies, so no
 > `pip install` is required. Toggle **Use Blender's Python** off in preferences if
 > you would rather use a system Python that has `bfa-coworker-mcp` installed.
 
-> 📸 **SCREENSHOT NEEDED:** Advanced preferences showing the Operating Mode selector, Harness Preset dropdown, and Copy MCP Config button
+> 📸 **SCREENSHOT NEEDED:** Advanced preferences: the Harness Preset, Add to (your app), Test Config and Copy MCP Config
 >
-> - **Where:** Edit → Preferences → Add-ons → Coworker → Advanced tab
-> - **State:** External Harness operating mode selected, harness preset chosen, Copy MCP Config button visible
-> - **Callouts:** 1. Operating Mode selector, 2. Harness Preset dropdown, 3. Use Blender's Python toggle, 4. Copy MCP Config button
+> - **Where:** Edit → Preferences → Add-ons → Coworker → Advanced tab → MCP Server
+> - **State:** External Harness mode selected, harness preset chosen
+> - **Callouts:** 1. Mode switcher, 2. Harness Preset dropdown, 3. Add to (your app) / Test Config, 4. Copy MCP Config
 
+
+---
+
+## 👀 See What Your App Does in Blender
+
+In External Harness mode the chat lives in the other app, so Coworker shows an
+**activity view** on its card instead: every tool call the app made in Blender, live,
+with the tool, its input, ok / error / waiting, how long it took and a short preview.
+**Copy Log** copies the whole list for a bug report.
+
+> 📸 **SCREENSHOT NEEDED:** The External Harness card with the live activity view
+>
+> - **Where:** Coworker editor (or the 3D View sidebar → Coworker tab) in Harness mode
+> - **State:** Bridge running, a client has made a few tool calls
+> - **Callouts:** 1. Start / Stop Bridge, 2. Copy Config / Configure, 3. Activity list (ok / error, time, preview), 4. Copy Log
+
+
+### 🖼️ Images for your app
+
+Drop an image on the Coworker editor (or use the image picker in its **Attach** toolshelf).
+Your app reads it with the `get_attached_image` tool — handy for "make it look like this".
+
+### 🔒 Session token
+
+Coworker's local servers only run requests that carry your private session token (a small
+file only your own programs can read). The config Coworker writes for your app sends it
+for you, so nothing changes for you. A tool of your own that can't send it? Turn off
+*Preferences → Coworker → Advanced → Bridge Server → Require Session Token* (not
+recommended) — see [[User-Documentation/Permissions-and-Safety|Permissions & Safety]].
 
 ---
 
@@ -60,15 +95,16 @@ graph LR
 
 | Harness | Open Source | Config Key | Description |
 | --- | --- | --- | --- |
-| **Claude Desktop** | ❌ No | `"mcpServers"` | Anthropic's desktop app -- the original MCP client. Free desktop app for Windows, macOS, Linux. |
-| **Claude Code** | ❌ No | `"mcpServers"` | Anthropic's terminal harness -- #1 in every 2026 ranking. Richest hook/delegation surface. |
-| **Codex CLI** | ✅ Yes | `"mcpServers"` | OpenAI's open-source coding agent (Apache 2.0, 92K+ stars). Terminal-first with desktop app. |
-| **Cursor** | ❌ No | `"servers"` | Most popular IDE harness. VS Code fork with native agent mode and MCP support. |
-| **Windsurf** | ❌ No | `"servers"` | IDE-native harness with Cascade agent flow. MCP support for external tools. |
-| **Cline** | ✅ Yes | `"servers"` | Open-source VS Code extension (Apache 2.0, 63K+ stars). Deep MCP integration, 8M+ developers. |
-| **OpenCode** | ✅ Yes | `"mcpServers"` | #1 open-source harness (MIT, 176K+ stars). Terminal TUI, desktop app, or IDE-embedded. |
-| **Freebuff** | ✅ Yes | `"mcpServers"` | Freebuff agent client - configure via its MCP settings UI or harness chat; no config-file hunting needed. |
-| **Generic STDIO** | ❌ No | `raw command block` | Fallback config for any MCP-compatible client not listed above. |
+| **Claude Desktop** | ❌ No | `"mcpServers"` | Anthropic's desktop app for Windows and macOS. |
+| **Claude Code** | ❌ No | `"mcpServers"` | Anthropic's coding agent: terminal CLI, plus VS Code and JetBrains extensions. |
+| **Codex CLI** | ✅ Yes | `"mcpServers"` | OpenAI's open-source coding agent for the terminal. |
+| **Cursor** | ❌ No | `"servers"` | AI code editor (VS Code fork) with agent mode and MCP support. |
+| **Windsurf** | ❌ No | `"servers"` | IDE with the Cascade agent (now documented as Devin Desktop). |
+| **Cline** | ✅ Yes | `"servers"` | Open-source coding agent extension for VS Code and JetBrains. |
+| **OpenCode** | ✅ Yes | `"mcpServers"` | Open-source coding agent: terminal TUI, desktop app, or IDE. |
+| **VS Code (Copilot)** | ❌ No | `"mcpServers"` | VS Code's built-in MCP support for agent mode. |
+| **Freebuff (unverified)** | ✅ Yes | `"mcpServers"` | Freebuff agent client -- no public MCP docs found; format unverified. |
+| **Generic STDIO** | ❌ No | `raw command block` | Common mcpServers format for any MCP client not listed above. |
 
 ---
 
@@ -114,205 +150,218 @@ After generation it is wrapped as:
 
 ### Claude Desktop
 
-Anthropic's desktop app -- the original MCP client. Free desktop app for Windows, macOS, Linux.
+Anthropic's desktop app for Windows and macOS.
 
 - **Identifier:** `claude_desktop`
 - **Config format:** `"mcpServers"`
 - **Open source:** ❌ No
-- **Docs:** <https://modelcontextprotocol.io/quickstart/user>
+- **Docs:** <https://modelcontextprotocol.io/docs/develop/connect-local-servers>
 
 **Config file location:**
 
 ```
 Windows: %APPDATA%\Claude\claude_desktop_config.json
+  (some installs: %LOCALAPPDATA%\Claude-Data\claude_<id>\claude_desktop_config.json)
 macOS: ~/Library/Application Support/Claude/claude_desktop_config.json
-Linux: ~/.config/Claude/claude_desktop_config.json
 ```
 
 **Setup steps:**
 
-1. Open Claude Desktop -> Settings -> Developer -> Edit Config
-2. Paste the config into the JSON editor and save
-3. Restart Claude Desktop completely (File -> Exit, then re-open)
-4. You should see a hammer icon in the chat input -- tools are ready
+1. Quit Claude Desktop fully (File -> Exit) -- it rewrites its config while running
+2. Click 'Add to Claude Desktop', or open Settings -> Developer -> Edit Config and merge the copied entry
+3. Reopen Claude Desktop
+4. Check the server under the + menu -> Connectors
 
-> 💬 **Pasting the config:** Claude Desktop has no chat-paste flow - paste into the config file (Edit Config) instead.
-
-> ⚠️ **Note:** Claude Desktop must be fully restarted after config changes. A window close is not enough on some OS versions.
+> ⚠️ **Note:** Claude Desktop must be fully quit and reopened after config changes.
 
 ---
 
 ### Claude Code
 
-Anthropic's terminal harness -- #1 in every 2026 ranking. Richest hook/delegation surface.
+Anthropic's coding agent: terminal CLI, plus VS Code and JetBrains extensions.
 
 - **Identifier:** `claude_code`
 - **Config format:** `"mcpServers"`
 - **Open source:** ❌ No
-- **Docs:** <https://docs.anthropic.com/en/docs/claude-code/overview>
+- **Docs:** <https://code.claude.com/docs/en/mcp>
 
 **Config file location:**
 
 ```
-CLAUDE.md project file or ~/.claude/claude_desktop_config.json
+User scope (all projects): ~/.claude.json  (Windows: %USERPROFILE%\.claude.json)
+Project scope: .mcp.json in the folder you open with Claude Code
 ```
 
 **Setup steps:**
 
-1. Install Claude Code: npm install -g @anthropic/claude-code
-2. Create or edit ~/.claude/claude_desktop_config.json
-3. Paste the config into the mcpServers section
-4. Run claude in your terminal -- tools will auto-discover
+1. Click 'Add to Claude Code' -- it writes the server into ~/.claude.json
+2. Or: save the copied config as .mcp.json in your project folder
+3. Restart Claude Code (CLI: exit and re-run claude; VS Code: reload the window)
+4. Run /mcp in Claude Code -- bfa-coworker should show as connected
 
-> 💬 **Pasting the config:** Claude Code: run /mcp in the chat to add the server interactively, or use `claude mcp add --transport stdio` in a terminal.
+> 💬 **Pasting the config:** Claude Code: /mcp only lists servers that are already configured -- use 'Add to Claude Code' or a .mcp.json file to add one.
 
-> ⚠️ **Note:** Claude Code reads MCP config from the same claude_desktop_config.json as Claude Desktop.
+> ⚠️ **Note:** Claude Code does NOT read claude_desktop_config.json -- a server set up for Claude Desktop is invisible to it.
 
 ---
 
 ### Codex CLI
 
-OpenAI's open-source coding agent (Apache 2.0, 92K+ stars). Terminal-first with desktop app.
+OpenAI's open-source coding agent for the terminal.
 
 - **Identifier:** `codex`
 - **Config format:** `"mcpServers"`
 - **Open source:** ✅ Yes
-- **Docs:** <https://github.com/openai/codex>
+- **Docs:** <https://learn.chatgpt.com/docs/extend/mcp?surface=cli>
 
 **Config file location:**
 
 ```
-~/.codex/config.json  (or project-level codex.json)
+~/.codex/config.toml  (or .codex/config.toml in a trusted project) -- TOML, not JSON
 ```
 
 **Setup steps:**
 
-1. Install Codex CLI: pip install codex-cli  (or npm install -g @openai/codex)
-2. Create ~/.codex/config.json with the config below
-3. Run codex in your terminal
-4. Verify tools: ask Codex to list available MCP tools
+1. Click 'Add to Codex CLI', or paste the copied TOML into ~/.codex/config.toml
+2. Or run: codex mcp add bfa-coworker --env BFACW_PORT=<port> -- <command> <args>
+3. Start codex in your terminal
+4. Run codex mcp list to confirm bfa-coworker is listed
 
-> 💬 **Pasting the config:** Codex: use `codex mcp add` in a terminal - there is no chat-paste flow.
-
-> ⚠️ **Note:** Codex uses the OpenAI Agents SDK. The python command must have blmcp and its deps available.
+> ⚠️ **Note:** Codex reads TOML: each server is a [mcp_servers.<name>] table.
 
 ---
 
 ### Cursor
 
-Most popular IDE harness. VS Code fork with native agent mode and MCP support.
+AI code editor (VS Code fork) with agent mode and MCP support.
 
 - **Identifier:** `cursor`
 - **Config format:** `"servers"`
 - **Open source:** ❌ No
-- **Docs:** <https://docs.cursor.com/advanced/mcp>
+- **Docs:** <https://cursor.com/docs/context/mcp>
 
 **Config file location:**
 
 ```
-~/.cursor/mcp.json  (or .cursor/mcp.json in project root)
+Global: ~/.cursor/mcp.json   Project: .cursor/mcp.json
 ```
 
 **Setup steps:**
 
-1. Open Cursor -> Settings -> Features -> MCP Servers
-2. Click 'Add New MCP Server' and paste the config
-3. Or manually edit ~/.cursor/mcp.json
-4. Restart Cursor -- the agent will auto-discover Blender tools
+1. Click 'Add to Cursor', or merge the copied entry into ~/.cursor/mcp.json
+2. Restart Cursor
+3. Open Customize in the sidebar and check that bfa-coworker is enabled
 
-> 💬 **Pasting the config:** Cursor: paste the config into Settings > Features > MCP Servers (Add New MCP Server accepts the JSON directly), or edit the file below.
-
-> ⚠️ **Note:** Cursor's MCP config format uses 'servers' key (not 'mcpServers'). The config below uses the correct format.
+> ⚠️ **Note:** Cursor uses the mcpServers key with type: stdio.
 
 ---
 
 ### Windsurf
 
-IDE-native harness with Cascade agent flow. MCP support for external tools.
+IDE with the Cascade agent (now documented as Devin Desktop).
 
 - **Identifier:** `windsurf`
 - **Config format:** `"servers"`
 - **Open source:** ❌ No
-- **Docs:** <https://docs.windsurf.com/mcp>
+- **Docs:** <https://docs.devin.ai/desktop/cascade/mcp>
 
 **Config file location:**
 
 ```
-~/.codeium/windsurf/mcp_config.json
+Current: %APPDATA%\devin\mcp_config.json (Windows), ~/.config/devin/mcp_config.json
+Older Windsurf: ~/.codeium/windsurf/mcp_config.json
 ```
 
 **Setup steps:**
 
-1. Create ~/.codeium/windsurf/mcp_config.json
-2. Paste the config below into the file
-3. Restart Windsurf completely
-4. The Cascade agent will have access to Blender tools
+1. In Cascade, open ... -> MCPs -> Open MCP config file once (creates it)
+2. Click 'Add to Windsurf', or merge the copied entry into that file
+3. Restart Windsurf / Devin Desktop
 
-> 💬 **Pasting the config:** Windsurf: paste the config into the Cascade chat - it adds the MCP server automatically.
-
-> ⚠️ **Note:** Windsurf uses the same MCP config format as VS Code. Config file is auto-created on first launch.
+> ⚠️ **Note:** Cascade servers are added by editing mcp_config.json; there is no chat-paste or one-click install.
 
 ---
 
 ### Cline
 
-Open-source VS Code extension (Apache 2.0, 63K+ stars). Deep MCP integration, 8M+ developers.
+Open-source coding agent extension for VS Code and JetBrains.
 
 - **Identifier:** `cline`
 - **Config format:** `"servers"`
 - **Open source:** ✅ Yes
-- **Docs:** <https://github.com/cline/cline>
+- **Docs:** <https://docs.cline.bot/mcp/configuring-mcp-servers>
 
 **Config file location:**
 
 ```
-~/.vscode/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json
+IDE: MCP Servers icon -> Configure -> 'Configure MCP Servers' opens cline_mcp_settings.json
+CLI: ~/.cline/data/settings/cline_mcp_settings.json
 ```
 
 **Setup steps:**
 
-1. Install Cline from VS Code Marketplace
-2. Open Cline settings -> MCP Servers -> Add Server
-3. Paste the config into the JSON editor
-4. Restart VS Code -- Cline will connect to Blender's bridge
+1. Click the MCP Servers icon in Cline's toolbar
+2. Open the Configure tab and click 'Configure MCP Servers'
+3. Merge the copied entry into mcpServers and save
 
-> 💬 **Pasting the config:** Cline: use Paste Configuration in the MCP Servers settings (VS Code extension panel).
-
-> ⚠️ **Note:** Cline has a permission-gated tool model -- you approve each Blender operation by default.
+> ⚠️ **Note:** Cline asks you to approve each tool call unless you add it to autoApprove.
 
 ---
 
 ### OpenCode
 
-#1 open-source harness (MIT, 176K+ stars). Terminal TUI, desktop app, or IDE-embedded.
+Open-source coding agent: terminal TUI, desktop app, or IDE.
 
 - **Identifier:** `opencode`
 - **Config format:** `"mcpServers"`
 - **Open source:** ✅ Yes
-- **Docs:** <https://github.com/sst/opencode>
+- **Docs:** <https://opencode.ai/docs/mcp-servers/>
 
 **Config file location:**
 
 ```
-~/.config/opencode/mcp.json  (or project-level opencode.json)
+Global: ~/.config/opencode/opencode.json   Project: opencode.json
 ```
 
 **Setup steps:**
 
-1. Install OpenCode: pip install opencode  (or npm install -g opencode)
-2. Create ~/.config/opencode/mcp.json with the config below
-3. Run opencode in your terminal
-4. OpenCode auto-discovers MCP tools on startup
+1. Install: npm install -g opencode-ai  (or see the install docs)
+2. Click 'Add to OpenCode', or merge the copied mcp entry into opencode.json
+3. Start opencode
+4. Run opencode mcp list to confirm bfa-coworker is listed
 
-> 💬 **Pasting the config:** OpenCode: paste the config into the OpenCode TUI - it configures the MCP server automatically (or use `opencode mcp add` in a terminal).
-
-> ⚠️ **Note:** OpenCode supports 75+ LLM providers. Point it at any OpenAI-compatible endpoint.
+> ⚠️ **Note:** OpenCode uses its own schema: mcp -> {type: local, command: [...], environment}.
 
 ---
 
-### Freebuff
+### VS Code (Copilot)
 
-Freebuff agent client - configure via its MCP settings UI or harness chat; no config-file hunting needed.
+VS Code's built-in MCP support for agent mode.
+
+- **Identifier:** `vscode`
+- **Config format:** `"mcpServers"`
+- **Open source:** ❌ No
+- **Docs:** <https://code.visualstudio.com/docs/copilot/customization/mcp-servers>
+
+**Config file location:**
+
+```
+Workspace: .vscode/mcp.json   User: run 'MCP: Open User Configuration'
+```
+
+**Setup steps:**
+
+1. Run 'MCP: Open User Configuration' from the Command Palette (or create .vscode/mcp.json)
+2. Merge the copied entry into the servers section and save
+3. Start the server from the MCP list (MCP: List Servers)
+
+> ⚠️ **Note:** VS Code uses the servers key (not mcpServers).
+
+---
+
+### Freebuff (unverified)
+
+Freebuff agent client -- no public MCP docs found; format unverified.
 
 - **Identifier:** `freebuff`
 - **Config format:** `"mcpServers"`
@@ -321,25 +370,22 @@ Freebuff agent client - configure via its MCP settings UI or harness chat; no co
 **Config file location:**
 
 ```
-Location varies by Freebuff version and install - the MCP/agent settings UIor harness chat flow is the recommended way to add the server.
+Unknown -- use Freebuff's MCP / tools settings.
 ```
 
 **Setup steps:**
 
-1. Open Freebuff settings and find the MCP / tools / agent servers section
-2. Add a new MCP server and paste the config below
-3. Or paste the config into the Freebuff harness chat and confirm the setup
-4. Restart or reload Freebuff so the new tools are picked up
+1. Open Freebuff's MCP / tools settings
+2. Add a new stdio server using the copied command, args and env
+3. Restart Freebuff
 
-> 💬 **Pasting the config:** Freebuff: paste the config into the harness chat or the MCP settings UI - it registers the server for you.
-
-> ⚠️ **Note:** Freebuff accepts the Claude Desktop format (mcpServers key). Prefer the settings UI or chat flow - file locations vary per system.
+> ⚠️ **Note:** The copied config uses the common mcpServers format; we couldn't confirm Freebuff reads it.
 
 ---
 
 ### Generic STDIO
 
-Fallback config for any MCP-compatible client not listed above.
+Common mcpServers format for any MCP client not listed above.
 
 - **Identifier:** `generic`
 - **Config format:** `raw command block`
@@ -348,24 +394,23 @@ Fallback config for any MCP-compatible client not listed above.
 **Config file location:**
 
 ```
-Varies by client -- check your harness documentation for MCP stdio config format.
+Varies by client -- check its documentation for MCP stdio servers.
 ```
 
 **Setup steps:**
 
-1. Find where your MCP client stores its config file
-2. Paste the generic config below into the mcpServers section
+1. Find where your MCP client stores its servers
+2. Merge the copied bfa-coworker entry into it (rename the top key if your client uses another one)
 3. Restart your MCP client
-4. If tools don't appear, check the troubleshooting guide
 
-> ⚠️ **Note:** The generic config uses the Claude Desktop format (mcpServers key). Adjust the key name if your client uses a different schema.
+> ⚠️ **Note:** The command, args and env are what every stdio client needs, whatever its key names.
 
 
 ---
 
 ## 🔁 Switching Between Modes
 
-You can leave the bridge running and switch **Operating Mode** at any time:
+Stop Coworker first, then pick another mode in the mode switcher:
 
 - **External Harness → Local LLM / Remote API**: the add-on starts managing the
   MCP server itself again.

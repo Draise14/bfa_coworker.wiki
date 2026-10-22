@@ -9,21 +9,35 @@ How the Coworker system works
 
 ## System Overview
 
-The Coworker add-on is a **3-component system** that enables AI-powered interaction with **Blender / Bforartists**:
+Coworker is a **Blender / Bforartists add-on**, an **MCP server** and an optional **model**
+(local, remote, or an agent app). Since 1.1.40 every way of answering — the four
+operating modes — runs behind one **engine seam**, so the chat, plan, questions,
+permissions and Revert work the same everywhere.
 
 ```mermaid
 graph TB
     subgraph "Blender Process"
-        A[Chat Panel<br/>ui_chat.py] --> B[Agent Controller<br/>agent_controller.py]
-        B --> C[Bridge Server<br/>mcp_to_blender_server.py]
-        B --> D[LLM Manager<br/>llm_manager.py]
-        D --> E[llama-server<br/>Local LLM]
-        B --> F[Remote API<br/>OpenAI/OpenRouter]
+        UI[Chat UI<br/>ui_gpu/ + ui_chat.py] --> CS[Chat state<br/>chat_state.py]
+        UI --> ENG[Engine seam<br/>engine.py]
+        ENG --> LE[LoopEngine<br/>engine_loop.py]
+        ENG --> AE[AcpEngine<br/>engine_acp.py]
+        LE --> AC[Agent Controller<br/>agent_controller.py]
+        AC --> LM[LLM Manager<br/>llm_manager.py]
+        LM --> LS[llama-server<br/>Local LLM]
+        AC --> RA[Remote API<br/>OpenAI-compatible]
+        AE --> ACP[ACP client<br/>acp_client.py]
+        ENG -.events.-> CS
+        BR[Bridge Server<br/>mcp_to_blender_server.py]
+        BR --> RS[Risky steps / approvals<br/>risky_steps.py, approvals.py]
+    end
+
+    subgraph "Agent app process (External Agent)"
+        AG[Claude Code / OpenCode /<br/>Codex / Gemini / Copilot]
     end
 
     subgraph "MCP Server Process"
         G[MCP Server<br/>blmcp/ FastMCP]
-        G --> H[41 Tools<br/>Scene, Render, Docs...]
+        G --> H[45 Tools<br/>Scene, Render, Docs...]
     end
 
     subgraph "External Harness Clients"
@@ -32,9 +46,11 @@ graph TB
         K[Codex / OpenCode / Generic]
     end
 
-    C <-->|TCP :9876| G
-    B -->|HTTP :9191| G
-    F -->|HTTPS| L[Cloud API]
+    ACP <-->|ACP: JSON-RPC over stdio| AG
+    AG -->|stdio MCP| G
+    AC -->|HTTP :9191 + token| G
+    G <-->|TCP :9876 + token| BR
+    RA -->|HTTPS| CL[Cloud API]
     I -->|stdio| G
     J -->|stdio| G
     K -->|stdio| G
@@ -46,98 +62,150 @@ graph TB
 
 ### 1. Blender Add-on (`addon/bfa_coworker/`)
 
-Runs inside Blender / Bforartists' Python environment. Provides:
+Runs inside Blender / Bforartists' Python. The main pieces:
 
-- **Chat Panel** (`ui_chat.py`) — In-Blender UI for conversation
-- **Agent Controller** (`agent_controller.py`) — Orchestrates LLM conversations, manages MCP server, handles tool calls
-- **Bridge Server** (`mcp_to_blender_server.py`) — TCP socket server that receives Python code from the MCP server and executes it in Blender
-- **LLM Manager** (`llm_manager.py`) — Downloads and manages local LLM models, starts/stops llama-server
-- **Preferences** (`preferences.py`) — All user-configurable settings across 4 tabs
+| Area | Modules | What it does |
+|------|---------|--------------|
+| **Chat UI** | `ui_gpu/` (style, layout, input box, chat view, render, surface), `ui_chat.py`, `chat_editor.py` | The GPU-drawn, theme-matched chat: the **Coworker editor** and the compact **sidebar chat** in every editor. `ui_chat.py` also keeps the Classic panels, popovers and operators |
+| **Engine seam** | `engine.py` | `AgentEvent`, `EventBus` (thread-safe; merges stream chunks), `TurnRecord`, `Engine` protocol, `FakeEngine` for tests. bpy-free |
+| **Local / Remote engine** | `engine_loop.py` (`LoopEngine`), `agent_controller.py`, `llm_transport.py`, `llm_manager.py` | Our own turn loop: prompt, tool calls through MCP, streaming, plan, compaction. `LoopEngine` owns the worker thread, Queue hand-off and Stop |
+| **External Agent engine** | `engine_acp.py` (`AcpEngine`), `acp_client.py`, `acp_presets.py` | Starts the agent app, talks ACP, hands it Coworker's MCP server, relays its permission requests to the approval card, resumes sessions |
+| **Chat state** | `chat_state.py` (`ChatStateApplier`), `chat_turns.py`, `chat_history.py` | Writes engine events into the same message shapes our loop writes, so every engine draws the same; one file per chat plus an index (History) |
+| **Safety** | `approvals.py`, `risky_steps.py`, `session_identity.py`, `process_guard.py`, `weak_sandbox.py`, `co_work_guard.py` | Approval cards, risky-step checks at the bridge, session token and per-window session ids, owning and reaping child processes |
+| **Plan & automation** | `goal_plan.py`, `auto_mode.py`, `session_memory.py`, `coworker_api.py` | Goal & Plan, Auto mode, memory and checkpoints, named undo steps and Revert |
+| **Bridge Server** | `mcp_to_blender_server.py`, `execute_*.py`, `deferred_tool.py` | TCP server that runs code from the MCP server on Blender's main thread |
+| **Settings** | `preferences.py`, `shared.py` | All preferences; ports, presets, mode lists |
 
 ### 2. MCP Server (`mcp/blmcp/`)
 
-A separate Python process using the **FastMCP** framework. Provides:
+A separate Python process using **FastMCP**:
 
-- **41 Tools** — Scene inspection, navigation, rendering, assets, node groups, documentation search
-- **Tool Auto-Discovery** — Tools are automatically loaded from the `tools/` directory
-- **Transports** — Stdio for external harness clients, Managed HTTP for the built-in UI, Network HTTP for remote clients
-- **Bundled Documentation** — Full Blender Python API and User Manual as RST resources
+- **45 Tools** — scene inspection, code, rendering, assets, nodes, docs, plus the
+  shared Coworker tools every engine uses: `ask_user`, `update_plan`, `get_scene_digest`,
+  `read_tool_output`, `load_tools`, `get_attached_image`.
+- **Tool auto-discovery** from `tools/`, grouped into **domains**; with tools on demand the
+  agent first sees the basic tools and loads a domain with `load_tools`.
+- **Short tool results** — a result over ~8,000 characters becomes a preview plus a handle
+  that `read_tool_output` reads on.
+- **Transports** — stdio (harness clients and agent apps), managed HTTP (our own loop),
+  network HTTP.
 
 ### 3. Chat Client (`chat_client/`)
 
-A standalone Python chat client for connecting to the MCP server without Blender. Useful for testing and automation.
+A standalone chat client for the MCP server without Blender — handy for tests.
 
 ---
 
 ## Operating Modes
 
-The add-on has three top-level **Operating Modes**, selected in preferences:
+| Mode | Engine | Model | MCP server started by | Chat |
+|------|--------|-------|-----------------------|------|
+| **Local LLM** | `LoopEngine` | llama-server (managed) | the add-on (HTTP) | Coworker's chat |
+| **Remote API** | `LoopEngine` | OpenAI-compatible API | the add-on (HTTP) | Coworker's chat |
+| **External Agent** | `AcpEngine` | the agent app's own model and login | the agent app (stdio, handed over in `session/new`) | Coworker's chat |
+| **External Harness** | — | the outside client's model | the outside client (stdio) | the outside client (Coworker shows a live activity view) |
 
-| Mode | LLM | MCP server | In-Blender chat UI |
-|------|-----|-----------|--------------------|
-| **Local LLM** | llama-server (managed) | Managed subprocess | Yes |
-| **Remote API** | OpenAI-compatible HTTP API | Managed subprocess | Yes |
-| **External Harness** | External MCP client's own model | Launched by the external client (`python -m blmcp --transport stdio`) | No |
+---
 
-In **External Harness** mode the add-on only runs the **bridge server**; the MCP
-server is started by the external client. See the
-[[User-Documentation/External-Harness|External Harness]] page for the supported
-clients and their config formats.
+## The engine seam
+
+```
+ Send / Queue / Stop (chat operators)
+            │
+            ▼
+   Engine.send(Prompt) ──► worker / reader thread ──► EventBus.emit(event)
+                                                          │
+             bpy.app.timers (main thread) ◄── EventBus.drain() (stream chunks merged)
+                        │
+                        ▼
+        ChatStateApplier.apply(events) ──► chat history + live fields ──► GPU chat redraw
+```
+
+- Every engine reports a turn as `AgentEvent`s: text and thought chunks, tool start / end,
+  plan, questions, status, turn end. The chat draws only from the resulting chat state, so
+  it can't tell which engine answered.
+- Engines emit from any thread; the main thread drains and applies. `engine.py`,
+  `engine_loop.py`, `engine_acp.py`, `acp_client.py` and `chat_state.py` are free of
+  `bpy` and unit-tested outside Blender.
+- **External Agent** (`acp_client.AcpClient`): JSON-RPC 2.0, one object per line over the
+  agent's stdin/stdout — `initialize`, `session/new`, `session/load` (resume),
+  `session/prompt`, `session/cancel`. `session/request_permission` goes to the approval
+  card and may be answered later; `fs/*` and `terminal/*` are refused because Coworker never
+  advertises them — the agent works through Coworker's MCP tools.
 
 ---
 
 ## Data Flow
 
-### Conversation Flow
+### Conversation Flow (Local / Remote)
 
 ```
-User Message → Chat Panel → Agent Controller → LLM API
-                                                    │
-                                            ┌───────┴───────┐
-                                            │               │
-                                      Tool Call        Text Response
-                                            │               │
-                                            ▼               ▼
-                                    MCP Server ──→ Bridge Server ──→ Blender
-                                            │                       │
-                                            └── Result ←────────────┘
-                                                    │
-                                                    ▼
-                                            Agent Controller
-                                                    │
-                                                    ▼
-                                            Chat Panel (UI)
+User Message → Chat UI → LoopEngine → Agent Controller → LLM API
+                                                              │
+                                                      ┌───────┴───────┐
+                                                      │               │
+                                                Tool Call        Text Response
+                                                      │               │
+                                                      ▼               ▼
+                                              MCP Server ──→ Bridge Server ──→ Blender
+                                                      │                       │
+                                                      └── Result ←────────────┘
+                                                              │
+                                                              ▼
+                                                   events → Chat state → Chat UI
 ```
 
-1. User types a message in the Chat Panel.
-2. Agent Controller sends the message to the LLM (local or remote).
-3. LLM responds with text and/or tool call requests.
-4. Tool calls are sent to the MCP Server via HTTP.
-5. MCP Server forwards code execution to the Bridge Server via TCP.
-6. Bridge Server executes the code in Blender and returns results.
-7. Results are sent back through the chain to the user.
+### Conversation Flow (External Agent)
+
+```
+User Message → Chat UI → AcpEngine → ACP session/prompt → agent app
+                                                              │
+                                     agent calls Coworker's MCP tools (stdio)
+                                                              │
+                                     MCP Server ──→ Bridge Server ──→ Blender
+                                                              │
+                       session/update (text, thoughts, tool calls, plan) → events → Chat UI
+```
 
 ---
 
 ## Communication Protocols
 
 ### Bridge Server (TCP)
-- **Default Port**: 9876
-- **Protocol**: JSON-over-TCP
-- **Purpose**: Execute Python code in Blender's context
-- **Security**: Localhost only by default
+- **Default Port**: 9876 (plus the port offset; each Blender window gets its own)
+- **Protocol**: JSON-over-TCP; runs code on Blender's main thread
+- **Checks**: the **session token**, the **window's session id** (a request meant for
+  another window is refused), then the approval mode and risky-step check
+- **Security**: localhost only by default
 
 ### MCP Server (HTTP or Stdio)
 - **Default Port**: 9191 (HTTP transport)
-- **Protocol**: HTTP with JSON-RPC (MCP standard) — or JSON-RPC over stdio for harness clients
-- **Purpose**: Tool discovery and invocation
-- **Transport**: **Stdio** for external clients, **HTTP** for the managed/network modes
-- **Launched by**: the add-on (Managed mode) or the external MCP client (harness mode)
+- **Protocol**: JSON-RPC (MCP standard) over HTTP or stdio
+- **Launched by**: the add-on (Local / Remote), the agent app (External Agent) or the outside
+  client (External Harness)
 
 ### LLM Server (HTTP)
 - **Default Port**: 8081
 - **Protocol**: OpenAI-compatible chat completions API
-- **Purpose**: Local LLM inference via llama-server
+
+### ACP (stdio)
+- JSON-RPC 2.0, one object per line, between Coworker and the agent app it started
+
+---
+
+## Session token and window identity
+
+- `session_identity.py` creates a private **session token** (Windows:
+  `%LOCALAPPDATA%\bfa_coworker\session_token`; elsewhere
+  `~/.cache/bfa_coworker/session_token`). The bridge and the MCP server only run requests
+  that carry it (compared with `hmac.compare_digest`), so browser pages can't reach them.
+  *Require Session Token* turns the check off.
+- Each Blender window has a **session id** and its own ports; the MCP server stamps the id
+  into every bridge request and the bridge refuses one meant for another window. Live
+  windows are listed in a small registry so *Status & Diagnostics* can show them.
+- `process_guard.py` records the processes Coworker starts (llama-server, the MCP server,
+  agent apps), ties them to Blender (a Windows job object / Linux parent-death signal) so
+  they close with it, and only ever kills processes it owns.
 
 ---
 
@@ -145,11 +213,15 @@ User Message → Chat Panel → Agent Controller → LLM API
 
 | Decision | Rationale |
 |----------|-----------|
+| **One engine seam** | Every mode gets the same chat, plan, questions, permissions, Revert and benchmarks |
+| **ACP for agent apps** | Use the agent people already have (and their login) without writing an integration per app |
+| **GPU-drawn chat** | Python panels can't pin the input to the bottom, send on Enter or show `@` suggestions while typing; drawn in the theme's own colours and fonts |
 | **Separate MCP process** | Avoids blocking Blender's UI thread during tool execution |
-| **TCP bridge** | Decouples MCP server from Blender's Python environment |
-| **Tool domains** | Keeps context window small by loading only relevant tools |
+| **TCP bridge + session token** | Decouples the MCP server from Blender's Python; only your own programs can use it |
+| **Tool domains / tools on demand** | Keeps the prompt small by loading only relevant tools |
+| **Short tool results** | Big results don't flood the context; the model reads on when it needs to |
 | **Session memory** | Retires old turns into a compact memory block so long conversations survive the context window |
-| **Co-work scene lock** | Temporarily makes agent-created objects un-selectable so the user cannot re-target them mid-turn |
-| **Smart undo** | Tracks entity changes per turn for automatic rollback |
+| **Named undo steps** | Every turn is one *Before …* undo step, so Revert takes the whole turn back |
+| **Co-work scene lock** | Temporarily makes agent-touched objects un-selectable so you can't re-target them mid-turn |
 | **Weak sandbox** | Blocks dangerous operations without full isolation overhead |
-| **Vendored dependencies** | No pip install needed — everything bundled in the addon |
+| **Vendored dependencies** | No pip install needed — everything bundled in the add-on |

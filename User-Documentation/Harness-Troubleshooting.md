@@ -30,10 +30,18 @@ sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 sock.settimeout(5)
 sock.connect(("localhost", 9876))
 
+# The bridge only runs requests with your session token: the file
+# LOCALAPPDATA/bfa_coworker/session_token on Windows,
+# ~/.cache/bfa_coworker/session_token elsewhere.
+import os, pathlib
+base = pathlib.Path(os.environ["LOCALAPPDATA"]) if os.name == "nt" else pathlib.Path.home() / ".cache"
+token = (base / "bfa_coworker" / "session_token").read_text().strip()
+
 request = json.dumps({
     "type": "execute",
     "code": "import bpy; print('Hello from Blender:', bpy.app.version_string)",
     "strict_json": False,
+    "token": token,
 }) + "\0"
 
 sock.sendall(request.encode("utf-8"))
@@ -168,7 +176,7 @@ binary), or set it manually:
 1. Run **Check Status** in Advanced preferences. In harness mode only **Bridge**
    needs to be OK; the MCP and LLM probes report `N/A (harness mode)`.
 2. Drop to the **Generic STDIO** preset to rule out a client-specific format.
-3. Open an issue at <https://github.com/bforartists/bfa_coworker/issues> with:
+3. Open an issue at <https://github.com/Draise14/bfa_coworker/issues> with:
    - your client name and version,
    - the config you are using (redact API keys),
    - the exact error message,

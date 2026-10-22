@@ -2,14 +2,14 @@
 
 # MCP Tools Reference
 
-All 41 MCP tools
+All 45 MCP tools
 
 
 ---
 
 ## Summary
 
-The MCP server provides **41 tools** for interacting with Blender.
+The MCP server provides **45 tools** for interacting with Blender.
 
 | Tool Name | Description | Module |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ The MCP server provides **41 tools** for interacting with Blender.
 | `get_active_node_tree` | Serialize a node tree for the LLM. | `get_active_node_tree.py` |
 | `get_asset_libraries` | List all configured asset libraries in Blender. | `get_asset_libraries.py` |
 | `get_asset_tags` | Get detailed tags and metadata for an asset, including node group editor type. | `get_asset_tags.py` |
+| `get_attached_image` | The image the user attached in Coworker's chat in Blender (dropped, picked, a render or a screen). | `get_attached_image.py` |
 | `get_blendfile_summary_datablocks` | Return a summary of the blend file: data-block counts, active workspace, and render engine. | `get_blendfile_summary_datablocks.py` |
 | `get_blendfile_summary_missing_files` | Report external file references that are missing from disk (images, libraries, fonts, sounds, movie clips, caches, sequences). | `get_blendfile_summary_missing_files.py` |
 | `get_blendfile_summary_of_linked_libraries` | Return a tree of directly and indirectly linked library files. | `get_blendfile_summary_of_linked_libraries.py` |
@@ -33,6 +34,7 @@ The MCP server provides **41 tools** for interacting with Blender.
 | `get_operation_history` | Read the last *count* tool operations from the history log. | `get_operation_history.py` |
 | `get_polyhaven_status` | Check whether the Poly Haven API is accessible. | `get_polyhaven_status.py` |
 | `get_python_api_docs` | Return the Blender Python API docs for *identifier*, or list modules matching a trailing-``*`` discovery pattern. | `get_python_api_docs.py` |
+| `get_scene_digest` | A short summary of the scene (counts, active and selected objects, up to 40 objects) with a ``hash``. Call it first instead of a full listing. | `get_scene_digest.py` |
 | `get_screenshot_of_area_as_image` | Take a screenshot of a single Blender area and return it as a PNG image. | `get_screenshot_of_area_as_image.py` |
 | `get_screenshot_of_window_as_image` | Take a screenshot of the entire Blender window and return it as a PNG image. | `get_screenshot_of_window_as_image.py` |
 | `get_screenshot_of_window_as_json` | Return a JSON description of the Blender window layout, areas, active object, and selection. | `get_screenshot_of_window_as_json.py` |
@@ -44,6 +46,7 @@ The MCP server provides **41 tools** for interacting with Blender.
 | `list_asset_catalogs` | List the catalog/directory structure of asset libraries. | `list_asset_catalogs.py` |
 | `load_asset_in_context` | Load an asset from the asset browser into the current context. | `load_asset_in_context.py` |
 | `place_asset_in_scene` | Place a COLLECTION or OBJECT asset at an explicit world transform. | `place_asset_in_scene.py` |
+| `read_tool_output` | Read more of a long tool result that was shortened. | `read_tool_output.py` |
 | `render_thumbnail_to_path` | Render a small, low-quality thumbnail to *output_path* (temporarily overrides settings). | `render_thumbnail_to_path.py` |
 | `render_viewport_to_path` | Render the current scene to *output_path* using current render settings. | `render_viewport_to_path.py` |
 | `search_api_docs` |  | `search_api_docs.py` |
@@ -53,6 +56,7 @@ The MCP server provides **41 tools** for interacting with Blender.
 | `set_collection_color_tag` | Set the color tag of a collection in the current scene. | `set_collection_color_tag.py` |
 | `setup_pbr_material` | Create a physically-based material with optional Polyhaven textures. | `setup_pbr_material.py` |
 | `three_point_lighting_rig` | Create a three-point lighting rig (key, fill, rim) targeting an object. | `three_point_lighting_rig.py` |
+| `update_plan` | Keep a short step plan for multi-step requests (3+ steps); the user sees it in Coworker's Goal & Plan panel and watches it tick off. | `update_plan.py` |
 | `wire_node_group` | Load a node-group asset and wire it into a target node tree. | `wire_node_group.py` |
 
 ---

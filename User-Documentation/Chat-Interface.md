@@ -2,197 +2,230 @@
 
 # Chat Interface
 
-In-Blender AI Chat Panel
+The Coworker editor, the sidebar chat in every editor, and everything around them
 
 
 ---
 
 ## 💬 Overview
 
-The Coworker chat panel provides an in-Blender interface for interacting with the AI agent. It's available in the **3D Viewport sidebar** and the **Text Editor sidebar**.
+Since 1.1.40 the chat comes in **two sizes that show the same conversation**:
 
-The sidebar is split into four stacked panels, in order:
+| Where | What it is |
+|-------|-----------|
+| **The Coworker editor** | A full-size chat in its own editor. Pick *Coworker* in any area's **Editor Type** menu, or open it from the sidebar chat |
+| **The Coworker tab** | A compact chat in the sidebar (N) of the 3D View and every other editor that has a sidebar |
 
-| Panel | Purpose |
-|-------|---------|
-| **Coworker** | Mode, Start/Stop, status line, input, and the conversation history |
-| **Session** | A one-line summary, with **Context** and **Memory & Checkpoints** sub-panels |
-| **Queue** | Messages queued while the agent is busy |
-| **Status & Diagnostics** | Health dots, model info, token/speed readouts, logs |
+Both work like a chat app: the newest message sits at the bottom, the input is pinned under it, and **Enter sends**. They are drawn in your theme's colours, fonts and roundness, with Bforartists' own full-colour icons. What you type in one shows up in the other.
 
-> 📸 **SCREENSHOT NEEDED:** Full chat panel in the 3D View sidebar showing a conversation
->
-> - **Where:** 3D Viewport → Sidebar (N key) → Coworker tab
-> - **State:** Blender with a 3D scene, chat panel showing multi-turn conversation with tool results
-> - **Callouts:** 1. Conversation history, 2. Agent response with reasoning, 3. Tool result boxes, 4. Input area
+![The Coworker editor: the full chat, with its toolshelf and sidebar](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/coworker_editor.png)
+
+*The Coworker editor: the full chat, with its toolshelf and sidebar*
 
 
 ---
 
-## 🗂️ Panel Layout
+## 🪟 The Coworker Editor
 
-### 💬 Coworker Panel
+| Part | What's in it |
+|------|-------------|
+| **Header** | The **Chat** menu (New Thread, Stop, @ Mention, Edit in Text Field (IME), Attach Image / Render / Screen, Show / Clear Queue, Copy / Export Session Log), the **View** menu (toolshelf and sidebar, Zoom In / Out / Reset, Jump to Newest, Small / Medium / Large Thumbnails), **Coworker · Ask · Plan**, the mode and status, Start / Stop and settings |
+| **Toolshelf** (T) | **Chat**: New Thread, @ Mention, Stop · **Attach**: Attach Image..., Attach Render, Attach Screen · **Session**: Goal & Plan, Project Rules, Copy / Export Session Log |
+| **Centre** | The chat itself. **Ctrl+wheel** zooms it |
+| **Sidebar** (N) | The same panels as the 3D View's Coworker tab: Queue, Plan, History, Session, Status & Diagnostics and the Coworker controls |
 
-The main panel holds everything you need to hold a conversation:
+**Its own window:** the *Open the Coworker editor* button on the sidebar chat opens the editor in a separate window, so the chat can sit beside your work or on a second screen. Attaching and dropping images work there too.
 
-- **Mode row** — shows the active operating mode (Local LLM / Remote API / External MCP) and a **Settings** button that jumps to the add-on preferences. The model name is deliberately *not* shown here — it lives in **Status & Diagnostics**.
-- **Start / Stop** — starts or stops the agent (or the bridge, in External Harness mode).
-- **Status line** — a one-line state readout with an icon:
-  - `Reading your message` / `Dreaming, one moment` / `Thinking` while a turn runs, with a spinner and elapsed seconds
-  - `Offline` when the agent is stopped
-  - `Error: …` with a **Copy Error** button when something fails
-  - a non-fatal **warning** line (e.g. a tool-calling downgrade) when there is no error
-- **Scene protection notice** — while the coworker works, the objects it created are briefly un-selectable (see [Co-work Scene Lock](#-co-work-scene-lock)); this row tells you how many are locked.
-- **Mode toggle** — **Agent** or **Ask** (see [Chat Modes](#-chat-modes)).
-- **Thinking** — the reasoning-effort selector (Local LLM mode). It is sent with every request, so you can change it any time; it applies from your next message.
-- **Image** — attach a reference image for vision models (see [Attaching an Image](#-attaching-an-image)).
-- **Input** — a multi-line text box, with an **@ Mention** button below it.
-- **Action buttons** — **Send** + **New Thread** when idle; **Queue** + **Stop** while a turn is running.
-- **Goal & Plan** — a collapsible section under the buttons, shown once a conversation has a goal (see [Goal & Plan](#-goal--plan)).
-- **Conversation history** — drawn under the input so the chat reads as one continuous thread (see below).
+---
 
-### 💭 Conversation History
+## 🧭 The Coworker Tab in Every Editor
 
-Messages are grouped into **turns** — one real user send is one turn. Each turn is a box containing:
+The **Coworker** tab is in the sidebar (N) of:
 
-- **Turn header** — `Turn N` with a status icon (✓ when the turn concluded) and a copy button.
-- **`You:`** — your message, always visible. An attached image shows as an image icon.
-- **Workshop** — a collapsible section holding the turn's internals: reasoning, tool calls and their results, and the coworker's notes to itself (titled, e.g. *Coworker → itself: keep going*, *Continued after the output limit*, *Step budget reached*). It is collapsed by default; only the internals collapse, so the turn header and your message stay visible. Notes to itself are never shown as your messages.
-- **`* Coworker:`** — the final reply, rendered as markdown.
+| Editor | What a message from there says it is about |
+|--------|--------------------------------------------|
+| **3D View** | The scene, the active object and mode |
+| **Node editors** (Shader, Geometry, Compositor, Texture) | The node tree and its active node |
+| **Image / UV Editor** | The image |
+| **Video Sequencer** | The active strip |
+| **Movie Clip Editor**, **Dope Sheet**, **Graph Editor**, **NLA** | What that editor shows |
+| **Text Editor** | The text and the line you're on |
+| **Spreadsheet** | What it lists |
 
-While a turn is still running, the **active turn** shows a live readout (`Coworker (live)` with a spinner) that streams the answer as it forms; it is replaced by the final message only when the turn ends. A **Newest First** toggle flips the display order, and the number of visible turns is capped by the **Max Visible Turns** preference.
+The tab holds, top to bottom: **Queue**, **Plan**, the **Coworker Chat** (the compact chat), **History**, **Status & Diagnostics**, and the **Coworker** controls (closed at first). Drag the chat's bottom edge to make it taller or shorter.
 
-> 📸 **SCREENSHOT NEEDED:** A single expanded turn showing the Workshop with reasoning and tool results
->
-> - **Where:** 3D Viewport → Sidebar → Coworker tab → a turn's Workshop
-> - **State:** A completed turn with the Workshop expanded, showing reasoning and a tool result box
-> - **Callouts:** 1. Turn header, 2. You: message, 3. Workshop (expanded), 4. Tool result, 5. Coworker reply
+**Use Editor Context Only:** the editor's own icon on the *Coworker Chat* panel's header. Turn it on and messages sent from that sidebar are about that editor: Coworker works on what it shows (its node tree, strips, image, text...) and leaves the rest of the scene alone.
 
-### 📌 Goal & Plan
+**Classic panels:** in the 3D View and the Text Editor you can switch back to the previous panel layout with *Preferences → Coworker → Chat Display → Sidebar Chat → Classic Panels*. The other editors always use the compact chat.
 
-Long requests stay on track because the coworker keeps a **pinned goal and plan** that is sent with every request and survives checkpoints:
+![The Coworker tab in the Shader Editor's sidebar](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/sidebar_node_editor.png)
 
-- **Session goal** — your first request of the thread; **Current request** — your latest one.
-- **Plan** — a short step list the coworker creates for multi-step work. Steps **tick off live while the turn runs** — when the coworker marks them, or says so in its reply ("Step 2 is done").
-- **Edit in Text Editor** — opens the goal and plan as `Coworker Plan.md`; edit the goal, the steps (`[ ]` todo, `[>]` doing, `[x]` done) or add notes, and the coworker uses your edits on its next request. **Clear Plan** removes the steps and notes.
+*The Coworker tab in the Shader Editor's sidebar*
+
+
+**The sidebar chat's buttons:**
+
+- **Top bar** — the mode (Local, Remote, Agent or Harness; click for Model / Effort), the status, Start / Stop, settings, and *Open the Coworker editor*.
+- **Bottom toolbar** — New Thread, @ Mention, Stop (while a turn runs) or Revert (after one), then the image buttons: pick an image, Attach Render, Attach Screen.
+
+---
+
+## ⌨️ Typing a Message
+
+| Key or button | What it does |
+|---------------|--------------|
+| **Enter** | Send |
+| **Shift+Enter** | A new line |
+| **@** | A list of objects, materials, collections, node groups, worlds and actions to mention; filter by kind with its icons, Enter or Tab inserts |
+| **/** | In External Agent mode: the agent's own commands (see [External Agent](External-Agent)) |
+| **Edit in Text Field (IME)** | Types in a native text field, for Chinese, Japanese or Korean input |
+| **Esc** | Leaves the input (so editor shortcuts work again) |
+
+While Coworker is still working, the button next to the input becomes **Queue** (send this when the turn ends) and **Stop**.
+
+### 🖼️ Images
+
+Vision models can look at pictures. To add one to your next message:
+
+- **Drag an image file onto the chat.**
+- **Attach Render** — a render of the scene (works without a 3D View, from the scene camera).
+- **Attach Screen** — click an editor or drag a rectangle, like the Asset Browser's thumbnail capture (Enter: the same part again, Space: move, Shift: square). Works in every window.
+- **Pick or open an image** with the image button on the input.
+
+The waiting image sits in a tray above the input. It goes with the next message only, unless you **pin** it (then it goes with every message). Sent images show as **thumbnails** in your message; click one to open it in an Image Editor. *View → Small / Medium / Large Thumbnails* sets their size.
+
+---
+
+## 🎭 Coworker, Ask and Plan
+
+Three buttons above the chat set what the next message does:
+
+| Mode | What it does |
+|------|-------------|
+| **Coworker** | Works in the scene: runs tools and changes things |
+| **Ask** | Answers without changing anything |
+| **Plan** | Makes a step plan for your request without changing anything; carry it out later, with any engine |
+
+After planning, a **Plan card** offers **Start the Plan** or **Keep Refining**.
+
+---
+
+## 📖 Reading a Turn
+
+Each of your messages starts a **turn**:
+
+- **Your message**, with its images as thumbnails.
+- **Thinking** — while the turn runs, a box shows what Coworker is doing right now.
+- **The Workshop** — the turn's tool steps (the code it ran and what came back) and its notes to itself, folded away so the answer comes first. Click to unfold; **Show all** opens a long entry. A floating button folds the running turn's Workshop from anywhere in the chat.
+- **The reply**, headed **Coworker** whichever engine did the work. It renders markdown — headings, lists, tables, links, and code blocks with a **Copy** button. The reply has its own Copy button too.
+
+**Questions as buttons:** when Coworker needs to ask you something, the choices appear as buttons (with keyframe icons; **green** is the one it recommends). Click one to answer and the same turn carries on. When a reply ends with a question or a few options, they become **suggestion buttons** too — at least two, so you always have a way out.
+
+![A turn with the Workshop, question buttons, the Plan and the Queue](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/history_plan_queue.png)
+
+*A turn with the Workshop, question buttons, the Plan and the Queue*
+
+
+---
+
+## 🔒 Permissions and Approvals
+
+The **lock button** left of Send sets how much freedom the tools get, on every engine:
+
+| Setting | What asks |
+|---------|-----------|
+| **Strict** (default) | Every change to the scene asks first. Looking around never asks |
+| **Permissive** | Only saving or opening files, quitting, deleting, exporting or running another program |
+| **Auto** | Nothing asks |
+
+When something asks, a card above the input says **who wants to run what**, with **Allow once**, **Allow this turn** (every tool until your next message) or **Deny**. It switches at once, even while Coworker is working. Details: [Permissions & Safety](Permissions-and-Safety).
+
+![The permissions button and an approval card](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/permissions.png)
+
+*The permissions button and an approval card*
+
+
+---
+
+## ↩️ Revert a Turn
+
+Every turn is **one undo step**. The **Revert** button (on the last reply, and in the sidebar chat's bottom toolbar) undoes the whole turn — even when its tools made undo steps of their own. It is offered only while you haven't changed the scene since. *Edit → Undo History* shows the turn as *Coworker's turn*, after a *Before Coworker's turn* step.
+
+---
+
+## 📥 Queue
+
+Keep typing while Coworker works: **Queue** puts the message in line, and it goes when the running turn ends. The **Queue** panel shows each waiting message as a card (its mode, the time, the text) with:
+
+- **Next** — move it to the front
+- **Edit** — take it back into the input to change it
+- **Delete** — take it out
+- **Send Next Now** and **Clear Queue**
+
+---
+
+## 📌 Goal & Plan
+
+Long requests stay on track because Coworker keeps a **pinned goal and plan** that is sent with every request and survives checkpoints:
+
+- **Session goal** — the first request of the thread; **Current request** — your latest one.
+- **Plan** — a short step list for multi-step work. Steps **tick off live** while the turn runs.
+- The **Plan** panel shows the goal and the steps. **Edit** opens them as `Coworker Plan.md` in the Text Editor (`[ ]` todo, `[>]` doing, `[x]` done); Coworker uses your edits on its next request. **Clear** removes the steps.
+- **Carry Out the Plan** builds a plan made in Plan mode — with whichever engine is on, because the plan stays with the chat.
+
+### 🌙 Auto Mode
+
+*Auto: keep going until the plan is done* (in the Plan panel) lets Coworker continue on its own — for example overnight. It stops when the plan is done, at the limits (*Preferences → Auto: Hours*, default 8, and *Auto: Turns*, default 30), after two turns without progress, on an error or when you press Stop — and says why.
 
 ### 🛑 Knowing When to Stop
 
-- When every plan step is done, the coworker is told to stop and reply instead of polishing on.
-- **Long requests** continue automatically in rounds (**Auto-Continue Rounds** preference, default 3) — but only while they make real progress (a scene change or a ticked step), and at most one extra round without a plan.
+- When every plan step is done, Coworker stops and replies instead of polishing on.
+- **Long requests** continue automatically in rounds (*Auto-Continue Rounds*, default 3) — only while they make real progress.
 - A run of steps that only re-check the scene or repeat the same call ends the turn.
-- Every wrap-up ends with **one suggested next step as a question**, e.g. *"Want me to add the chimney next?"*
 
-### 🗃️ Session Panel
+For checkpoints and the session memory, see [Session Memory](Session-Memory).
 
-The **Session** panel shows a one-line summary (e.g. *Context 42% · 3 checkpoints*) with two sub-panels:
+---
 
-- **Context** — one bar: how full the model's context window is (e.g. *42% of 16k tokens*).
-- **Memory & Checkpoints** — what was summarized from older turns, in plain words; a **Checkpoint Now** button; and the restore points, each titled with the first words of your request at that time (*Checkpoint 3: Looks like there are a lot of floating parts…*), its time, size, and a restore button. The raw note the model reads can be edited behind the pencil toggle.
+## 🗂️ History
 
-See the [[User-Documentation/Session-Memory|Session Memory & Checkpoints]] page for the full story.
+The **History** panel lists your chats — **not tied to the .blend**:
 
-### 🖼️ Attaching an Image
+- **Search** them, **pin**, **rename** or **delete** one; **+** starts a new chat.
+- Click a chat to **continue it**. Its messages, plan and memory come back — and on External Agent, the agent's own conversation.
+- Each row shows where it ran (the mode's icon), when, and the .blend it started in. The folder button **opens that .blend** straight away (it asks to save only if you have unsaved changes).
+- **New Thread** starts a fresh chat; the old one stays in History.
 
-The image row (collapsible) holds a Blender-standard image socket: pick a loaded image, open a file, capture the **Render** or the **Screen**, or drag an image onto the panel. The image is sent with your message to a vision-capable model.
+Opening a .blend still shows the chat you last used there.
 
-- **Sticky by default** — it is re-sent with every message until you clear it. Tick **Send once** to send it with the next message only.
-- The image is **kept safe**: it is saved with your `.blend` (and copied to disk when it has no file of its own), and re-linked automatically if Blender drops it — only your own clear removes it.
+---
 
-### 📥 Queue Panel
+## 🎛️ Mode, Model and Effort
 
-While the agent is busy you can keep typing: **Queue** adds your message to a pending list instead of interrupting the turn. The **Queue** panel lists the pending messages (with their mode) and offers **Clear Queue**.
+The mode button (top bar of the sidebar chat, header of the Coworker editor) opens the **mode tabs** — **Local**, **Remote**, **Agent** and **Harness** — and, under them, the same **Model / Effort** block for every engine. See [Configuration](Configuration) and [External Agent](External-Agent).
 
-### 🩺 Status & Diagnostics Panel
+![The mode popover: Local, Remote, Agent, Harness and Model / Effort](https://raw.githubusercontent.com/wiki/Draise14/bfa_coworker/images/v1.1.40/mode_switcher.png)
 
-Collapsed by default. It shows:
-
-- **Liveness dots** — Bridge, MCP, and LLM indicators.
-- **Restart Coworker** — restart the agent without leaving Blender.
-- **Mode** and **Tools loaded** count.
-- **Model** — the active local or remote model name.
-- **Tokens** — session prompt + completion totals (and the current turn's total while thinking).
-- **Speed** — prompt-eval and generation throughput (tok/s) from llama-server.
-- **Last turn** — a one-line cost breakdown: wall time, generation tokens/seconds, prefill tokens/seconds, and tool calls.
-- **Export Log** / **Copy Log** — dump the full session (history, system prompt, version info) to a text block or the clipboard.
-
-> 📸 **SCREENSHOT NEEDED:** Chat panel input area showing the @mention popup with object search
->
-> - **Where:** 3D Viewport → Sidebar → Coworker tab → Input area
-> - **State:** Chat panel input area, @mention popup open showing a list of scene objects
-> - **Callouts:** 1. @mention button, 2. Object search popup, 3. Input field, 4. Send/Stop buttons
+*The mode popover: Local, Remote, Agent, Harness and Model / Effort*
 
 
 ---
 
-## 🔄 Chat Modes
+## 🩺 Status & Diagnostics
 
-### 🤖 Agent Mode
-The LLM can execute tools — create objects, modify scenes, render, etc. Full agent capabilities.
-
-### ❓ Ask Mode
-Read-only Q&A mode. The LLM can search documentation and inspect the scene but cannot make changes.
-
-Toggle between modes using the **Agent / Ask** buttons in the Coworker panel.
+The **Status & Diagnostics** panel shows the real mode (for example *External Agent (Claude Code)*), the health of the bridge, the MCP server and the model, token and speed readouts, the window Coworker is linked to, and the session log (**Copy Session Log**, **Export Session Log**). When something fails, the status line has **Copy Error**.
 
 ---
 
-## @️ Mentions
+## 🛡️ Co-work Scene Lock
 
-Type `@` in the chat input or click the **@ Mention** button to open the object search popup. This lets you:
-
-- Search for objects by name
-- Insert precise object references into your message
-- The agent can then target specific objects in the scene
+While Coworker works, the objects it created are briefly un-selectable so a click doesn't move them mid-turn. They unlock when the turn ends.
 
 ---
 
-## 📜 Project Rules
+## ➡️ Next Steps
 
-You can add custom instructions that are injected into every conversation:
-
-1. Click the **Edit Rules** button in the chat panel.
-2. A text editor opens with the project rules `.md` file.
-3. Write your rules in markdown format.
-4. Click **Reload Rules** to apply changes without restarting.
-
-Rules are useful for:
-- Project-specific conventions
-- Preferred workflows
-- Custom naming schemes
-- Scene organization preferences
-
----
-
-## 🔒 Co-work Scene Lock
-
-The coworker edits the *same* scene you do. To stop the two of you fighting over the selection mid-turn, the add-on applies a **soft scene lock** while a turn runs:
-
-- The objects and collections the coworker created or touched are temporarily made **un-selectable** in the viewport.
-- Programmatic access is unaffected, and the objects you had selected (and the active object) when the turn started are **excluded** from the lock.
-- Everything is released when the turn ends — FINISH, error, Stop, or exception.
-
-The Coworker panel shows a **Scene protection** row while the lock is active. Turn it off with the **Lock Scene While Working** preference (Advanced tab).
-
----
-
-## 💾 Conversation History
-
-- Chat history is automatically saved per `.blend` file
-- Stored as JSON in `scripts/bfa_coworker_chat_history/`
-- **New Thread** clears the current conversation *and* resets the session memory, checkpoints, and turn counter
-- **Copy Message** button on each message copies content to clipboard
-- History persists across Blender sessions
-
----
-
-## 📝 Text Editor Panel
-
-The Coworker panel is also available in the **Text Editor** sidebar, providing the same chat interface for users who prefer working with text editors.
-
-> 📸 **SCREENSHOT NEEDED:** Text Editor sidebar showing the Coworker chat panel
->
-> - **Where:** Text Editor → Sidebar → Coworker tab
-> - **State:** Text Editor open with a Python script, Coworker chat panel visible in sidebar
-> - **Callouts:** 1. Text Editor area, 2. Coworker chat panel in sidebar
-
+- [Explain & Translate](Explain-and-Translate) — right-click almost anything
+- [Permissions & Safety](Permissions-and-Safety) — what asks before it runs
+- [External Agent](External-Agent) — your own agent app, Coworker's tools
+- [Session Memory](Session-Memory) — checkpoints and memory

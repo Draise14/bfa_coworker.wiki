@@ -16,7 +16,7 @@ How to contribute to the project
    ```
 3. Set up the upstream remote:
    ```bash
-   git remote add upstream https://github.com/bforartists/bfa_coworker.git
+   git remote add upstream https://github.com/Draise14/bfa_coworker.git
    ```
 4. Create a feature branch:
    ```bash
@@ -98,7 +98,7 @@ git cherry-pick <commit-hash>
 
 ## Reporting Issues
 
-- Use the [GitHub Issues](https://github.com/bforartists/bfa_coworker/issues) page.
+- Use the [GitHub Issues](https://github.com/Draise14/bfa_coworker/issues) page.
 - Include:
   - Blender version
   - Operating system
